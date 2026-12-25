@@ -4,187 +4,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CHILVA InvoiceFlow helps businesses organize invoices, compare financial records and identify discrepancies.">
-<title>CHILVA InvoiceFlow | Invoice Intelligence</title>
+<meta name="description" content="CHILVA InvoiceFlow - Business invoice reconciliation, duplicate detection and financial record comparison.">
+<title>CHILVA InvoiceFlow | Business Intelligence</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#142238;--muted:#718096;--blue:#315cf5;--line:#e7ebf2;--green:#16875b}
+:root {
+  --bg:#09111f;--panel:#111d30;--panel2:#17253a;
+  --text:#edf4ff;--muted:#9aabc2;--line:#293b55;
+  --blue:#61a9ff;--green:#39d6a0;--red:#ff7777;
+  --yellow:#ffc76b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:#101c34;color:white;padding:19px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800;letter-spacing:1px}
-.logo span{color:#7d9aff}
-header small{color:#b8c5dd}
-main{max-width:1150px;margin:35px auto;padding:0 18px}
-.hero{margin-bottom:28px}
-.eyebrow{color:var(--blue);font-weight:bold;font-size:12px;letter-spacing:2px}
-h1{font-size:34px;margin:12px 0}
-p{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:21px;margin-bottom:17px}
-.card h3{margin-top:0}
-.stat{font-size:27px;font-weight:800;margin:10px 0}
-button,.upload{background:var(--blue);color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer;display:inline-block}
-button:hover,.upload:hover{opacity:.88}
-button.secondary{background:#eaf0ff;color:var(--blue)}
-.upload{background:#eef2ff;color:var(--blue);border:1px dashed #8ca3ff;padding:25px;width:100%;text-align:center}
-input[type=file]{max-width:100%;margin:12px 0}
-input[type=file]::file-selector-button{padding:9px;border:0;border-radius:6px;background:#dfe7ff}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-th{background:#f6f8fc}
-.result{overflow-x:auto}
-.notice{background:#fff8e8;padding:13px;border-radius:9px;color:#805b17;font-size:13px}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.6;
+}
+.container{width:min(1100px,94%);margin:auto}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--blue)}
+.eyebrow{font-size:11px;color:var(--green);letter-spacing:2px;font-weight:bold}
+.hero{padding:45px 0 30px}
+h1{font-size:clamp(34px,7vw,55px);line-height:1.08;margin:12px 0}
+h1 span{color:var(--blue)}
+p{color:var(--muted)}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:22px;margin:18px 0;
+}
+.section-title{font-size:19px;font-weight:bold;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{
+ background:var(--panel2);padding:17px;border-radius:12px;
+ border:1px solid var(--line)
+}
+.stat small{color:var(--muted);display:block}
+.stat strong{font-size:25px;display:block;margin-top:5px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid var(--line);background:#0b1728;
+ color:white;font-size:15px;
+}
+button{
+ padding:13px 18px;border:0;border-radius:9px;
+ background:var(--blue);color:#071323;font-weight:bold;
+ font-size:15px;cursor:pointer;margin-top:14px;
+}
+button:disabled{opacity:.5}
+button.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+button.green{background:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.notice{font-size:12px;color:var(--muted)}
+.status{padding:12px;border-radius:9px;background:var(--panel2);margin-top:14px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--blue);background:var(--panel2)}
+.tag{font-weight:bold}
+.matched{color:var(--green)}
+.mismatch{color:var(--yellow)}
+.missing,.duplicate{color:var(--red)}
 .hidden{display:none}
-@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:27px}main{margin:23px auto}.card{padding:17px}}
+footer{padding:30px 0 45px;border-top:1px solid var(--line);margin-top:35px}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ .panel{padding:16px}
+ .hero{padding-top:30px}
+}
 </style>
 </head>
 <body>
 <header>
-<div>
-<div class="logo">CHILVA<span>.</span></div>
-<small>INVOICEFLOW · BUSINESS INTELLIGENCE</small>
-</div>
-<small>GLOBAL EDITION</small>
+ <div class="container">
+  <div class="brand">CHILVA<span>.</span></div>
+  <div class="eyebrow">INVOICEFLOW · BUSINESS INTELLIGENCE</div>
+ </div>
 </header>
 
-<main>
-<section class="hero">
-<div class="eyebrow">SMARTER FINANCE OPERATIONS</div>
-<h1>Invoice intelligence.<br>Business clarity.</h1>
-<p>Compare financial records, identify discrepancies and organize invoice data in one simple workspace.</p>
-</section>
+<main class="container">
+ <section class="hero">
+  <div class="eyebrow">GLOBAL EDITION · VERSION 1.1</div>
+  <h1>Invoice intelligence.<br><span>Business clarity.</span></h1>
+  <p>Compare financial records, detect amount differences, identify duplicates and organize invoice data in one workspace.</p>
+ </section>
 
-<section class="grid">
-<div class="card"><p>PROCESSING ENGINE</p><div class="stat">Ready</div><small>Browser-based CSV processing</small></div>
-<div class="card"><p>FILES ANALYSED</p><div class="stat" id="count">0</div><small>In this session</small></div>
-<div class="card"><p>PRODUCT VERSION</p><div class="stat">1.0</div><small>Early access preview</small></div>
-</section>
+ <section class="grid">
+  <div class="stat"><small>PROCESSING ENGINE</small><strong id="engine">Ready</strong><small>Browser-based processing</small></div>
+  <div class="stat"><small>FILES ANALYSED</small><strong id="filesCount">0</strong><small>In this session</small></div>
+  <div class="stat"><small>RECORDS CHECKED</small><strong id="recordsCount">0</strong><small>Comparison records</small></div>
+  <div class="stat"><small>PRODUCT VERSION</small><strong>1.1</strong><small>Early access preview</small></div>
+ </section>
 
-<section class="card">
-<h3>01 · Compare Business Files</h3>
-<p>Upload two CSV files containing matching records. Choose a common reference column such as Invoice ID.</p>
-<div class="grid">
-<div>
-<label><b>File A – Purchase Orders</b></label><br>
-<input id="fileA" type="file" accept=".csv,text/csv">
-</div>
-<div>
-<label><b>File B – Invoices</b></label><br>
-<input id="fileB" type="file" accept=".csv,text/csv">
-</div>
-<div>
-<label><b>Matching Column</b></label><br>
-<input id="key" value="Invoice ID" style="padding:12px;width:100%;border:1px solid #ddd;border-radius:8px">
-</div>
-</div>
-<button onclick="compareFiles()">Compare Files</button>
-<button class="secondary" onclick="downloadReport()" id="download" style="display:none">Download Report</button>
-<div id="status" style="margin-top:15px"></div>
-</section>
+ <section class="panel">
+  <div class="section-title">01 · Compare Business Files</div>
+  <p>Upload two CSV files containing financial records. Choose the common reference column and amount columns.</p>
 
-<section class="card">
-<h3>02 · Matching Results</h3>
-<div id="results"><p>Your comparison results will appear here.</p></div>
-</section>
+  <div class="grid">
+   <div>
+    <label>File A – Purchase Orders</label>
+    <input type="file" id="fileA" accept=".csv,text/csv">
+   </div>
+   <div>
+    <label>File B – Invoices</label>
+    <input type="file" id="fileB" accept=".csv,text/csv">
+   </div>
+  </div>
 
-<section class="card">
-<h3>03 · Our Platform</h3>
-<div class="grid">
-<div><b>Invoice Processing</b><p>Organize invoice information.</p></div>
-<div><b>Duplicate Detection</b><p>Identify repeated records.</p></div>
-<div><b>Data Reconciliation</b><p>Find missing and mismatched entries.</p></div>
-</div>
-</section>
+  <div class="grid">
+   <div>
+    <label>Matching Reference Column</label>
+    <select id="keyColumn">
+     <option value="">Upload files first</option>
+    </select>
+   </div>
+   <div>
+    <label>Amount Column – File A</label>
+    <select id="amountA"><option value="">Auto detect</option></select>
+   </div>
+   <div>
+    <label>Amount Column – File B</label>
+    <select id="amountB"><option value="">Auto detect</option></select>
+   </div>
+  </div>
 
-<section class="notice">
-<strong>Privacy notice:</strong> Files selected in this preview are processed locally in your browser. They are not uploaded to a server by this tool. Do not use confidential business data until the production security system is implemented.
-</section>
+  <div class="actions">
+   <button id="compareBtn" onclick="compareFiles()">Compare Files</button>
+   <button class="secondary" onclick="resetAll()">Reset</button>
+  </div>
+  <div id="message" class="status">Ready. Upload two CSV files to begin.</div>
+  <p class="notice">CSV files only. Maximum 5 MB per file. Do not upload confidential information in this preview.</p>
+ </section>
+
+ <section id="results" class="hidden">
+  <div class="section-title">02 · Matching Results</div>
+  <div class="grid">
+   <div class="stat"><small>Total unique records</small><strong id="total">0</strong></div>
+   <div class="stat"><small>Matched</small><strong class="matched" id="matched">0</strong></div>
+   <div class="stat"><small>Amount mismatches</small><strong class="mismatch" id="mismatches">0</strong></div>
+   <div class="stat"><small>Missing records</small><strong class="missing" id="missing">0</strong></div>
+   <div class="stat"><small>Duplicate records</small><strong class="duplicate" id="duplicates">0</strong></div>
+   <div class="stat"><small>Total amount difference</small><strong id="difference">0</strong></div>
+  </div>
+
+  <div class="panel">
+   <div class="section-title">03 · Detailed Reconciliation</div>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Reference</th><th>Status</th><th>File A Amount</th>
+       <th>File B Amount</th><th>Difference</th>
+      </tr>
+     </thead>
+     <tbody id="resultBody"></tbody>
+    </table>
+   </div>
+   <button class="green" onclick="downloadReport()">Download Detailed CSV Report</button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="section-title">04 · Platform Capabilities</div>
+  <div class="grid">
+   <div><strong>Invoice Processing</strong><p>Organize invoice information.</p></div>
+   <div><strong>Duplicate Detection</strong><p>Identify repeated reference records.</p></div>
+   <div><strong>Amount Reconciliation</strong><p>Find financial amount differences.</p></div>
+   <div><strong>Missing Records</strong><p>Identify records absent from either file.</p></div>
+  </div>
+ </section>
 </main>
 
 <footer>
-CHILVA Technologies · InvoiceFlow<br>
-Independent business data processing platform.<br>
-Preview version · No payment or account system enabled.
+ <div class="container">
+  <strong>CHILVA Technologies · InvoiceFlow</strong>
+  <p>Independent business data processing platform.</p>
+  <p class="notice">Preview version. No account, cloud storage or payment system enabled.</p>
+  <p class="notice">Privacy: Files are processed locally in your browser and are not uploaded by this tool. This preview is not a certified financial or accounting system.</p>
+ </div>
 </footer>
 
 <script>
-let report=[];
+let dataA=[],dataB=[],headersA=[],headersB=[],report=[];
+const $=id=>document.getElementById(id);
+
 function parseCSV(text){
-const rows=[];
-let row=[],cell="",quoted=false;
-for(let i=0;i<text.length;i++){
-const c=text[i];
-if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}
-else if(c==='"'){quoted=!quoted}
-else if(c===','&&!quoted){row.push(cell);cell=""}
-else if((c==='\n'||c==='\r')&&!quoted){
-if(c==='\r'&&text[i+1]==='\n')i++;
-row.push(cell);
-if(row.some(x=>x.trim()!==""))rows.push(row);
-row=[];cell="";
-}else cell+=c;
+ const rows=[];let row=[],cell="",quoted=false;
+ text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i],next=text[i+1];
+  if(c === '"' && quoted && next === '"'){cell+='"';i++;}
+  else if(c === '"'){quoted=!quoted;}
+  else if(c === "," && !quoted){row.push(cell);cell="";}
+  else if((c === "\n" || c === "\r") && !quoted){
+   if(c==="\r"&&next==="\n")i++;
+   row.push(cell);cell="";
+   if(row.some(v=>v.trim()!==""))rows.push(row);
+   row=[];
+  }else cell+=c;
+ }
+ row.push(cell);
+ if(row.some(v=>v.trim()!==""))rows.push(row);
+ if(rows.length<2)throw new Error("CSV must contain a header and at least one data row.");
+ const headers=rows[0].map(x=>x.trim());
+ const records=rows.slice(1).map(r=>{
+  const obj={};
+  headers.forEach((h,i)=>obj[h]=(r[i]||"").trim());
+  return obj;
+ }).filter(obj=>Object.values(obj).some(v=>v!==""));
+ return {headers,records};
 }
-row.push(cell);
-if(row.some(x=>x.trim()!==""))rows.push(row);
-return rows;
+
+function detectAmount(headers){
+ return headers.find(h=>/(amount|total|price|value|invoice.?total|net)/i.test(h))||"";
 }
-function compareFiles(){
-const a=document.getElementById("fileA").files[0];
-const b=document.getElementById("fileB").files[0];
-const key=document.getElementById("key").value.trim();
-const status=document.getElementById("status");
-if(!a||!b){status.textContent="Please select both CSV files.";return}
-if(!key){status.textContent="Enter a matching column.";return}
-if(a.size>5*1024*1024||b.size>5*1024*1024){status.textContent="Each file must be below 5 MB.";return}
-Promise.all([a.text(),b.text()]).then(([ta,tb])=>{
-const A=parseCSV(ta),B=parseCSV(tb);
-if(A.length<2||B.length<2){status.textContent="Both files need headers and at least one record.";return}
-const ha=A[0].map(x=>x.trim().toLowerCase());
-const hb=B[0].map(x=>x.trim().toLowerCase());
-const ia=ha.indexOf(key.toLowerCase()),ib=hb.indexOf(key.toLowerCase());
-if(ia<0||ib<0){status.textContent="Matching column not found in both files.";return}
-const map=new Map();
-B.slice(1).forEach(r=>{
-const k=(r[ib]||"").trim();
-if(k){if(!map.has(k))map.set(k,[]);map.get(k).push(r)}
-});
-report=[];
-const seen=new Set();
-A.slice(1).forEach(r=>{
-const k=(r[ia]||"").trim();
-if(!k){report.push({id:"",result:"Missing reference",a:r.join(" | "),b:""});return}
-if(seen.has(k)){report.push({id:k,result:"Duplicate in File A",a:r.join(" | "),b:""});return}
-seen.add(k);
-const matches=map.get(k);
-if(!matches){report.push({id:k,result:"Missing in File B",a:r.join(" | "),b:""});return}
-report.push({id:k,result:matches.length>1?"Multiple matches in File B":"Matched",a:r.join(" | "),b:matches[0].join(" | ")});
-});
-map.forEach((rows,k)=>{
-if(!seen.has(k))report.push({id:k,result:"Missing in File A",a:"",b:rows[0].join(" | ")});
-});
-const matched=report.filter(x=>x.result==="Matched").length;
-const issues=report.length-matched;
-document.getElementById("count").textContent="2";
-document.getElementById("results").innerHTML=
-'<div class="grid"><div><small>Total records</small><div class="stat">'+report.length+'</div></div><div><small>Matched</small><div class="stat" style="color:green">'+matched+'</div></div><div><small>Issues</small><div class="stat" style="color:#c07819">'+issues+'</div></div></div>'+
-'<div class="result"><table><thead><tr><th>Reference</th><th>Status</th><th>File A</th><th>File B</th></tr></thead><tbody>'+
-report.map(x=>'<tr><td>'+escapeHTML(x.id)+'</td><td>'+escapeHTML(x.result)+'</td><td>'+escapeHTML(x.a)+'</td><td>'+escapeHTML(x.b)+'</td></tr>').join('')+
-'</tbody></table></div>';
-document.getElementById("download").style.display="inline-block";
-status.textContent="Comparison completed. Please review all records before relying on the results.";
-}).catch(()=>{status.textContent="Unable to read files. Please check your CSV format."});
+
+function fillSelect(id,headers,preferred){
+ const el=$(id);el.innerHTML="";
+ const blank=document.createElement("option");
+ blank.value="";blank.textContent="Select column";
+ el.appendChild(blank);
+ headers.forEach(h=>{
+  const op=document.createElement("option");
+  op.value=h;op.textContent=h;el.appendChild(op);
+ });
+ if(preferred&&headers.includes(preferred))el.value=preferred;
+}
+
+async function readFile(file){
+ if(!file)throw new Error("Please select both CSV files.");
+ if(file.size>5*1024*1024)throw new Error(file.name+" exceeds the 5 MB limit.");
+ return parseCSV(await file.text());
+}
+
+async function loadFiles(){
+ try{
+  const fa=$("fileA").files[0],fb=$("fileB").files[0];
+  if(!fa||!fb)return;
+  const a=await readFile(fa),b=await readFile(fb);
+  dataA=a.records;dataB=b.records;
+  headersA=a.headers;headersB=b.headers;
+  const common=headersA.filter(h=>headersB.includes(h));
+  if(!common.length)throw new Error("No common column found. Both files need a shared reference column.");
+  fillSelect("keyColumn",common,common.find(h=>/invoice.?id|invoice.?no|reference|order.?id|id/i.test(h))||common[0]);
+  fillSelect("amountA",headersA,detectAmount(headersA));
+  fillSelect("amountB",headersB,detectAmount(headersB));
+  $("message").textContent="Both files loaded successfully. Select the reference and amount columns.";
+  $("filesCount").textContent="2";
+  $("engine").textContent="Ready";
+ }catch(e){$("message").textContent=e.message;}
+}
+$("fileA").addEventListener("change",loadFiles);
+$("fileB").addEventListener("change",loadFiles);
+
+function amount(value){
+ if(value===undefined||value===null||String(value).trim()==="")return null;
+ let cleaned=String(value).replace(/[₹$€£,\s]/g,"").replace(/[()]/g,"");
+ if(/^\-/.test(cleaned))return Number(cleaned);
+ if(/^\(.*\)$/.test(String(value).trim()))cleaned="-"+cleaned;
+ const n=Number(cleaned);
+ return Number.isFinite(n)?n:null;
+}
+function money(n){
+ if(n===null||n===undefined)return "—";
+ return n.toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
+function compareFiles(){
+ try{
+  if(!dataA.length||!dataB.length)throw new Error("Upload both CSV files first.");
+  const key=$("keyColumn").value;
+  if(!key)throw new Error("Select a matching reference column.");
+  const colA=$("amountA").value,colB=$("amountB").value;
+  if(Boolean(colA)!==Boolean(colB))throw new Error("Select amount columns in both files, or leave both unselected.");
+  if(colA&&colB&&(!headersA.includes(colA)||!headersB.includes(colB)))throw new Error("Invalid amount column.");
+  const group=(records,col)=>{
+   const m=new Map();
+   records.forEach(r=>{
+    const k=String(r[col]||"").trim();
+    if(!k)return;
+    if(!m.has(k))m.set(k,[]);
+    m.get(k).push(r);
+   });
+   return m;
+  };
+  const a=group(dataA,key),b=group(dataB,key);
+  const keys=[...new Set([...a.keys(),...b.keys()])].sort();
+  report=[];
+  let matched=0,mismatch=0,missing=0,duplicates=0,totalDiff=0;
+  keys.forEach(k=>{
+   const aa=a.get(k)||[],bb=b.get(k)||[];
+   let status="Matched",av=null,bv=null,diff=null;
+   if(aa.length>1||bb.length>1){
+    status="Duplicate";
+    duplicates+=(Math.max(0,aa.length-1)+Math.max(0,bb.length-1));
+   }
+   else if(!aa.length||!bb.length){status="Missing";missing++;}
+   else if(colA&&colB){
+    av=amount(aa[0][colA]);bv=amount(bb[0][colB]);
+    if(av===null||bv===null)status="Amount Missing";
+    else{
+     diff=Number((bv-av).toFixed(2));
+     if(Math.abs(diff)>0.009){status="Amount Mismatch";mismatch++;totalDiff+=diff;}
+     else matched++;
+    }
+   }else matched++;
+   if(aa.length===1&&colA)av=amount(aa[0][colA]);
+   if(bb.length===1&&colB)bv=amount(bb[0][colB]);
+   if(diff===null&&av!==null&&bv!==null)diff=Number((bv-av).toFixed(2));
+   report.push({key:k,status,av,bv,diff});
+  });
+  $("total").textContent=keys.length;
+  $("matched").textContent=matched;
+  $("mismatches").textContent=mismatch;
+  $("missing").textContent=missing;
+  $("duplicates").textContent=duplicates;
+  $("difference").textContent=money(totalDiff);
+  $("recordsCount").textContent=keys.length;
+  $("resultBody").innerHTML=report.map(r=>{
+   const cls=r.status==="Matched"?"matched":r.status==="Amount Mismatch"?"mismatch":r.status==="Duplicate"?"duplicate":"missing";
+   return `<tr>
+    <td>${escapeHTML(r.key)}</td>
+    <td class="${cls}">${escapeHTML(r.status)}</td>
+    <td>${money(r.av)}</td><td>${money(r.bv)}</td>
+    <td>${money(r.diff)}</td>
+   </tr>`;
+  }).join("");
+  $("results").classList.remove("hidden");
+  $("message").textContent="Comparison completed. Review all records before relying on the results.";
+  $("engine").textContent="Completed";
+  $("results").scrollIntoView({behavior:"smooth"});
+ }catch(e){$("message").textContent=e.message;}
+}
+
 function downloadReport(){
-const rows=[["Reference","Status","File A","File B"],...report.map(x=>[x.id,x.result,x.a,x.b])];
-const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
-const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
-const link=document.createElement("a");
-link.href=url;link.download="chilva-reconciliation-report.csv";link.click();
-URL.revokeObjectURL(url);
+ if(!report.length)return;
+ const rows=[["Reference","Status","File A Amount","File B Amount","Difference"]];
+ report.forEach(r=>rows.push([r.key,r.status,r.av??"",r.bv??"",r.diff??""]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="CHILVA_Reconciliation_Report.csv";
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
+}
+function resetAll(){
+ $("fileA").value="";$("fileB").value="";
+ dataA=[];dataB=[];headersA=[];headersB=[];report=[];
+ ["keyColumn","amountA","amountB"].forEach(id=>$(id).innerHTML='<option value="">Upload files first</option>');
+ $("results").classList.add("hidden");
+ $("message").textContent="Ready. Upload two CSV files to begin.";
+ $("filesCount").textContent="0";$("recordsCount").textContent="0";
+ $("engine").textContent="Ready";
 }
 </script>
 </body>
