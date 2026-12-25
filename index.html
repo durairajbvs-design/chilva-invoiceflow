@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CHILVA InvoiceFlow - Business invoice matching, duplicate detection and financial reconciliation.">
-<title>CHILVA InvoiceFlow | Business Reconciliation</title>
+<meta name="description" content="CHILVA InvoiceFlow - Business reconciliation and invoice intelligence.">
+<title>CHILVA InvoiceFlow 2.2 | Business Reconciliation</title>
 <style>
 :root{
 --bg:#08111f;--panel:#111e31;--panel2:#192941;
@@ -19,7 +18,7 @@ header{padding:20px 0;border-bottom:1px solid var(--line)}
 .brand{font-size:25px;font-weight:900;letter-spacing:2px}
 .brand span,h1 span{color:var(--blue)}
 .eyebrow{font-size:11px;color:var(--green);letter-spacing:2px;font-weight:bold}
-.hero{padding:38px 0 24px}
+.hero{padding:35px 0 22px}
 h1{font-size:clamp(34px,7vw,55px);line-height:1.08;margin:12px 0}
 p,.muted{color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px;margin:17px 0}
@@ -30,32 +29,33 @@ p,.muted{color:var(--muted)}
 .stat small{display:block;color:var(--muted)}
 .stat strong{display:block;font-size:24px;overflow-wrap:anywhere}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-input,select{width:100%;padding:12px;background:#0a1728;color:white;border:1px solid var(--line);border-radius:9px;font-size:14px}
+input,select{width:100%;padding:12px;background:#0a1728;color:white;border:1px solid var(--line);border-radius:9px;font-size:14px;min-width:0}
 input[type=file]{padding:10px}
 button{padding:12px 16px;border:0;border-radius:9px;background:var(--blue);color:#071323;font-weight:bold;font-size:14px;cursor:pointer;margin:5px 5px 5px 0}
 button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 button.green{background:var(--green)}
-button.red{background:#572d38;color:white}
 button:disabled{opacity:.45;cursor:not-allowed}
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-.notice{background:var(--panel2);padding:12px;border-radius:9px;color:var(--muted);font-size:13px;margin-top:12px}
+.notice{background:var(--panel2);padding:12px;border-radius:9px;color:var(--muted);font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+.notice.error{border:1px solid var(--red);color:#ffaaaa}
+.notice.success{border:1px solid var(--green);color:var(--green)}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:800px;font-size:13px}
 th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--blue);background:var(--panel2);position:sticky;top:0}
 .good{color:var(--green);font-weight:bold}
 .warn{color:var(--yellow);font-weight:bold}
 .bad{color:var(--red);font-weight:bold}
 .hidden{display:none!important}
-.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--panel2);font-size:11px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .small{font-size:12px}
-.preview{max-height:220px;overflow:auto}
+.preview{max-height:240px;overflow:auto}
 footer{border-top:1px solid var(--line);margin-top:35px;padding:28px 0 40px}
 @media(max-width:750px){
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid,.two{grid-template-columns:1fr}
 .panel{padding:15px}
+button{flex:1 1 auto}
 }
 @media print{
 body{background:white;color:black}
@@ -73,7 +73,7 @@ th,td{white-space:normal;color:black}
 <header>
 <div class="container">
 <div class="brand">CHILVA<span>.</span></div>
-<div class="eyebrow">INVOICEFLOW · BUSINESS INTELLIGENCE · VERSION 2.1</div>
+<div class="eyebrow">INVOICEFLOW · BUSINESS INTELLIGENCE · VERSION 2.2</div>
 </div>
 </header>
 
@@ -89,7 +89,7 @@ th,td{white-space:normal;color:black}
 <div class="stat"><small>ENGINE STATUS</small><strong id="engine">Ready</strong></div>
 <div class="stat"><small>FILES ANALYSED</small><strong id="fileCount">0</strong></div>
 <div class="stat"><small>RECORDS CHECKED</small><strong id="recordCount">0</strong></div>
-<div class="stat"><small>PRODUCT VERSION</small><strong>2.1</strong></div>
+<div class="stat"><small>PRODUCT VERSION</small><strong>2.2</strong></div>
 </section>
 
 <section class="panel">
@@ -105,9 +105,7 @@ th,td{white-space:normal;color:black}
 <input type="file" id="fileB" accept=".csv,text/csv">
 </div>
 </div>
-<div class="notice">
-CSV only · Maximum 5 MB per file · Files are processed locally in this browser.
-</div>
+<div class="notice">CSV only · Maximum 5 MB per file · Files are processed locally in this browser.</div>
 <div class="actions">
 <button class="secondary" onclick="loadDemo()">Load sample test</button>
 <button class="secondary" onclick="resetAll()">Reset workspace</button>
@@ -117,69 +115,31 @@ CSV only · Maximum 5 MB per file · Files are processed locally in this browser
 
 <section class="panel">
 <div class="heading">02 · Reconciliation settings</div>
-<p class="muted">Choose the matching reference column independently in each file. The column names do not need to be identical.</p>
-
+<p class="muted">Choose the matching reference column independently in each file. Column names do not need to be identical.</p>
 <div class="grid">
-<div>
-<label>Reference column – File A</label>
-<select id="keyA"><option value="">Upload files first</option></select>
+<div><label>Reference column – File A</label><select id="keyA"><option value="">Upload files first</option></select></div>
+<div><label>Reference column – File B</label><select id="keyB"><option value="">Upload files first</option></select></div>
+<div><label>Amount column – File A</label><select id="amountA"><option value="">Not selected</option></select></div>
+<div><label>Amount column – File B</label><select id="amountB"><option value="">Not selected</option></select></div>
+<div><label>Quantity column – File A (optional)</label><select id="qtyA"><option value="">Not selected</option></select></div>
+<div><label>Quantity column – File B (optional)</label><select id="qtyB"><option value="">Not selected</option></select></div>
+<div><label>Date column – File A (optional)</label><select id="dateA"><option value="">Not selected</option></select></div>
+<div><label>Date column – File B (optional)</label><select id="dateB"><option value="">Not selected</option></select></div>
+<div><label>Amount tolerance</label><input id="tolerance" type="number" min="0" step="0.01" value="0"></div>
 </div>
-<div>
-<label>Reference column – File B</label>
-<select id="keyB"><option value="">Upload files first</option></select>
-</div>
-<div>
-<label>Amount column – File A</label>
-<select id="amountA"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Amount column – File B</label>
-<select id="amountB"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Quantity column – File A (optional)</label>
-<select id="qtyA"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Quantity column – File B (optional)</label>
-<select id="qtyB"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Date column – File A (optional)</label>
-<select id="dateA"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Date column – File B (optional)</label>
-<select id="dateB"><option value="">Not selected</option></select>
-</div>
-<div>
-<label>Amount tolerance</label>
-<input id="tolerance" type="number" min="0" step="0.01" value="0">
-</div>
-</div>
-
-<div class="actions">
-<button onclick="compare()">Run full reconciliation</button>
-</div>
+<div class="actions"><button onclick="compare()">Run full reconciliation</button></div>
 <p class="muted small">Optional fields are compared only when selected in both files. Amount tolerance is the maximum permitted absolute difference.</p>
 </section>
 
 <section id="previewSection" class="panel hidden">
 <div class="heading">03 · Uploaded file preview</div>
 <div class="two">
-<div>
-<strong>File A – Purchase Orders</strong>
-<div id="previewA" class="preview tablewrap"></div>
-</div>
-<div>
-<strong>File B – Invoices</strong>
-<div id="previewB" class="preview tablewrap"></div>
-</div>
+<div><strong>File A – Purchase Orders</strong><div id="previewA" class="preview tablewrap"></div></div>
+<div><strong>File B – Invoices</strong><div id="previewB" class="preview tablewrap"></div></div>
 </div>
 </section>
 
 <section id="dashboard" class="hidden">
-
 <div class="heading">04 · Reconciliation dashboard</div>
 <div class="stats">
 <div class="stat"><small>Unique references</small><strong id="sTotal">0</strong></div>
@@ -206,12 +166,8 @@ CSV only · Maximum 5 MB per file · Files are processed locally in this browser
 <div class="panel">
 <div class="heading">06 · Detailed reconciliation report</div>
 <div class="grid no-print">
-<div>
-<label>Search reference</label>
-<input id="search" placeholder="Search invoice ID..." oninput="renderTable()">
-</div>
-<div>
-<label>Filter by status</label>
+<div><label>Search reference</label><input id="search" placeholder="Search invoice ID..." oninput="renderTable()"></div>
+<div><label>Filter by status</label>
 <select id="filter" onchange="renderTable()">
 <option value="">All statuses</option>
 <option>Matched</option>
@@ -228,18 +184,11 @@ CSV only · Maximum 5 MB per file · Files are processed locally in this browser
 </div>
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>Reference</th>
-<th>Status</th>
-<th>Issue details</th>
-<th>File A amount</th>
-<th>File B amount</th>
-<th>Difference</th>
-<th>File A rows</th>
-<th>File B rows</th>
-</tr>
-</thead>
+<thead><tr>
+<th>Reference</th><th>Status</th><th>Issue details</th>
+<th>File A amount</th><th>File B amount</th><th>Difference</th>
+<th>File A rows</th><th>File B rows</th>
+</tr></thead>
 <tbody id="tableBody"></tbody>
 </table>
 </div>
@@ -265,14 +214,13 @@ CSV only · Maximum 5 MB per file · Files are processed locally in this browser
 <div><strong>File preview</strong><p>Review uploaded records before reconciliation.</p></div>
 </div>
 </section>
-
 </main>
 
 <footer>
 <div class="container">
 <strong>CHILVA Technologies · InvoiceFlow</strong>
 <p>Independent business data processing platform.</p>
-<p class="muted">Version 2.1 · Browser-based early access prototype.</p>
+<p class="muted">Version 2.2 · Browser-based early access prototype.</p>
 <p class="muted small">Files are processed locally in this browser. No login, cloud database, payment system, PDF extraction or production security system is enabled. Do not use confidential financial records. This is not certified accounting software.</p>
 </div>
 </footer>
@@ -281,35 +229,32 @@ CSV only · Maximum 5 MB per file · Files are processed locally in this browser
 "use strict";
 
 let A=[],B=[],HA=[],HB=[],report=[],lastSummary={};
-
+let runReady=false;
 const $=id=>document.getElementById(id);
 
-function setMessage(msg){
+function setMessage(msg,type=""){
 $("message").textContent=msg;
+$("message").className="notice "+type;
 }
 
-function cleanHeader(value){
-return String(value??"")
-.replace(/^\uFEFF/,"")
-.replace(/^\u200B/,"")
-.trim()
-.replace(/^["']+|["']+$/g,"")
-.trim();
+function cleanHeader(v){
+return String(v??"").replace(/^\uFEFF/,"").replace(/^\u200B/,"").trim().replace(/^["']+|["']+$/g,"").trim();
 }
 
 function detectDelimiter(text){
-let first=text.split(/\r\n|\n|\r/).find(x=>x.trim())||"";
-let candidates=[",",";","\t","|"];
+const first=text.split(/\r\n|\n|\r/).find(x=>x.trim())||"";
+const candidates=[",",";","\t","|"];
 let best=",",max=-1;
-for(let d of candidates){
-let count=0,q=false;
+for(const d of candidates){
+let count=0,quoted=false;
 for(let i=0;i<first.length;i++){
-if(first[i]==='"'){
-if(q&&first[i+1]==='"'){i++}
-else q=!q;
-}else if(first[i]===d&&!q)count++;
+const c=first[i];
+if(c==='"'){
+if(quoted&&first[i+1]==='"')i++;
+else quoted=!quoted;
+}else if(c===d&&!quoted)count++;
 }
-if(count>max){max=count;best=d}
+if(count>max){max=count;best=d;}
 }
 return best;
 }
@@ -317,41 +262,44 @@ return best;
 function parseCSV(text){
 text=String(text??"").replace(/^\uFEFF/,"");
 text=text.replace(/^\s*sep=.\s*(?:\r\n|\n|\r)/i,"");
-let delimiter=detectDelimiter(text);
-let rows=[],row=[],cell="",quoted=false;
+const delimiter=detectDelimiter(text);
+const rows=[];
+let row=[],cell="",quoted=false;
 
 for(let i=0;i<text.length;i++){
-let c=text[i],n=text[i+1];
-
-if(c==='"'&&quoted&&n==='"'){
-cell+='"';i++;
-}else if(c==='"'){
-quoted=!quoted;
-}else if(c===delimiter&&!quoted){
-row.push(cell);cell="";
-}else if((c==="\n"||c==="\r")&&!quoted){
+const c=text[i],n=text[i+1];
+if(c==='"'&&quoted&&n==='"'){cell+='"';i++;}
+else if(c==='"'){quoted=!quoted;}
+else if(c===delimiter&&!quoted){row.push(cell);cell="";}
+else if((c==="\n"||c==="\r")&&!quoted){
 if(c==="\r"&&n==="\n")i++;
 row.push(cell);cell="";
 if(row.some(x=>String(x).trim()!==""))rows.push(row);
 row=[];
-}else{
-cell+=c;
-}
+}else{cell+=c;}
 }
 
-if(quoted)throw Error("CSV contains an unfinished quoted field.");
+if(quoted)throw Error("Unfinished quoted field. Check your CSV file.");
 row.push(cell);
 if(row.some(x=>String(x).trim()!==""))rows.push(row);
 
 if(rows.length<2)throw Error("CSV must contain a header and at least one data row.");
 
-let headers=rows[0].map(cleanHeader);
+const headers=rows[0].map(cleanHeader);
 
+if(headers.length<2){
+throw Error("Only one column was detected. Your file may not be a properly separated CSV. Please save it as CSV (comma delimited) and upload again.");
+}
 if(headers.some(x=>!x))throw Error("Empty column name found in CSV header.");
-if(new Set(headers).size!==headers.length)throw Error("Duplicate column names found in CSV header.");
+if(new Set(headers.map(x=>x.toLowerCase())).size!==headers.length){
+throw Error("Duplicate column names found. Rename duplicate headers and upload again.");
+}
 
-let records=rows.slice(1).map(r=>{
-let obj={};
+const records=rows.slice(1).map((r,index)=>{
+if(r.length>headers.length){
+throw Error("Row "+(index+2)+" has more fields than the header. Check commas or quotation marks.");
+}
+const obj={};
 headers.forEach((h,i)=>obj[h]=String(r[i]??"").trim());
 return obj;
 }).filter(o=>Object.values(o).some(v=>v!==""));
@@ -361,35 +309,34 @@ return {headers,records,delimiter};
 
 async function readFile(file){
 if(!file)throw Error("Please select both CSV files.");
+if(file.size===0)throw Error(file.name+" is empty.");
 if(file.size>5*1024*1024)throw Error(file.name+" exceeds the 5 MB limit.");
 
-let buffer=await file.arrayBuffer();
-let bytes=new Uint8Array(buffer);
+const buffer=await file.arrayBuffer();
+const bytes=new Uint8Array(buffer);
 let encoding="utf-8";
-
 if(bytes.length>=2&&bytes[0]===255&&bytes[1]===254)encoding="utf-16le";
 else if(bytes.length>=2&&bytes[0]===254&&bytes[1]===255)encoding="utf-16be";
 
-let text=new TextDecoder(encoding).decode(buffer);
+const text=new TextDecoder(encoding).decode(buffer);
 return parseCSV(text);
 }
 
 function amount(value){
 if(value===undefined||value===null||String(value).trim()==="")return null;
 let s=String(value).trim();
-let negative=/^\(.*\)$/.test(s);
+const negative=/^\(.*\)$/.test(s);
 s=s.replace(/[₹$€£,\s]/g,"").replace(/[()]/g,"");
-let n=Number(s);
+const n=Number(s);
 if(!Number.isFinite(n))return null;
 return negative?-Math.abs(n):n;
 }
 
 function total(records,col){
 if(!col)return null;
-let sum=0;
-let valid=0;
+let sum=0,valid=0;
 records.forEach(r=>{
-let n=amount(r[col]);
+const n=amount(r[col]);
 if(n!==null){sum+=n;valid++;}
 });
 return valid?Number(sum.toFixed(2)):0;
@@ -400,21 +347,19 @@ if(n===null||n===undefined)return "—";
 return Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 
-function esc(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function choose(id,headers,preferred="",allowBlank=true){
-let el=$(id);
+const el=$(id);
 el.innerHTML="";
-let op=document.createElement("option");
+const op=document.createElement("option");
 op.value="";
 op.textContent=allowBlank?"Not selected":"Select column";
 el.appendChild(op);
 headers.forEach(h=>{
-let option=document.createElement("option");
+const option=document.createElement("option");
 option.value=h;
 option.textContent=h;
 el.appendChild(option);
@@ -427,45 +372,40 @@ return headers.find(h=>regex.test(h))||"";
 }
 
 function setupSelectors(){
-let commonA=HA;
-let commonB=HB;
-
-choose("keyA",commonA,guess(commonA,/invoice.?id|invoice.?no|reference|order.?id|^id$/i),false);
-choose("keyB",commonB,guess(commonB,/invoice.?id|invoice.?no|reference|order.?id|^id$/i),false);
-
+choose("keyA",HA,guess(HA,/invoice.?id|invoice.?no|reference|order.?id|^id$/i),false);
+choose("keyB",HB,guess(HB,/invoice.?id|invoice.?no|reference|order.?id|^id$/i),false);
 choose("amountA",HA,guess(HA,/amount|total|price|value|net/i));
 choose("amountB",HB,guess(HB,/amount|total|price|value|net/i));
-
 choose("qtyA",HA,guess(HA,/quantity|qty/i));
 choose("qtyB",HB,guess(HB,/quantity|qty/i));
-
 choose("dateA",HA,guess(HA,/date/i));
 choose("dateB",HB,guess(HB,/date/i));
 }
 
 function previewTable(headers,records){
-let sample=records.slice(0,5);
 let html="<table><thead><tr>"+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>";
-sample.forEach(r=>{
+records.slice(0,5).forEach(r=>{
 html+="<tr>"+headers.map(h=>"<td>"+esc(r[h])+"</td>").join("")+"</tr>";
 });
-html+="</tbody></table>";
-return html;
+return html+"</tbody></table>";
 }
 
 async function loadFiles(){
 try{
-let fa=$("fileA").files[0],fb=$("fileB").files[0];
-if(!fa||!fb)return;
-
-setMessage("Reading files...");
-let a=await readFile(fa);
-let b=await readFile(fb);
+runReady=false;
+report=[];
+$("dashboard").classList.add("hidden");
+const fa=$("fileA").files[0],fb=$("fileB").files[0];
+if(!fa||!fb){
+setMessage("Select both CSV files before loading them.","error");
+return;
+}
+setMessage("Reading and validating your CSV files...");
+const a=await readFile(fa);
+const b=await readFile(fb);
+if(!a.records.length||!b.records.length)throw Error("Both files must contain at least one data row.");
 
 A=a.records;B=b.records;HA=a.headers;HB=b.headers;
-
-if(!A.length||!B.length)throw Error("Both files must contain at least one data row.");
-
 setupSelectors();
 
 $("fileCount").textContent="2";
@@ -474,11 +414,14 @@ $("engine").textContent="Ready";
 $("previewA").innerHTML=previewTable(HA,A);
 $("previewB").innerHTML=previewTable(HB,B);
 $("previewSection").classList.remove("hidden");
-$("dashboard").classList.add("hidden");
-
-setMessage("Both files loaded. Review the preview and column selections, then run reconciliation.");
+setMessage("Both files validated successfully. Check the column selections and run reconciliation.","success");
 }catch(e){
-setMessage("File error: "+e.message);
+A=[];B=[];HA=[];HB=[];report=[];runReady=false;
+$("fileCount").textContent="0";
+$("recordCount").textContent="0";
+$("engine").textContent="Error";
+$("previewSection").classList.add("hidden");
+setMessage("File validation error: "+e.message,"error");
 }
 }
 
@@ -486,9 +429,9 @@ $("fileA").addEventListener("change",loadFiles);
 $("fileB").addEventListener("change",loadFiles);
 
 function grouped(records,key){
-let map=new Map();
+const map=new Map();
 records.forEach(r=>{
-let k=String(r[key]??"").trim();
+const k=String(r[key]??"").trim();
 if(!k)return;
 if(!map.has(k))map.set(k,[]);
 map.get(k).push(r);
@@ -497,105 +440,76 @@ return map;
 }
 
 function normalDate(value){
-let s=String(value??"").trim();
+const s=String(value??"").trim();
 if(!s)return "";
-let d=new Date(s);
-if(!Number.isNaN(d.getTime()))return d.toISOString().slice(0,10);
+const iso=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+if(iso)return iso[1]+"-"+iso[2].padStart(2,"0")+"-"+iso[3].padStart(2,"0");
 return s.toLowerCase();
 }
 
 function compare(){
 try{
 if(!A.length||!B.length)throw Error("Upload both files or load sample data first.");
-
-let keyA=$("keyA").value;
-let keyB=$("keyB").value;
-
+const keyA=$("keyA").value,keyB=$("keyB").value;
 if(!keyA||!keyB)throw Error("Select a reference column in both files.");
 
-let ac=$("amountA").value,bc=$("amountB").value;
-let qa=$("qtyA").value,qb=$("qtyB").value;
-let da=$("dateA").value,db=$("dateB").value;
+const ac=$("amountA").value,bc=$("amountB").value;
+const qa=$("qtyA").value,qb=$("qtyB").value;
+const da=$("dateA").value,db=$("dateB").value;
 
 if(Boolean(ac)!==Boolean(bc))throw Error("Select amount columns in both files, or leave both unselected.");
 if(Boolean(qa)!==Boolean(qb))throw Error("Select quantity columns in both files, or leave both unselected.");
 if(Boolean(da)!==Boolean(db))throw Error("Select date columns in both files, or leave both unselected.");
 
-let tolerance=Number($("tolerance").value);
+const tolerance=Number($("tolerance").value);
 if(!Number.isFinite(tolerance)||tolerance<0)throw Error("Amount tolerance must be zero or greater.");
 
-let ga=grouped(A,keyA),gb=grouped(B,keyB);
-let keys=[...new Set([...ga.keys(),...gb.keys()])].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+const ga=grouped(A,keyA),gb=grouped(B,keyB);
+const keys=[...new Set([...ga.keys(),...gb.keys()])].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+const blankA=A.filter(r=>!String(r[keyA]??"").trim()).length;
+const blankB=B.filter(r=>!String(r[keyB]??"").trim()).length;
 
-let blankA=A.filter(r=>!String(r[keyA]??"").trim()).length;
-let blankB=B.filter(r=>!String(r[keyB]??"").trim()).length;
-
-let counts={matched:0,amount:0,qty:0,date:0,missing:0,dup:0,blank:blankA+blankB,invalid:0};
+const counts={matched:0,amount:0,qty:0,date:0,missing:0,dup:0,blank:blankA+blankB,invalid:0};
 report=[];
 let netDiff=0;
 
 keys.forEach(k=>{
-let ar=ga.get(k)||[],br=gb.get(k)||[];
-let av=ar.length===1&&ac?amount(ar[0][ac]):null;
-let bv=br.length===1&&bc?amount(br[0][bc]):null;
-let diff=av!==null&&bv!==null?Number((bv-av).toFixed(2)):null;
-let flags=[];
+const ar=ga.get(k)||[],br=gb.get(k)||[];
+const av=ar.length===1&&ac?amount(ar[0][ac]):null;
+const bv=br.length===1&&bc?amount(br[0][bc]):null;
+const diff=av!==null&&bv!==null?Number((bv-av).toFixed(2)):null;
+const flags=[];
 
 if(!ar.length){flags.push("Missing in File A");counts.missing++;}
 if(!br.length){flags.push("Missing in File B");counts.missing++;}
-
 if(ar.length>1){flags.push("Duplicate in File A");counts.dup+=ar.length-1;}
 if(br.length>1){flags.push("Duplicate in File B");counts.dup+=br.length-1;}
 
 if(ar.length===1&&br.length===1){
 if(ac&&bc){
-if(av===null||bv===null){
-flags.push("Amount Missing");
-counts.invalid++;
-}else if(Math.abs(diff)>tolerance){
-flags.push("Amount Mismatch");
-counts.amount++;
-netDiff+=diff;
+if(av===null||bv===null){flags.push("Amount Missing");counts.invalid++;}
+else if(Math.abs(diff)>tolerance){flags.push("Amount Mismatch");counts.amount++;netDiff+=diff;}
 }
-}
-
 if(qa&&qb){
-let x=amount(ar[0][qa]),y=amount(br[0][qb]);
+const x=amount(ar[0][qa]),y=amount(br[0][qb]);
 if(x===null||y===null)flags.push("Quantity Missing");
-else if(Math.abs(x-y)>0.000001){
-flags.push("Quantity Mismatch");
-counts.qty++;
+else if(Math.abs(x-y)>0.000001){flags.push("Quantity Mismatch");counts.qty++;}
 }
-}
-
 if(da&&db){
-let x=normalDate(ar[0][da]),y=normalDate(br[0][db]);
-if(x&&y&&x!==y){
-flags.push("Date Mismatch");
-counts.date++;
+const x=normalDate(ar[0][da]),y=normalDate(br[0][db]);
+if(x&&y&&x!==y){flags.push("Date Mismatch");counts.date++;}
 }
 }
-}
-
-if(!flags.length){
-flags=["Matched"];
-counts.matched++;
-}
-
-let status=flags.length>1?"Multiple Issues":flags[0];
+if(!flags.length){flags.push("Matched");counts.matched++;}
 
 report.push({
-key:k,status,details:flags.join("; "),
-av,bv,diff,aRows:ar.length,bRows:br.length
+key:k,status:flags.length>1?"Multiple Issues":flags[0],
+details:flags.join("; "),av,bv,diff,aRows:ar.length,bRows:br.length
 });
 });
 
-let ta=total(A,ac),tb=total(B,bc);
-
-lastSummary={
-...counts,total:keys.length,netDiff,
-ta,tb,recordsA:A.length,recordsB:B.length
-};
+const ta=total(A,ac),tb=total(B,bc);
+lastSummary={...counts,total:keys.length,netDiff,ta,tb,recordsA:A.length,recordsB:B.length};
 
 $("sTotal").textContent=keys.length;
 $("sMatched").textContent=counts.matched;
@@ -609,47 +523,33 @@ $("sInvalid").textContent=counts.invalid;
 $("sDiff").textContent=money(netDiff);
 $("totalA").textContent=money(ta);
 $("totalB").textContent=money(tb);
-
 $("recordCount").textContent=A.length+B.length;
 $("engine").textContent="Completed";
 $("dashboard").classList.remove("hidden");
-
-setMessage("Reconciliation completed. Review all issues, blank references and duplicate rows before relying on the report.");
-
+runReady=true;
 renderTable();
+setMessage("Reconciliation completed. Review all issues before relying on the report.","success");
 $("dashboard").scrollIntoView({behavior:"smooth"});
-
 }catch(e){
-setMessage("Reconciliation error: "+e.message);
+runReady=false;
+setMessage("Reconciliation error: "+e.message,"error");
 }
 }
 
 function renderTable(){
-let q=$("search").value.toLowerCase().trim();
-let f=$("filter").value;
-
-let rows=report.filter(r=>
-(!q||r.key.toLowerCase().includes(q))&&
-(!f||r.status===f)
-);
+const q=$("search").value.toLowerCase().trim();
+const f=$("filter").value;
+const rows=report.filter(r=>(!q||r.key.toLowerCase().includes(q))&&(!f||r.status===f));
 
 $("tableBody").innerHTML=rows.map(r=>{
-let cls=r.status==="Matched"?"good":
-r.status==="Multiple Issues"?"warn":
-r.status.includes("Mismatch")?"warn":"bad";
-
+const cls=r.status==="Matched"?"good":r.status==="Multiple Issues"?"warn":r.status.includes("Mismatch")?"warn":"bad";
 return `<tr>
-<td>${esc(r.key)}</td>
-<td class="${cls}" title="${esc(r.details)}">${esc(r.status)}</td>
-<td>${esc(r.details)}</td>
-<td>${money(r.av)}</td>
-<td>${money(r.bv)}</td>
-<td>${money(r.diff)}</td>
-<td>${r.aRows}</td>
-<td>${r.bRows}</td>
+<td>${esc(r.key)}</td><td class="${cls}">${esc(r.status)}</td>
+<td>${esc(r.details)}</td><td>${money(r.av)}</td>
+<td>${money(r.bv)}</td><td>${money(r.diff)}</td>
+<td>${r.aRows}</td><td>${r.bRows}</td>
 </tr>`;
 }).join("");
-
 $("shownCount").textContent="Showing "+rows.length+" of "+report.length+" unique references.";
 }
 
@@ -660,43 +560,26 @@ return '"'+s.replace(/"/g,'""')+'"';
 }
 
 function csvDownload(filename,rows){
-let csv=rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
-let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-let url=URL.createObjectURL(blob);
-let a=document.createElement("a");
-a.href=url;
-a.download=filename;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
+const csv=rows.map(row=>row.map(csvCell).join(",")).join("\r\n");
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=filename;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
 function downloadDetailed(){
-if(!report.length)return;
-
-let rows=[[
-"Reference","Status","Issue details",
-"File A amount","File B amount","Difference",
-"File A row count","File B row count"
-]];
-
-report.forEach(r=>{
-rows.push([
-r.key,r.status,r.details,
-r.av??"",r.bv??"",r.diff??"",
-r.aRows,r.bRows
-]);
-});
-
+if(!runReady||!report.length){setMessage("Run reconciliation before downloading reports.","error");return;}
+const rows=[["Reference","Status","Issue details","File A amount","File B amount","Difference","File A row count","File B row count"]];
+report.forEach(r=>rows.push([r.key,r.status,r.details,r.av??"",r.bv??"",r.diff??"",r.aRows,r.bRows]));
 csvDownload("CHILVA_Detailed_Reconciliation.csv",rows);
 }
 
 function downloadSummary(){
-if(!report.length)return;
-
-let s=lastSummary;
-let rows=[
+if(!runReady||!report.length){setMessage("Run reconciliation before downloading reports.","error");return;}
+const s=lastSummary;
+const rows=[
 ["Metric","Result"],
 ["Unique references",s.total],
 ["Records in File A",s.recordsA],
@@ -713,12 +596,11 @@ let rows=[
 ["File A amount total",s.ta??""],
 ["File B amount total",s.tb??""]
 ];
-
 csvDownload("CHILVA_Reconciliation_Summary.csv",rows);
 }
 
 function loadDemo(){
-let a=parseCSV(
+const a=parseCSV(
 "Invoice ID,Amount,Quantity,Date\n"+
 "INV-001,1200,2,2026-12-01\n"+
 "INV-002,2500,5,2026-12-02\n"+
@@ -726,8 +608,7 @@ let a=parseCSV(
 "INV-005,700,2,2026-12-05\n"+
 "INV-005,700,2,2026-12-05"
 );
-
-let b=parseCSV(
+const b=parseCSV(
 "Invoice ID,Amount,Quantity,Date\n"+
 "INV-001,1200,2,2026-12-01\n"+
 "INV-002,2600,5,2026-12-02\n"+
@@ -736,40 +617,31 @@ let b=parseCSV(
 );
 
 A=a.records;B=b.records;HA=a.headers;HB=b.headers;
-
-$("fileA").value="";
-$("fileB").value="";
-
+$("fileA").value="";$("fileB").value="";
 setupSelectors();
-
 $("fileCount").textContent="2 (sample)";
 $("recordCount").textContent=A.length+B.length;
-
+$("engine").textContent="Ready";
 $("previewA").innerHTML=previewTable(HA,A);
 $("previewB").innerHTML=previewTable(HB,B);
 $("previewSection").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
-
-setMessage("Sample data loaded. Press Run full reconciliation to test all modules.");
+report=[];runReady=false;
+setMessage("Sample data loaded. Press Run full reconciliation to test all modules.","success");
 }
 
 function resetAll(){
-A=[];B=[];HA=[];HB=[];report=[];lastSummary={};
-
-$("fileA").value="";
-$("fileB").value="";
-
+A=[];B=[];HA=[];HB=[];report=[];lastSummary={};runReady=false;
+$("fileA").value="";$("fileB").value="";
 ["keyA","keyB","amountA","amountB","qtyA","qtyB","dateA","dateB"].forEach(id=>choose(id,[]));
-
 $("fileCount").textContent="0";
 $("recordCount").textContent="0";
 $("engine").textContent="Ready";
-$("message").textContent="Workspace reset. Upload two CSV files or load sample test.";
-
 $("dashboard").classList.add("hidden");
 $("previewSection").classList.add("hidden");
-$("search").value="";
-$("filter").value="";
+$("search").value="";$("filter").value="";
+$("tolerance").value="0";
+setMessage("Workspace reset. Upload two CSV files or load sample test.");
 }
 </script>
 </body>
