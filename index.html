@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CHILVA InvoiceFlow helps businesses organize invoices, compare financial records and identify discrepancies.">
+<title>CHILVA InvoiceFlow | Invoice Intelligence</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#142238;--muted:#718096;--blue:#315cf5;--line:#e7ebf2;--green:#16875b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:#101c34;color:white;padding:19px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:#7d9aff}
+header small{color:#b8c5dd}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+.hero{margin-bottom:28px}
+.eyebrow{color:var(--blue);font-weight:bold;font-size:12px;letter-spacing:2px}
+h1{font-size:34px;margin:12px 0}
+p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:21px;margin-bottom:17px}
+.card h3{margin-top:0}
+.stat{font-size:27px;font-weight:800;margin:10px 0}
+button,.upload{background:var(--blue);color:white;border:0;padding:12px 17px;border-radius:8px;font-weight:bold;cursor:pointer;display:inline-block}
+button:hover,.upload:hover{opacity:.88}
+button.secondary{background:#eaf0ff;color:var(--blue)}
+.upload{background:#eef2ff;color:var(--blue);border:1px dashed #8ca3ff;padding:25px;width:100%;text-align:center}
+input[type=file]{max-width:100%;margin:12px 0}
+input[type=file]::file-selector-button{padding:9px;border:0;border-radius:6px;background:#dfe7ff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{background:#f6f8fc}
+.result{overflow-x:auto}
+.notice{background:#fff8e8;padding:13px;border-radius:9px;color:#805b17;font-size:13px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.hidden{display:none}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:27px}main{margin:23px auto}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="logo">CHILVA<span>.</span></div>
+<small>INVOICEFLOW · BUSINESS INTELLIGENCE</small>
+</div>
+<small>GLOBAL EDITION</small>
+</header>
+
+<main>
+<section class="hero">
+<div class="eyebrow">SMARTER FINANCE OPERATIONS</div>
+<h1>Invoice intelligence.<br>Business clarity.</h1>
+<p>Compare financial records, identify discrepancies and organize invoice data in one simple workspace.</p>
+</section>
+
+<section class="grid">
+<div class="card"><p>PROCESSING ENGINE</p><div class="stat">Ready</div><small>Browser-based CSV processing</small></div>
+<div class="card"><p>FILES ANALYSED</p><div class="stat" id="count">0</div><small>In this session</small></div>
+<div class="card"><p>PRODUCT VERSION</p><div class="stat">1.0</div><small>Early access preview</small></div>
+</section>
+
+<section class="card">
+<h3>01 · Compare Business Files</h3>
+<p>Upload two CSV files containing matching records. Choose a common reference column such as Invoice ID.</p>
+<div class="grid">
+<div>
+<label><b>File A – Purchase Orders</b></label><br>
+<input id="fileA" type="file" accept=".csv,text/csv">
+</div>
+<div>
+<label><b>File B – Invoices</b></label><br>
+<input id="fileB" type="file" accept=".csv,text/csv">
+</div>
+<div>
+<label><b>Matching Column</b></label><br>
+<input id="key" value="Invoice ID" style="padding:12px;width:100%;border:1px solid #ddd;border-radius:8px">
+</div>
+</div>
+<button onclick="compareFiles()">Compare Files</button>
+<button class="secondary" onclick="downloadReport()" id="download" style="display:none">Download Report</button>
+<div id="status" style="margin-top:15px"></div>
+</section>
+
+<section class="card">
+<h3>02 · Matching Results</h3>
+<div id="results"><p>Your comparison results will appear here.</p></div>
+</section>
+
+<section class="card">
+<h3>03 · Our Platform</h3>
+<div class="grid">
+<div><b>Invoice Processing</b><p>Organize invoice information.</p></div>
+<div><b>Duplicate Detection</b><p>Identify repeated records.</p></div>
+<div><b>Data Reconciliation</b><p>Find missing and mismatched entries.</p></div>
+</div>
+</section>
+
+<section class="notice">
+<strong>Privacy notice:</strong> Files selected in this preview are processed locally in your browser. They are not uploaded to a server by this tool. Do not use confidential business data until the production security system is implemented.
+</section>
+</main>
+
+<footer>
+CHILVA Technologies · InvoiceFlow<br>
+Independent business data processing platform.<br>
+Preview version · No payment or account system enabled.
+</footer>
+
+<script>
+let report=[];
+function parseCSV(text){
+const rows=[];
+let row=[],cell="",quoted=false;
+for(let i=0;i<text.length;i++){
+const c=text[i];
+if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}
+else if(c==='"'){quoted=!quoted}
+else if(c===','&&!quoted){row.push(cell);cell=""}
+else if((c==='\n'||c==='\r')&&!quoted){
+if(c==='\r'&&text[i+1]==='\n')i++;
+row.push(cell);
+if(row.some(x=>x.trim()!==""))rows.push(row);
+row=[];cell="";
+}else cell+=c;
+}
+row.push(cell);
+if(row.some(x=>x.trim()!==""))rows.push(row);
+return rows;
+}
+function compareFiles(){
+const a=document.getElementById("fileA").files[0];
+const b=document.getElementById("fileB").files[0];
+const key=document.getElementById("key").value.trim();
+const status=document.getElementById("status");
+if(!a||!b){status.textContent="Please select both CSV files.";return}
+if(!key){status.textContent="Enter a matching column.";return}
+if(a.size>5*1024*1024||b.size>5*1024*1024){status.textContent="Each file must be below 5 MB.";return}
+Promise.all([a.text(),b.text()]).then(([ta,tb])=>{
+const A=parseCSV(ta),B=parseCSV(tb);
+if(A.length<2||B.length<2){status.textContent="Both files need headers and at least one record.";return}
+const ha=A[0].map(x=>x.trim().toLowerCase());
+const hb=B[0].map(x=>x.trim().toLowerCase());
+const ia=ha.indexOf(key.toLowerCase()),ib=hb.indexOf(key.toLowerCase());
+if(ia<0||ib<0){status.textContent="Matching column not found in both files.";return}
+const map=new Map();
+B.slice(1).forEach(r=>{
+const k=(r[ib]||"").trim();
+if(k){if(!map.has(k))map.set(k,[]);map.get(k).push(r)}
+});
+report=[];
+const seen=new Set();
+A.slice(1).forEach(r=>{
+const k=(r[ia]||"").trim();
+if(!k){report.push({id:"",result:"Missing reference",a:r.join(" | "),b:""});return}
+if(seen.has(k)){report.push({id:k,result:"Duplicate in File A",a:r.join(" | "),b:""});return}
+seen.add(k);
+const matches=map.get(k);
+if(!matches){report.push({id:k,result:"Missing in File B",a:r.join(" | "),b:""});return}
+report.push({id:k,result:matches.length>1?"Multiple matches in File B":"Matched",a:r.join(" | "),b:matches[0].join(" | ")});
+});
+map.forEach((rows,k)=>{
+if(!seen.has(k))report.push({id:k,result:"Missing in File A",a:"",b:rows[0].join(" | ")});
+});
+const matched=report.filter(x=>x.result==="Matched").length;
+const issues=report.length-matched;
+document.getElementById("count").textContent="2";
+document.getElementById("results").innerHTML=
+'<div class="grid"><div><small>Total records</small><div class="stat">'+report.length+'</div></div><div><small>Matched</small><div class="stat" style="color:green">'+matched+'</div></div><div><small>Issues</small><div class="stat" style="color:#c07819">'+issues+'</div></div></div>'+
+'<div class="result"><table><thead><tr><th>Reference</th><th>Status</th><th>File A</th><th>File B</th></tr></thead><tbody>'+
+report.map(x=>'<tr><td>'+escapeHTML(x.id)+'</td><td>'+escapeHTML(x.result)+'</td><td>'+escapeHTML(x.a)+'</td><td>'+escapeHTML(x.b)+'</td></tr>').join('')+
+'</tbody></table></div>';
+document.getElementById("download").style.display="inline-block";
+status.textContent="Comparison completed. Please review all records before relying on the results.";
+}).catch(()=>{status.textContent="Unable to read files. Please check your CSV format."});
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function downloadReport(){
+const rows=[["Reference","Status","File A","File B"],...report.map(x=>[x.id,x.result,x.a,x.b])];
+const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+const link=document.createElement("a");
+link.href=url;link.download="chilva-reconciliation-report.csv";link.click();
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
