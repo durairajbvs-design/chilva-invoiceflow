@@ -3,362 +3,418 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CHILVA InvoiceFlow - Business invoice reconciliation, duplicate detection and financial record comparison.">
-<title>CHILVA InvoiceFlow | Business Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CHILVA InvoiceFlow - Invoice matching, duplicate detection and financial reconciliation for businesses.">
+<title>CHILVA InvoiceFlow | Reconciliation Workspace</title>
 <style>
-:root {
-  --bg:#09111f;--panel:#111d30;--panel2:#17253a;
-  --text:#edf4ff;--muted:#9aabc2;--line:#293b55;
-  --blue:#61a9ff;--green:#39d6a0;--red:#ff7777;
-  --yellow:#ffc76b;
-}
+:root{--bg:#08111f;--panel:#111e31;--panel2:#192941;--line:#2a3e59;--text:#edf4ff;--muted:#9aacc3;--blue:#65adff;--green:#40d6a1;--red:#ff7777;--yellow:#ffca70}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;line-height:1.6;
-}
-.container{width:min(1100px,94%);margin:auto}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{font-size:23px;font-weight:900;letter-spacing:2px}
-.brand span{color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Arial,sans-serif}
+.container{width:min(1150px,94%);margin:auto}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:900;letter-spacing:2px}
+.brand span,h1 span{color:var(--blue)}
 .eyebrow{font-size:11px;color:var(--green);letter-spacing:2px;font-weight:bold}
-.hero{padding:45px 0 30px}
+.hero{padding:42px 0 24px}
 h1{font-size:clamp(34px,7vw,55px);line-height:1.08;margin:12px 0}
-h1 span{color:var(--blue)}
-p{color:var(--muted)}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:22px;margin:18px 0;
-}
-.section-title{font-size:19px;font-weight:bold;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stat{
- background:var(--panel2);padding:17px;border-radius:12px;
- border:1px solid var(--line)
-}
-.stat small{color:var(--muted);display:block}
-.stat strong{font-size:25px;display:block;margin-top:5px}
+p,.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px;margin:17px 0}
+.heading{font-size:19px;font-weight:bold;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel2);padding:15px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.stat small{display:block;color:var(--muted)}
+.stat strong{display:block;font-size:25px;overflow-wrap:anywhere}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-input,select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid var(--line);background:#0b1728;
- color:white;font-size:15px;
-}
-button{
- padding:13px 18px;border:0;border-radius:9px;
- background:var(--blue);color:#071323;font-weight:bold;
- font-size:15px;cursor:pointer;margin-top:14px;
-}
-button:disabled{opacity:.5}
-button.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+input,select{width:100%;padding:12px;background:#0a1728;color:white;border:1px solid var(--line);border-radius:9px;font-size:14px}
+button{padding:12px 16px;border:0;border-radius:9px;background:var(--blue);color:#071323;font-weight:bold;font-size:14px;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 button.green{background:var(--green)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.notice{font-size:12px;color:var(--muted)}
-.status{padding:12px;border-radius:9px;background:var(--panel2);margin-top:14px}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}
-th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--blue);background:var(--panel2)}
-.tag{font-weight:bold}
-.matched{color:var(--green)}
-.mismatch{color:var(--yellow)}
-.missing,.duplicate{color:var(--red)}
-.hidden{display:none}
-footer{padding:30px 0 45px;border-top:1px solid var(--line);margin-top:35px}
-@media(max-width:650px){
- .grid{grid-template-columns:1fr}
- .panel{padding:16px}
- .hero{padding-top:30px}
-}
+button.red{background:#572d38;color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.notice{background:var(--panel2);padding:12px;border-radius:9px;color:var(--muted);font-size:13px;margin-top:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:800px;font-size:13px}
+th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--blue);background:var(--panel2);position:sticky;top:0}
+.good{color:var(--green);font-weight:bold}
+.warn{color:var(--yellow);font-weight:bold}
+.bad{color:var(--red);font-weight:bold}
+.hidden{display:none!important}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--panel2);font-size:11px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:28px 0 40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:750px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.two{grid-template-columns:1fr}.panel{padding:15px}}
+@media print{body{background:white;color:black}.panel,.stat{background:white;color:black;border:1px solid #bbb}p,.muted,.stat small{color:#444}button,input,select,header .eyebrow,.no-print{display:none!important}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{white-space:normal;color:black}}
 </style>
 </head>
 <body>
 <header>
- <div class="container">
-  <div class="brand">CHILVA<span>.</span></div>
-  <div class="eyebrow">INVOICEFLOW · BUSINESS INTELLIGENCE</div>
- </div>
+<div class="container">
+ <div class="brand">CHILVA<span>.</span></div>
+ <div class="eyebrow">INVOICEFLOW · BUSINESS INTELLIGENCE · VERSION 2.0</div>
+</div>
 </header>
 
 <main class="container">
- <section class="hero">
-  <div class="eyebrow">GLOBAL EDITION · VERSION 1.1</div>
-  <h1>Invoice intelligence.<br><span>Business clarity.</span></h1>
-  <p>Compare financial records, detect amount differences, identify duplicates and organize invoice data in one workspace.</p>
- </section>
+<section class="hero">
+ <div class="eyebrow">GLOBAL BUSINESS RECONCILIATION WORKSPACE</div>
+ <h1>Invoice intelligence.<br><span>Business clarity.</span></h1>
+ <p>Compare business records, detect duplicates, identify missing invoices and reconcile financial amounts in one workspace.</p>
+</section>
 
- <section class="grid">
-  <div class="stat"><small>PROCESSING ENGINE</small><strong id="engine">Ready</strong><small>Browser-based processing</small></div>
-  <div class="stat"><small>FILES ANALYSED</small><strong id="filesCount">0</strong><small>In this session</small></div>
-  <div class="stat"><small>RECORDS CHECKED</small><strong id="recordsCount">0</strong><small>Comparison records</small></div>
-  <div class="stat"><small>PRODUCT VERSION</small><strong>1.1</strong><small>Early access preview</small></div>
- </section>
+<section class="stats">
+ <div class="stat"><small>ENGINE STATUS</small><strong id="engine">Ready</strong></div>
+ <div class="stat"><small>FILES ANALYSED</small><strong id="fileCount">0</strong></div>
+ <div class="stat"><small>RECORDS CHECKED</small><strong id="recordCount">0</strong></div>
+ <div class="stat"><small>PRODUCT VERSION</small><strong>2.0</strong></div>
+</section>
 
- <section class="panel">
-  <div class="section-title">01 · Compare Business Files</div>
-  <p>Upload two CSV files containing financial records. Choose the common reference column and amount columns.</p>
+<section class="panel">
+ <div class="heading">01 · Upload business files</div>
+ <p>Upload two CSV files. File A can contain purchase orders and File B can contain invoices.</p>
+ <div class="grid">
+  <div><label>File A – Purchase Orders</label><input type="file" id="fileA" accept=".csv,text/csv"></div>
+  <div><label>File B – Invoices</label><input type="file" id="fileB" accept=".csv,text/csv"></div>
+ </div>
+ <div class="notice">CSV format only · Maximum 5 MB per file · Files are processed locally in this browser.</div>
+ <div class="actions">
+  <button class="secondary" onclick="loadDemo()">Load sample test</button>
+  <button class="secondary" onclick="resetAll()">Reset workspace</button>
+ </div>
+ <div id="message" class="notice">Ready. Upload two CSV files or load the sample test.</div>
+</section>
 
-  <div class="grid">
-   <div>
-    <label>File A – Purchase Orders</label>
-    <input type="file" id="fileA" accept=".csv,text/csv">
-   </div>
-   <div>
-    <label>File B – Invoices</label>
-    <input type="file" id="fileB" accept=".csv,text/csv">
-   </div>
+<section class="panel">
+ <div class="heading">02 · Reconciliation settings</div>
+ <div class="grid">
+  <div><label>Matching reference column</label><select id="keyCol"><option value="">Upload files first</option></select></div>
+  <div><label>Amount column – File A</label><select id="amountA"><option value="">Not selected</option></select></div>
+  <div><label>Amount column – File B</label><select id="amountB"><option value="">Not selected</option></select></div>
+  <div><label>Quantity column – File A (optional)</label><select id="qtyA"><option value="">Not selected</option></select></div>
+  <div><label>Quantity column – File B (optional)</label><select id="qtyB"><option value="">Not selected</option></select></div>
+  <div><label>Date column – File A (optional)</label><select id="dateA"><option value="">Not selected</option></select></div>
+  <div><label>Date column – File B (optional)</label><select id="dateB"><option value="">Not selected</option></select></div>
+  <div><label>Amount tolerance</label><input id="tolerance" type="number" min="0" step="0.01" value="0"></div>
+ </div>
+ <div class="actions">
+  <button onclick="compare()">Run full reconciliation</button>
+ </div>
+ <p class="muted">Optional fields are checked only when matching columns are selected in both files. Amount tolerance is the maximum permitted absolute difference.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="heading">03 · Reconciliation dashboard</div>
+ <div class="stats">
+  <div class="stat"><small>Unique references</small><strong id="sTotal">0</strong></div>
+  <div class="stat"><small>Matched records</small><strong class="good" id="sMatched">0</strong></div>
+  <div class="stat"><small>Amount mismatches</small><strong class="warn" id="sAmount">0</strong></div>
+  <div class="stat"><small>Quantity mismatches</small><strong class="warn" id="sQty">0</strong></div>
+  <div class="stat"><small>Date mismatches</small><strong class="warn" id="sDate">0</strong></div>
+  <div class="stat"><small>Missing references</small><strong class="bad" id="sMissing">0</strong></div>
+  <div class="stat"><small>Duplicate references</small><strong class="bad" id="sDup">0</strong></div>
+  <div class="stat"><small>Amount difference (B − A)</small><strong id="sDiff">0</strong></div>
+ </div>
+
+ <div class="panel">
+  <div class="heading">04 · Financial totals</div>
+  <div class="two">
+   <div class="stat"><small>File A total amount</small><strong id="totalA">—</strong></div>
+   <div class="stat"><small>File B total amount</small><strong id="totalB">—</strong></div>
   </div>
+  <p class="muted">Totals include all rows with valid numeric amounts, including duplicate rows. Review duplicates before using totals for accounting.</p>
+ </div>
 
-  <div class="grid">
-   <div>
-    <label>Matching Reference Column</label>
-    <select id="keyColumn">
-     <option value="">Upload files first</option>
+ <div class="panel">
+  <div class="heading">05 · Detailed reconciliation report</div>
+  <div class="grid no-print">
+   <div><label>Search reference</label><input id="search" placeholder="Search invoice ID..." oninput="renderTable()"></div>
+   <div><label>Filter by status</label>
+    <select id="filter" onchange="renderTable()">
+     <option value="">All statuses</option>
+     <option>Matched</option>
+     <option>Amount Mismatch</option>
+     <option>Quantity Mismatch</option>
+     <option>Date Mismatch</option>
+     <option>Missing in File A</option>
+     <option>Missing in File B</option>
+     <option>Duplicate in File A</option>
+     <option>Duplicate in File B</option>
+     <option>Duplicate in Both</option>
+     <option>Amount Missing</option>
+     <option>Multiple Issues</option>
     </select>
    </div>
-   <div>
-    <label>Amount Column – File A</label>
-    <select id="amountA"><option value="">Auto detect</option></select>
-   </div>
-   <div>
-    <label>Amount Column – File B</label>
-    <select id="amountB"><option value="">Auto detect</option></select>
-   </div>
   </div>
+  <div class="tablewrap">
+   <table>
+    <thead><tr>
+     <th>Reference</th><th>Status</th><th>File A amount</th><th>File B amount</th><th>Difference</th><th>File A rows</th><th>File B rows</th>
+    </tr></thead>
+    <tbody id="tableBody"></tbody>
+   </table>
+  </div>
+  <div class="actions no-print">
+   <button class="green" onclick="downloadDetailed()">Download detailed CSV</button>
+   <button class="secondary" onclick="downloadSummary()">Download summary CSV</button>
+   <button class="secondary" onclick="window.print()">Print report</button>
+  </div>
+  <p id="shownCount" class="muted"></p>
+ </div>
+</section>
 
-  <div class="actions">
-   <button id="compareBtn" onclick="compareFiles()">Compare Files</button>
-   <button class="secondary" onclick="resetAll()">Reset</button>
-  </div>
-  <div id="message" class="status">Ready. Upload two CSV files to begin.</div>
-  <p class="notice">CSV files only. Maximum 5 MB per file. Do not upload confidential information in this preview.</p>
- </section>
-
- <section id="results" class="hidden">
-  <div class="section-title">02 · Matching Results</div>
-  <div class="grid">
-   <div class="stat"><small>Total unique records</small><strong id="total">0</strong></div>
-   <div class="stat"><small>Matched</small><strong class="matched" id="matched">0</strong></div>
-   <div class="stat"><small>Amount mismatches</small><strong class="mismatch" id="mismatches">0</strong></div>
-   <div class="stat"><small>Missing records</small><strong class="missing" id="missing">0</strong></div>
-   <div class="stat"><small>Duplicate records</small><strong class="duplicate" id="duplicates">0</strong></div>
-   <div class="stat"><small>Total amount difference</small><strong id="difference">0</strong></div>
-  </div>
-
-  <div class="panel">
-   <div class="section-title">03 · Detailed Reconciliation</div>
-   <div class="table-wrap">
-    <table>
-     <thead>
-      <tr>
-       <th>Reference</th><th>Status</th><th>File A Amount</th>
-       <th>File B Amount</th><th>Difference</th>
-      </tr>
-     </thead>
-     <tbody id="resultBody"></tbody>
-    </table>
-   </div>
-   <button class="green" onclick="downloadReport()">Download Detailed CSV Report</button>
-  </div>
- </section>
-
- <section class="panel">
-  <div class="section-title">04 · Platform Capabilities</div>
-  <div class="grid">
-   <div><strong>Invoice Processing</strong><p>Organize invoice information.</p></div>
-   <div><strong>Duplicate Detection</strong><p>Identify repeated reference records.</p></div>
-   <div><strong>Amount Reconciliation</strong><p>Find financial amount differences.</p></div>
-   <div><strong>Missing Records</strong><p>Identify records absent from either file.</p></div>
-  </div>
- </section>
+<section class="panel">
+ <div class="heading">06 · Platform modules</div>
+ <div class="grid">
+  <div><strong>Invoice matching</strong><p>Match records using a common reference.</p></div>
+  <div><strong>Duplicate detection</strong><p>Find repeated references in each file.</p></div>
+  <div><strong>Financial reconciliation</strong><p>Compare amounts and calculate differences.</p></div>
+  <div><strong>Quantity validation</strong><p>Compare quantities when both files contain them.</p></div>
+  <div><strong>Date validation</strong><p>Identify differences in supplied date fields.</p></div>
+  <div><strong>Export reports</strong><p>Download detailed and summary CSV reports.</p></div>
+ </div>
+</section>
 </main>
 
-<footer>
- <div class="container">
-  <strong>CHILVA Technologies · InvoiceFlow</strong>
-  <p>Independent business data processing platform.</p>
-  <p class="notice">Preview version. No account, cloud storage or payment system enabled.</p>
-  <p class="notice">Privacy: Files are processed locally in your browser and are not uploaded by this tool. This preview is not a certified financial or accounting system.</p>
- </div>
-</footer>
+<footer><div class="container">
+ <strong>CHILVA Technologies · InvoiceFlow</strong>
+ <p>Independent business data processing platform.</p>
+ <p class="muted">Version 2.0 · Browser-based early access prototype.</p>
+ <p class="muted">Files selected here are processed locally in the browser and are not uploaded by this tool. No login, cloud database, payment system, PDF extraction or production security system is enabled. Do not use confidential financial records. This is not a certified accounting system.</p>
+</div></footer>
 
 <script>
-let dataA=[],dataB=[],headersA=[],headersB=[],report=[];
+"use strict";
+let A=[],B=[],HA=[],HB=[],report=[],lastSummary={};
 const $=id=>document.getElementById(id);
 
 function parseCSV(text){
- const rows=[];let row=[],cell="",quoted=false;
  text=text.replace(/^\uFEFF/,"");
+ let rows=[],row=[],cell="",q=false;
  for(let i=0;i<text.length;i++){
-  const c=text[i],next=text[i+1];
-  if(c === '"' && quoted && next === '"'){cell+='"';i++;}
-  else if(c === '"'){quoted=!quoted;}
-  else if(c === "," && !quoted){row.push(cell);cell="";}
-  else if((c === "\n" || c === "\r") && !quoted){
-   if(c==="\r"&&next==="\n")i++;
+  let c=text[i],n=text[i+1];
+  if(c==='"'&&q&&n==='"'){cell+='"';i++}
+  else if(c==='"')q=!q;
+  else if(c===","&&!q){row.push(cell);cell=""}
+  else if((c==="\n"||c==="\r")&&!q){
+   if(c==="\r"&&n==="\n")i++;
    row.push(cell);cell="";
-   if(row.some(v=>v.trim()!==""))rows.push(row);
+   if(row.some(x=>x.trim()!==""))rows.push(row);
    row=[];
   }else cell+=c;
  }
+ if(q)throw Error("CSV contains an unfinished quoted field.");
  row.push(cell);
- if(row.some(v=>v.trim()!==""))rows.push(row);
- if(rows.length<2)throw new Error("CSV must contain a header and at least one data row.");
- const headers=rows[0].map(x=>x.trim());
- const records=rows.slice(1).map(r=>{
-  const obj={};
-  headers.forEach((h,i)=>obj[h]=(r[i]||"").trim());
-  return obj;
- }).filter(obj=>Object.values(obj).some(v=>v!==""));
+ if(row.some(x=>x.trim()!==""))rows.push(row);
+ if(rows.length<2)throw Error("CSV must have a header and at least one record.");
+ let headers=rows[0].map(x=>x.trim());
+ if(headers.some(x=>!x))throw Error("Empty column name found in CSV header.");
+ if(new Set(headers).size!==headers.length)throw Error("Duplicate column names found in CSV header.");
+ let records=rows.slice(1).map(r=>{
+  let o={};headers.forEach((h,i)=>o[h]=(r[i]||"").trim());return o;
+ }).filter(o=>Object.values(o).some(v=>v!==""));
  return {headers,records};
 }
-
-function detectAmount(headers){
- return headers.find(h=>/(amount|total|price|value|invoice.?total|net)/i.test(h))||"";
+function amount(v){
+ if(v===undefined||v===null||String(v).trim()==="")return null;
+ let s=String(v).trim();
+ let negative=/^\(.*\)$/.test(s);
+ s=s.replace(/[₹$€£,\s]/g,"").replace(/[()]/g,"");
+ let n=Number(s);
+ if(!Number.isFinite(n))return null;
+ return negative?-Math.abs(n):n;
 }
-
-function fillSelect(id,headers,preferred){
- const el=$(id);el.innerHTML="";
- const blank=document.createElement("option");
- blank.value="";blank.textContent="Select column";
- el.appendChild(blank);
- headers.forEach(h=>{
-  const op=document.createElement("option");
-  op.value=h;op.textContent=h;el.appendChild(op);
- });
+function total(records,col){
+ if(!col)return null;
+ let sum=0,valid=0;
+ records.forEach(r=>{let n=amount(r[col]);if(n!==null){sum+=n;valid++}});
+ return valid?sum:0;
+}
+function money(n){
+ return n===null||n===undefined?"—":n.toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function choose(id,headers,preferred="",allowBlank=true){
+ let el=$(id);el.innerHTML="";
+ let op=document.createElement("option");op.value="";op.textContent=allowBlank?"Not selected":"Select column";el.appendChild(op);
+ headers.forEach(h=>{let x=document.createElement("option");x.value=h;x.textContent=h;el.appendChild(x)});
  if(preferred&&headers.includes(preferred))el.value=preferred;
 }
-
+function guess(headers,regex){return headers.find(h=>regex.test(h))||""}
 async function readFile(file){
- if(!file)throw new Error("Please select both CSV files.");
- if(file.size>5*1024*1024)throw new Error(file.name+" exceeds the 5 MB limit.");
+ if(!file)throw Error("Please select both CSV files.");
+ if(file.size>5*1024*1024)throw Error(file.name+" exceeds the 5 MB limit.");
  return parseCSV(await file.text());
 }
-
 async function loadFiles(){
  try{
-  const fa=$("fileA").files[0],fb=$("fileB").files[0];
+  let fa=$("fileA").files[0],fb=$("fileB").files[0];
   if(!fa||!fb)return;
-  const a=await readFile(fa),b=await readFile(fb);
-  dataA=a.records;dataB=b.records;
-  headersA=a.headers;headersB=b.headers;
-  const common=headersA.filter(h=>headersB.includes(h));
-  if(!common.length)throw new Error("No common column found. Both files need a shared reference column.");
-  fillSelect("keyColumn",common,common.find(h=>/invoice.?id|invoice.?no|reference|order.?id|id/i.test(h))||common[0]);
-  fillSelect("amountA",headersA,detectAmount(headersA));
-  fillSelect("amountB",headersB,detectAmount(headersB));
-  $("message").textContent="Both files loaded successfully. Select the reference and amount columns.";
-  $("filesCount").textContent="2";
+  let a=await readFile(fa),b=await readFile(fb);
+  A=a.records;B=b.records;HA=a.headers;HB=b.headers;
+  setupSelectors();
+  $("fileCount").textContent="2";
   $("engine").textContent="Ready";
- }catch(e){$("message").textContent=e.message;}
+  $("message").textContent="Files loaded. Check your column selections before running reconciliation.";
+  $("dashboard").classList.add("hidden");
+ }catch(e){$("message").textContent=e.message}
+}
+function setupSelectors(){
+ let common=HA.filter(h=>HB.includes(h));
+ if(!common.length)throw Error("The two files have no common column names.");
+ choose("keyCol",common,guess(common,/invoice.?id|invoice.?no|reference|order.?id|^id$/i)||common[0],false);
+ choose("amountA",HA,guess(HA,/amount|total|price|value|net/i));
+ choose("amountB",HB,guess(HB,/amount|total|price|value|net/i));
+ choose("qtyA",HA,guess(HA,/quantity|qty/i));
+ choose("qtyB",HB,guess(HB,/quantity|qty/i));
+ choose("dateA",HA,guess(HA,/date/i));
+ choose("dateB",HB,guess(HB,/date/i));
 }
 $("fileA").addEventListener("change",loadFiles);
 $("fileB").addEventListener("change",loadFiles);
 
-function amount(value){
- if(value===undefined||value===null||String(value).trim()==="")return null;
- let cleaned=String(value).replace(/[₹$€£,\s]/g,"").replace(/[()]/g,"");
- if(/^\-/.test(cleaned))return Number(cleaned);
- if(/^\(.*\)$/.test(String(value).trim()))cleaned="-"+cleaned;
- const n=Number(cleaned);
- return Number.isFinite(n)?n:null;
+function grouped(records,key){
+ let m=new Map();
+ records.forEach(r=>{
+  let k=String(r[key]||"").trim();
+  if(!k)return;
+  if(!m.has(k))m.set(k,[]);
+  m.get(k).push(r);
+ });
+ return m;
 }
-function money(n){
- if(n===null||n===undefined)return "—";
- return n.toLocaleString("en-IN",{maximumFractionDigits:2});
+function normalDate(v){
+ let s=String(v||"").trim();
+ if(!s)return "";
+ let d=new Date(s);
+ if(!Number.isNaN(d.getTime()))return d.toISOString().slice(0,10);
+ return s.toLowerCase();
 }
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function compareFiles(){
+function compare(){
  try{
-  if(!dataA.length||!dataB.length)throw new Error("Upload both CSV files first.");
-  const key=$("keyColumn").value;
-  if(!key)throw new Error("Select a matching reference column.");
-  const colA=$("amountA").value,colB=$("amountB").value;
-  if(Boolean(colA)!==Boolean(colB))throw new Error("Select amount columns in both files, or leave both unselected.");
-  if(colA&&colB&&(!headersA.includes(colA)||!headersB.includes(colB)))throw new Error("Invalid amount column.");
-  const group=(records,col)=>{
-   const m=new Map();
-   records.forEach(r=>{
-    const k=String(r[col]||"").trim();
-    if(!k)return;
-    if(!m.has(k))m.set(k,[]);
-    m.get(k).push(r);
-   });
-   return m;
-  };
-  const a=group(dataA,key),b=group(dataB,key);
-  const keys=[...new Set([...a.keys(),...b.keys()])].sort();
+  if(!A.length||!B.length)throw Error("Upload both files or load sample data first.");
+  let key=$("keyCol").value;
+  if(!key)throw Error("Select a matching reference column.");
+  let ac=$("amountA").value,bc=$("amountB").value;
+  let qa=$("qtyA").value,qb=$("qtyB").value;
+  let da=$("dateA").value,db=$("dateB").value;
+  if(Boolean(ac)!==Boolean(bc))throw Error("Select amount columns in both files, or leave both unselected.");
+  if(Boolean(qa)!==Boolean(qb))throw Error("Select quantity columns in both files, or leave both unselected.");
+  if(Boolean(da)!==Boolean(db))throw Error("Select date columns in both files, or leave both unselected.");
+  let tolerance=Number($("tolerance").value);
+  if(!Number.isFinite(tolerance)||tolerance<0)throw Error("Amount tolerance must be zero or greater.");
+  let ga=grouped(A,key),gb=grouped(B,key);
+  let keys=[...new Set([...ga.keys(),...gb.keys()])].sort();
+  let counts={matched:0,amount:0,qty:0,date:0,missing:0,dup:0};
   report=[];
-  let matched=0,mismatch=0,missing=0,duplicates=0,totalDiff=0;
+  let netDiff=0;
   keys.forEach(k=>{
-   const aa=a.get(k)||[],bb=b.get(k)||[];
-   let status="Matched",av=null,bv=null,diff=null;
-   if(aa.length>1||bb.length>1){
-    status="Duplicate";
-    duplicates+=(Math.max(0,aa.length-1)+Math.max(0,bb.length-1));
-   }
-   else if(!aa.length||!bb.length){status="Missing";missing++;}
-   else if(colA&&colB){
-    av=amount(aa[0][colA]);bv=amount(bb[0][colB]);
-    if(av===null||bv===null)status="Amount Missing";
-    else{
-     diff=Number((bv-av).toFixed(2));
-     if(Math.abs(diff)>0.009){status="Amount Mismatch";mismatch++;totalDiff+=diff;}
-     else matched++;
+   let ar=ga.get(k)||[],br=gb.get(k)||[];
+   let av=ar.length===1&&ac?amount(ar[0][ac]):null;
+   let bv=br.length===1&&bc?amount(br[0][bc]):null;
+   let diff=av!==null&&bv!==null?Number((bv-av).toFixed(2)):null;
+   let flags=[];
+   if(!ar.length){flags.push("Missing in File A");counts.missing++}
+   if(!br.length){flags.push("Missing in File B");counts.missing++}
+   if(ar.length>1){flags.push("Duplicate in File A");counts.dup+=ar.length-1}
+   if(br.length>1){flags.push("Duplicate in File B");counts.dup+=br.length-1}
+   if(ar.length===1&&br.length===1){
+    if(ac&&bc){
+     if(av===null||bv===null)flags.push("Amount Missing");
+     else if(Math.abs(diff)>tolerance){flags.push("Amount Mismatch");counts.amount++;netDiff+=diff}
     }
-   }else matched++;
-   if(aa.length===1&&colA)av=amount(aa[0][colA]);
-   if(bb.length===1&&colB)bv=amount(bb[0][colB]);
-   if(diff===null&&av!==null&&bv!==null)diff=Number((bv-av).toFixed(2));
-   report.push({key:k,status,av,bv,diff});
+    if(qa&&qb){
+     let x=amount(ar[0][qa]),y=amount(br[0][qb]);
+     if(x===null||y===null)flags.push("Quantity Missing");
+     else if(Math.abs(x-y)>0.000001){flags.push("Quantity Mismatch");counts.qty++}
+    }
+    if(da&&db){
+     let x=normalDate(ar[0][da]),y=normalDate(br[0][db]);
+     if(x&&y&&x!==y){flags.push("Date Mismatch");counts.date++}
+    }
+   }
+   if(!flags.length){flags=["Matched"];counts.matched++}
+   let status=flags.length>1?"Multiple Issues":flags[0];
+   report.push({key,status,details:flags.join("; "),av,bv,diff,aRows:ar.length,bRows:br.length});
   });
-  $("total").textContent=keys.length;
-  $("matched").textContent=matched;
-  $("mismatches").textContent=mismatch;
-  $("missing").textContent=missing;
-  $("duplicates").textContent=duplicates;
-  $("difference").textContent=money(totalDiff);
-  $("recordsCount").textContent=keys.length;
-  $("resultBody").innerHTML=report.map(r=>{
-   const cls=r.status==="Matched"?"matched":r.status==="Amount Mismatch"?"mismatch":r.status==="Duplicate"?"duplicate":"missing";
-   return `<tr>
-    <td>${escapeHTML(r.key)}</td>
-    <td class="${cls}">${escapeHTML(r.status)}</td>
-    <td>${money(r.av)}</td><td>${money(r.bv)}</td>
-    <td>${money(r.diff)}</td>
-   </tr>`;
-  }).join("");
-  $("results").classList.remove("hidden");
-  $("message").textContent="Comparison completed. Review all records before relying on the results.";
+  let ta=total(A,ac),tb=total(B,bc);
+  lastSummary={...counts,total:keys.length,netDiff,ta,tb};
+  $("sTotal").textContent=keys.length;
+  $("sMatched").textContent=counts.matched;
+  $("sAmount").textContent=counts.amount;
+  $("sQty").textContent=counts.qty;
+  $("sDate").textContent=counts.date;
+  $("sMissing").textContent=counts.missing;
+  $("sDup").textContent=counts.dup;
+  $("sDiff").textContent=money(netDiff);
+  $("totalA").textContent=money(ta);
+  $("totalB").textContent=money(tb);
+  $("recordCount").textContent=keys.length;
   $("engine").textContent="Completed";
-  $("results").scrollIntoView({behavior:"smooth"});
- }catch(e){$("message").textContent=e.message;}
+  $("dashboard").classList.remove("hidden");
+  $("message").textContent="Reconciliation completed. Review all issues and duplicate rows before relying on the report.";
+  renderTable();
+  $("dashboard").scrollIntoView({behavior:"smooth"});
+ }catch(e){$("message").textContent=e.message}
 }
-
-function downloadReport(){
+function renderTable(){
+ let q=$("search").value.toLowerCase(),f=$("filter").value;
+ let rows=report.filter(r=>(!q||r.key.toLowerCase().includes(q))&&(!f||r.status===f));
+ $("tableBody").innerHTML=rows.map(r=>{
+  let cls=r.status==="Matched"?"good":r.status==="Multiple Issues"?"warn":r.status.includes("Mismatch")?"warn":"bad";
+  return `<tr>
+   <td>${esc(r.key)}</td><td class="${cls}" title="${esc(r.details)}">${esc(r.status)}</td>
+   <td>${money(r.av)}</td><td>${money(r.bv)}</td><td>${money(r.diff)}</td>
+   <td>${r.aRows}</td><td>${r.bRows}</td>
+  </tr>`;
+ }).join("");
+ $("shownCount").textContent="Showing "+rows.length+" of "+report.length+" unique references.";
+}
+function csvDownload(filename,rows){
+ let csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ let blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ let url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadDetailed(){
  if(!report.length)return;
- const rows=[["Reference","Status","File A Amount","File B Amount","Difference"]];
- report.forEach(r=>rows.push([r.key,r.status,r.av??"",r.bv??"",r.diff??""]));
- const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="CHILVA_Reconciliation_Report.csv";
- document.body.appendChild(a);a.click();a.remove();
- URL.revokeObjectURL(url);
+ let rows=[["Reference","Status","Issue details","File A amount","File B amount","Difference","File A row count","File B row count"]];
+ report.forEach(r=>rows.push([r.key,r.status,r.details,r.av??"",r.bv??"",r.diff??"",r.aRows,r.bRows]));
+ csvDownload("CHILVA_Detailed_Reconciliation.csv",rows);
+}
+function downloadSummary(){
+ if(!report.length)return;
+ let s=lastSummary;
+ let rows=[["Metric","Result"],
+ ["Unique references",s.total],["Matched",s.matched],
+ ["Amount mismatches",s.amount],["Quantity mismatches",s.qty],
+ ["Date mismatches",s.date],["Missing references",s.missing],
+ ["Duplicate extra rows",s.dup],["Net amount difference (B-A)",s.netDiff],
+ ["File A amount total",s.ta??""],["File B amount total",s.tb??""]];
+ csvDownload("CHILVA_Reconciliation_Summary.csv",rows);
+}
+function loadDemo(){
+ let a=parseCSV("Invoice ID,Amount,Quantity,Date\nINV-001,1200,2,2026-12-01\nINV-002,2500,5,2026-12-02\nINV-003,900,1,2026-12-03\nINV-005,700,2,2026-12-05\nINV-005,700,2,2026-12-05");
+ let b=parseCSV("Invoice ID,Amount,Quantity,Date\nINV-001,1200,2,2026-12-01\nINV-002,2600,5,2026-12-02\nINV-004,500,1,2026-12-04\nINV-005,700,2,2026-12-05");
+ A=a.records;B=b.records;HA=a.headers;HB=b.headers;
+ $("fileA").value="";$("fileB").value="";
+ setupSelectors();
+ $("fileCount").textContent="2 (sample)";
+ $("message").textContent="Sample data loaded. Press Run full reconciliation to test all modules.";
+ $("dashboard").classList.add("hidden");
 }
 function resetAll(){
+ A=[];B=[];HA=[];HB=[];report=[];lastSummary={};
  $("fileA").value="";$("fileB").value="";
- dataA=[];dataB=[];headersA=[];headersB=[];report=[];
- ["keyColumn","amountA","amountB"].forEach(id=>$(id).innerHTML='<option value="">Upload files first</option>');
- $("results").classList.add("hidden");
- $("message").textContent="Ready. Upload two CSV files to begin.";
- $("filesCount").textContent="0";$("recordsCount").textContent="0";
+ ["keyCol","amountA","amountB","qtyA","qtyB","dateA","dateB"].forEach(id=>choose(id,[]));
+ $("fileCount").textContent="0";$("recordCount").textContent="0";
  $("engine").textContent="Ready";
+ $("message").textContent="Workspace reset. Upload two CSV files or load sample test.";
+ $("dashboard").classList.add("hidden");
+ $("search").value="";$("filter").value="";
 }
 </script>
 </body>
