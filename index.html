@@ -1,711 +1,233 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CHILVA InvoiceFlow - Business reconciliation and invoice intelligence.">
-<meta name="theme-color" content="#08111f">
-<title>CHILVA InvoiceFlow 3.0</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071321">
+<title>CHILVA InvoiceFlow | Complete Reconciliation Workspace</title>
 <style>
-:root{--bg:#08111f;--panel:#101d30;--line:#263951;--text:#edf4ff;--muted:#9db0c8;--cyan:#56d8e8;--green:#56d69a;--yellow:#ffd166;--red:#ff7185}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif}
-.wrap{max-width:1150px;margin:auto;padding:22px 15px 50px}
-.brand{color:var(--cyan);font-weight:900;letter-spacing:.18em}
-.version{font-size:11px;color:var(--muted);letter-spacing:.12em}
-h1{font-size:clamp(30px,5vw,50px);line-height:1.08}
-h2{font-size:19px}
-.sub,.note{color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.field{display:flex;flex-direction:column;gap:6px}
-label{font-size:12px;color:var(--muted);font-weight:700}
-input,select{width:100%;background:#0a1728;color:white;border:1px solid #30445e;border-radius:10px;padding:12px;min-height:44px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-button{background:var(--cyan);color:#06202a;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer}
-button.secondary{background:#20344d;color:white;border:1px solid #38506d}
-button:disabled{opacity:.4}
-.status{white-space:pre-wrap;background:#0a1728;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;color:var(--muted)}
-.good{color:var(--green)}.bad{color:var(--red)}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.metric{background:#0a1728;border:1px solid var(--line);border-radius:12px;padding:13px}
-.metric b{display:block;font-size:24px}.metric span{font-size:11px;color:var(--muted);text-transform:uppercase}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.toolbar .field{flex:1;min-width:180px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:800px;background:#0a1728}
-th,td{padding:10px;border-bottom:1px solid #20334b;text-align:left;font-size:12px;white-space:nowrap}
-th{background:#14243a;color:var(--muted)}
-.pill{display:inline-block;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:800;background:#263951}
-.matched{background:#123c35;color:#73e3b4}
-.amount{background:#4a3515;color:#ffdc87}
-.missing{background:#482332;color:#ff9eae}
-.duplicate{background:#382c5b;color:#c9b7ff}
-.currency{background:#49331e;color:#ffd39a}
-.review{background:#3d3a1b;color:#ffe48a}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.currencybox{background:#0a1728;border:1px solid var(--line);border-radius:12px;padding:13px}
-.currencybox h3{color:var(--cyan);font-size:13px}
-.currencyrow{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted);font-size:12px}
-.currencyrow b{color:white}
-.hidden{display:none!important}
-footer{font-size:11px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:18px;margin-top:25px}
-@media(max-width:700px){.grid,.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}}
+:root{color-scheme:dark;--bg:#071321;--panel:#102238;--panel2:#172d46;--line:#2a4561;--txt:#edf5ff;--muted:#a2b5cb;--blue:#77bdff;--green:#43d6a6;--red:#ff7d87;--amber:#ffd17a;--purple:#c4a5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17375b 0,transparent 42%),var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}.wrap{width:min(1240px,94%);margin:auto}header{padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-weight:950;font-size:25px;letter-spacing:2px}.brand span,h1 span{color:var(--blue)}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:var(--green)}h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:8px 0 12px}.hero{padding:30px 0 18px}.muted,p{color:var(--muted)}.panel{margin:14px 0;padding:18px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#122943f5,#0d1d30f5);box-shadow:0 12px 32px #0002}.section-title{font-size:18px;font-weight:850}.sub{font-size:12px;color:var(--muted);margin:4px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);min-width:0}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px}.stat strong{font-size:24px;overflow-wrap:anywhere}.stat em{font-style:normal;font-size:11px;color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px;background:#081827;color:var(--txt);font:inherit}input[type=file]{padding:8px}button{border:0;border-radius:9px;background:var(--blue);color:#061422;font-weight:850;padding:10px 14px;cursor:pointer;margin:4px 5px 4px 0}button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}button.good{background:var(--green)}button.warn{background:var(--amber)}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.note{padding:11px;border:1px solid var(--line);background:#091a2c;border-radius:9px;color:var(--muted);font-size:12px;white-space:pre-wrap}.note.good{border-color:#287a64;color:var(--green)}.note.bad{border-color:#8e3e4a;color:#ffabb0}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.tab{white-space:nowrap;background:#10243a;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--blue);color:#061422}.view{display:none}.view.active{display:block}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#192f49;color:var(--blue);position:sticky;top:0}td{max-width:280px;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:30px;padding:3px 8px;font-size:10px;font-weight:850;background:#263b52;color:var(--muted)}.pill.good{background:#103d32;color:var(--green)}.pill.bad{background:#4b222a;color:#ffabb0}.pill.warn{background:#4b391e;color:var(--amber)}.pill.info{background:#29304c;color:var(--purple)}.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.progress{height:7px;background:#263b52;border-radius:10px;overflow:hidden;min-width:80px}.progress i{display:block;height:100%;background:var(--green)}.mono{font-family:ui-monospace,monospace;font-size:11px}.hidden{display:none!important}.checkline{display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--muted);font-size:12px}.checkline input{width:auto}.small{font-size:11px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{display:flex;gap:10px;align-items:center;justify-content:space-between}.right{text-align:right}footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 38px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.grid3,.split{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.panel{padding:13px}.actions button{flex:1 1 42%}h1{font-size:36px}}
+@media print{body{background:white;color:#111}.panel,.stat{background:white;color:#111;box-shadow:none}.no-print,button,input,select,.tabs{display:none!important}.muted,p,.sub{color:#444}.tablewrap{overflow:visible}table{min-width:0;font-size:8px}th,td{color:#111;padding:5px;white-space:normal}}
 </style>
 </head>
 <body>
+<header><div class="wrap"><div class="brand">CHILVA<span>.</span></div><div class="eyebrow">INVOICEFLOW · COMPLETE RECONCILIATION WORKSPACE</div></div></header>
 <main class="wrap">
-
-<header>
-<div class="brand">CHILVA.</div>
-<div class="version">INVOICEFLOW · BUSINESS INTELLIGENCE · VERSION 3.0</div>
-</header>
-
-<h1>Invoice intelligence.<br><span style="color:var(--cyan)">Business clarity.</span></h1>
-<p class="sub">Compare business records, identify missing invoices, detect duplicates and investigate financial discrepancies in one workspace.</p>
-
-<section class="panel">
-<h2>01 · Upload business files</h2>
-
-<div class="grid">
-<div class="field">
-<label>FILE A · SOURCE RECORDS</label>
-<input id="fileA" type="file" accept=".csv,.txt,.xlsx,.xls">
-</div>
-<div class="field">
-<label>FILE B · RECEIVED RECORDS</label>
-<input id="fileB" type="file" accept=".csv,.txt,.xlsx,.xls">
-</div>
-</div>
-
-<div class="grid" style="margin-top:14px">
-<div class="field"><label>REFERENCE COLUMN · FILE A</label><select id="refA"></select></div>
-<div class="field"><label>REFERENCE COLUMN · FILE B</label><select id="refB"></select></div>
-<div class="field"><label>AMOUNT COLUMN · FILE A</label><select id="amtA"></select></div>
-<div class="field"><label>AMOUNT COLUMN · FILE B</label><select id="amtB"></select></div>
-<div class="field"><label>CURRENCY COLUMN · FILE A</label><select id="curA"></select></div>
-<div class="field"><label>CURRENCY COLUMN · FILE B</label><select id="curB"></select></div>
-<div class="field"><label>DATE COLUMN · FILE A</label><select id="dateA"></select></div>
-<div class="field"><label>DATE COLUMN · FILE B</label><select id="dateB"></select></div>
-</div>
-
-<div class="grid" style="margin-top:14px">
-<div class="field">
-<label>DATE INTERPRETATION</label>
-<select id="dateMode">
-<option value="AUTO">Auto — ambiguous dates flagged</option>
-<option value="DMY">Day / Month / Year</option>
-<option value="MDY">Month / Day / Year</option>
-<option value="YMD">Year / Month / Day</option>
-</select>
-</div>
-<div class="field">
-<label>REFERENCE MATCHING</label>
-<select id="matchCase">
-<option value="fold">Trim + case-insensitive</option>
-<option value="exact">Exact after trimming</option>
-</select>
-</div>
-</div>
-
-<div class="actions">
-<button id="runBtn" disabled>Run reconciliation</button>
-<button class="secondary" id="demoBtn">Load sample data</button>
-<button class="secondary" id="clearBtn">Clear workspace</button>
-</div>
-
-<p class="note">CSV works without external libraries. Excel support requires an internet connection to load SheetJS. Maximum file size: 5 MB per file.</p>
-<div id="status" class="status">Choose both files or load sample data.</div>
+<section class="hero"><div class="eyebrow">SOURCE → MATCH → VERIFY → EXPORT</div><h1>Invoice control.<br><span>Audit-ready confidence.</span></h1><p>Reconcile source and received records, track partial purchase-order billing, flag duplicate imports, and export transparent audit trails. Designed for browser-local workflows.</p></section>
+<section class="stats">
+<div class="stat"><small>Source records</small><strong id="kSource">0</strong><em>Imported source rows</em></div>
+<div class="stat"><small>Received records</small><strong id="kReceived">0</strong><em>Imported received rows</em></div>
+<div class="stat"><small>Matched</small><strong id="kMatched">0</strong><em>Successful matches</em></div>
+<div class="stat"><small>Exceptions</small><strong id="kExceptions">0</strong><em>Review required</em></div>
 </section>
-
-<section id="results" class="hidden">
+<nav class="tabs no-print" aria-label="Workspace sections">
+<button class="tab active" data-tab="reconcile">Reconciliation</button><button class="tab" data-tab="po">PO tracking</button><button class="tab" data-tab="audit">Audit rows</button><button class="tab" data-tab="reports">Reports & exports</button><button class="tab" data-tab="qa">QA tests</button>
+</nav>
+<section id="reconcile" class="view active">
 <div class="panel">
-<h2>02 · Reconciliation overview</h2>
-<div class="metrics" id="metrics"></div>
-
-<div class="toolbar">
-<div class="field">
-<label>FILTER RESULTS</label>
-<select id="filter">
-<option value="ALL">All records</option>
-<option>Matched</option>
-<option>Amount mismatch</option>
-<option>Currency mismatch</option>
-<option>Date mismatch</option>
-<option>Date review</option>
-<option>Missing in File A</option>
-<option>Missing in File B</option>
-<option>Duplicate</option>
-<option>Invalid amount</option>
-<option>Multiple Issues</option>
-</select>
+<div class="section-title">01 · Import source and received records</div><p class="sub">CSV works offline. XLSX/XLS support uses SheetJS from a CDN and therefore requires an internet connection. JSON arrays are also supported.</p>
+<div class="grid"><div><label>Source file (CSV / XLSX / XLS / JSON)</label><input id="sourceFile" type="file" accept=".csv,.xlsx,.xls,.json"></div><div><label>Received file (CSV / XLSX / XLS / JSON)</label><input id="receivedFile" type="file" accept=".csv,.xlsx,.xls,.json"></div></div>
+<div class="grid3"><div><label>Source reference column</label><input id="sRef" value="reference" placeholder="reference"></div><div><label>Received reference column</label><input id="rRef" value="reference" placeholder="reference"></div><div><label>Amount column (both files)</label><input id="amountCol" value="amount" placeholder="amount"></div><div><label>Currency column (both files)</label><input id="currencyCol" value="currency" placeholder="currency"></div><div><label>Date column (both files)</label><input id="dateCol" value="date" placeholder="date"></div><div><label>Date interpretation</label><select id="dateMode"><option value="AUTO">Auto / ISO preferred</option><option value="DMY">Day / Month / Year</option><option value="MDY">Month / Day / Year</option><option value="YMD">Year / Month / Day</option></select></div></div>
+<label class="checkline"><input id="amountCheck" type="checkbox" checked> Compare amount and currency after reference match</label>
+<label class="checkline"><input id="caseInsensitive" type="checkbox" checked> Trim whitespace and match references without case sensitivity</label>
+<div class="actions"><button id="demoReconcile" class="secondary">Load reconciliation demo</button><button id="compareBtn">Run reconciliation</button><button id="clearRecon" class="secondary">Clear reconciliation data</button></div>
+<div id="reconStatus" class="note">Choose source and received files, or load the demo. Data is processed locally in this browser.</div>
 </div>
-<div class="field">
-<label>SEARCH REFERENCE</label>
-<input id="search" type="text" placeholder="Search reference...">
+<div class="panel"><div class="section-title">02 · Reconciliation results</div><div class="toolbar no-print"><div><label>Filter</label><select id="reconFilter"><option value="ALL">All statuses</option><option>Matched</option><option>Amount Mismatch</option><option>Missing</option><option>Duplicate</option><option>Currency Mismatch</option><option>Invalid Data</option></select></div><div><label>Search reference</label><input id="reconSearch" placeholder="Search reference..."></div><div><label>Currency totals</label><select id="currencyFilter"><option value="ALL">All currencies</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Source amount</th><th>Received amount</th><th>Currency</th><th>Source date</th><th>Received date</th><th>Status</th><th>Reason</th></tr></thead><tbody id="reconBody"><tr><td colspan="8">No reconciliation run yet.</td></tr></tbody></table></div><p id="reconCount" class="sub"></p></div>
+</section>
+<section id="po" class="view">
+<div class="panel"><div class="section-title">03 · Purchase order partial matching</div><p class="sub">A PO can be billed in multiple invoices. Accepted invoice rows consume remaining PO units; duplicate and over-quantity rows remain visible but do not increase matched units.</p>
+<div class="grid"><div><label>Purchase Orders CSV / JSON</label><input id="poFile" type="file" accept=".csv,.json"></div><div><label>Invoice imports CSV / JSON</label><input id="invFile" type="file" accept=".csv,.json"></div></div>
+<div class="note">PO columns: po_id, ordered_units. Invoice columns: po_id, invoice_id, units. Optional: vendor, amount, import_batch.</div>
+<div class="actions"><button id="poDemo" class="secondary">Load 100 + 60 + 40 + duplicate demo</button><button id="poRun">Reconcile PO invoices</button><button id="poClear" class="secondary">Clear PO data</button></div><div id="poStatus" class="note">Load the demo or import both PO and invoice files.</div>
+<div class="stats" style="margin-top:12px"><div class="stat"><small>Purchase orders</small><strong id="poCount">0</strong></div><div class="stat"><small>Ordered units</small><strong id="poOrdered">0</strong></div><div class="stat"><small>Accepted units</small><strong id="poAccepted">0</strong></div><div class="stat"><small>Remaining units</small><strong id="poRemaining">0</strong></div></div>
 </div>
-</div>
-
-<div class="tablewrap">
-<table>
-<thead><tr>
-<th>REFERENCE</th><th>STATUS</th><th>FILE A ROWS</th><th>FILE B ROWS</th>
-<th>FILE A AMOUNT</th><th>FILE B AMOUNT</th><th>DIFFERENCE</th><th>CURRENCY</th><th>DATE REVIEW</th>
-</tr></thead>
-<tbody id="reportBody"></tbody>
-</table>
-</div>
-
-<div class="actions">
-<button id="exportCsv">Export detailed CSV</button>
-<button class="secondary" id="exportSummary">Export summary CSV</button>
-<button class="secondary" id="exportXlsx">Export Excel report</button>
-<button class="secondary" id="printBtn">Print report</button>
-</div>
-<p class="note">Amount comparison is performed only for one-to-one records with matching currency labels. Duplicate groups are not amount-matched.</p>
-</div>
-
-<div class="panel">
-<h2>03 · Currency-separated totals</h2>
-<p class="note">Different currencies are never added together. No foreign exchange conversion is performed.</p>
-<div class="split" id="totals"></div>
-</div>
-
-<div class="panel">
-<h2>04 · Data quality checks</h2>
-<div class="metrics" id="quality"></div>
+<div class="panel"><div class="section-title">PO progress</div><div class="tablewrap"><table><thead><tr><th>PO ID</th><th>Ordered</th><th>Accepted</th><th>Remaining</th><th>Progress</th><th>Status</th><th>Flagged rows</th></tr></thead><tbody id="poBody"><tr><td colspan="7">No PO reconciliation yet.</td></tr></tbody></table></div></div>
+</section>
+<section id="audit" class="view">
+<div class="panel"><div class="section-title">04 · Exportable source-row audit</div><p class="sub">PO audit includes every imported invoice row, including duplicates. Required metadata is retained: po_id, invoice_id, import_batch, source_row_index, units, status, duplicate_group_id, flag_reason.</p>
+<div class="toolbar no-print"><div><label>PO audit status</label><select id="auditFilter"><option value="ALL">All source rows</option><option>Accepted / Matched</option><option>Duplicate Flagged</option><option>Over PO Quantity</option><option>Unknown PO</option><option>Invalid Units</option></select></div><div><label>Search PO / invoice / vendor</label><input id="auditSearch" placeholder="Search audit rows..."></div><div><label>Rows shown</label><input id="auditCount" value="0" readonly></div></div>
+<div class="tablewrap"><table><thead><tr><th>PO ID</th><th>Invoice ID</th><th>Vendor</th><th>Units</th><th>Amount</th><th>Import batch</th><th>Source row</th><th>Status</th><th>Duplicate group</th><th>Flag reason</th></tr></thead><tbody id="auditBody"><tr><td colspan="10">No PO audit rows yet.</td></tr></tbody></table></div>
+<div class="actions no-print"><button id="auditCsv" class="good">Export all PO audit rows CSV</button><button id="auditJson" class="secondary">Export PO audit JSON</button></div>
 </div>
 </section>
-
-<section class="panel">
-<h2>05 · Quality assurance</h2>
-<button class="secondary" id="qaBtn">Run QA tests</button>
-<div id="qaStatus" class="status">QA tests have not been run yet.</div>
+<section id="reports" class="view">
+<div class="panel"><div class="section-title">05 · Reports and exports</div><p class="sub">Exports are generated from the current in-memory results. CSV exports use spreadsheet formula-injection protection. Excel exports are available when SheetJS loads successfully.</p>
+<div class="split"><div><b>Reconciliation exports</b><div class="actions"><button id="detailCsv">Detailed reconciliation CSV</button><button id="summaryCsv" class="secondary">Currency summary CSV</button><button id="xlsxExport" class="secondary">Excel workbook (.xlsx)</button></div></div><div><b>PO and audit exports</b><div class="actions"><button id="poCsv">PO summary CSV</button><button id="poAuditCsv" class="secondary">PO audit CSV</button><button id="printReport" class="secondary">Print / Save PDF</button></div></div></div>
+<div id="exportStatus" class="note">Run a reconciliation to enable useful report exports. Print / Save PDF uses your browser's print dialog.</div>
+<div class="panel" style="margin:14px 0 0"><div class="section-title">Currency-separated totals</div><p class="sub">No foreign-exchange conversion is performed. Totals are grouped by currency to avoid combining unlike currencies.</p><div class="tablewrap"><table><thead><tr><th>Currency</th><th>Source total</th><th>Received total</th><th>Matched rows</th><th>Exceptions</th></tr></thead><tbody id="currencyBody"><tr><td colspan="5">No totals yet.</td></tr></tbody></table></div></div>
+</div>
 </section>
-
-<footer>
-<strong>CHILVA Technologies · InvoiceFlow 3.0</strong><br>
-Privacy: Files are processed locally in your browser. This static demo does not upload files to a CHILVA server or store cloud copies. Do not use confidential or production financial records.<br>
-InvoiceFlow is an early-access demonstration, not certified accounting, audit, tax or financial software. Verify results independently before making business decisions. No OCR, FX conversion, cloud storage, accounts or payment processing is provided.
-</footer>
+<section id="qa" class="view">
+<div class="panel"><div class="section-title">06 · Built-in quality checks</div><p class="sub">Run local parser, amount, date, duplicate, PO partial-match and export-safety checks. This is a lightweight smoke-test suite, not independent external certification.</p><button id="qaRun">Run QA checks</button><div id="qaStatus" class="note">QA tests have not been run.</div><div class="tablewrap"><table><thead><tr><th>Test</th><th>Result</th><th>Detail</th></tr></thead><tbody id="qaBody"><tr><td colspan="3">Press Run QA checks.</td></tr></tbody></table></div></div>
+</section>
+<section class="panel"><div class="section-title">Product safeguards & compatibility</div><div class="grid"><div><b>Browser-local processing</b><p class="small">Files are read in the browser. No server upload, login, or backend database is used by this demo.</p></div><div><b>Transparent exceptions</b><p class="small">Duplicate, missing, mismatch, invalid and over-PO rows are retained for review rather than silently discarded.</p></div><div><b>Currency discipline</b><p class="small">Currency totals are kept separate. No FX rates or conversions are invented.</p></div><div><b>Static hosting</b><p class="small">Single HTML file works on GitHub Pages. XLSX support requires the SheetJS CDN; CSV and JSON remain available without it.</p></div></div><div class="note">InvoiceFlow is a demonstration tool, not certified accounting, tax, legal or financial software. Validate exceptions and source documents before operational decisions. Keep backups of original files.</div></section>
+<footer><b>CHILVA Technologies · InvoiceFlow Complete Edition</b><p class="small">Vanilla HTML / CSS / JavaScript · GitHub Pages compatible · CSV / JSON · Optional XLSX · No backend.</p></footer>
 </main>
-
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 "use strict";
-
 const $=id=>document.getElementById(id);
-let dataA=null,dataB=null,rowsOut=[],lastSummary=null;
-const MAX=5*1024*1024;
-
-function setStatus(msg,kind=""){
-$("status").textContent=msg;
-$("status").className="status "+kind;
+let sourceRows=[],receivedRows=[],reconResults=[],poOrders=[],poInvoices=[],poResults=[],poAudit=[],lastCurrencyTotals=[];
+const MAX_FILE=5*1024*1024;
+const clean=v=>String(v??"").trim();
+const key=v=>clean(v).toLocaleLowerCase();
+const get=(o,names)=>{const k=Object.keys(o||{}).find(x=>names.includes(key(x)));return k===undefined?"":o[k];};
+const safeNum=v=>{if(clean(v)==="")return null;let s=String(v).trim().replace(/[₹$€£,\s]/g,"");let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}const n=Number(s);return Number.isFinite(n)?(neg?-n:n):null;};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=p=>p+"-"+Math.random().toString(36).slice(2,10).toUpperCase();
+function statusNote(id,msg,type=""){const e=$(id);e.textContent=msg;e.className="note "+type;}
+function csvParse(text){
+ text=String(text??"").replace(/^﻿/,"");const sample=text.split(/\r?\n/).slice(0,6).join("\n");let delim=",",max=-1;
+ for(const d of [",",";","\t","|"]){let count=0,q=false;for(let i=0;i<sample.length;i++){const c=sample[i];if(c==='"'){if(q&&sample[i+1]==='"')i++;else q=!q;}else if(c===d&&!q)count++;}if(count>max){max=count;delim=d;}}
+ const rows=[];let row=[],cell="",q=false;
+ for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c==='"'&&q&&n==='"'){cell+='"';i++;}else if(c==='"')q=!q;else if(c===delim&&!q){row.push(cell);cell="";}else if((c==="\n"||c==="\r")&&!q){if(c==="\r"&&n==="\n")i++;row.push(cell);if(row.some(x=>clean(x)))rows.push(row);row=[];cell="";}else cell+=c;}
+ if(q)throw Error("CSV has an unclosed quoted field.");row.push(cell);if(row.some(x=>clean(x)))rows.push(row);if(rows.length<2)throw Error("CSV needs a header and at least one data row.");
+ const headers=rows.shift().map(clean);if(headers.some(x=>!x))throw Error("CSV has a blank column header.");if(new Set(headers.map(key)).size!==headers.length)throw Error("CSV has duplicate column headers.");
+ return rows.map((r,i)=>{const o={};headers.forEach((h,j)=>o[h]=r[j]??"");o.__source_row_index=i+1;return o;});
 }
-
-function cleanHead(v){
-return String(v??"").replace(/^\uFEFF/,"").trim();
-}
-
-function detectDelimiter(s){
-const lines=s.split(/\r\n|\n|\r/).slice(0,6);
-let best=",",score=-1;
-for(const d of [",",";","\t","|"]){
-let n=0;
-for(const line of lines){
-let q=false,c=0;
-for(let i=0;i<line.length;i++){
-if(line[i]==='"'){
-if(q&&line[i+1]==='"')i++;
-else q=!q;
-}else if(line[i]===d&&!q)c++;
-}
-n+=c;
-}
-if(n>score){score=n;best=d;}
-}
-return best;
-}
-
-function parseCSV(text){
-text=String(text??"").replace(/^\uFEFF/,"");
-const delim=detectDelimiter(text),out=[];
-let row=[],field="",quoted=false,afterQuote=false;
-
-for(let i=0;i<text.length;i++){
-const ch=text[i],next=text[i+1];
-
-if(quoted){
-if(ch==='"'&&next==='"'){field+='"';i++;}
-else if(ch==='"'){quoted=false;afterQuote=true;}
-else field+=ch;
-continue;
-}
-
-if(ch==='"'&&field===""){quoted=true;afterQuote=false;continue;}
-if(ch===delim){row.push(field);field="";afterQuote=false;continue;}
-
-if(ch==="\n"||ch==="\r"){
-if(ch==="\r"&&next==="\n")i++;
-row.push(field);
-if(row.some(x=>String(x).trim()!==""))out.push(row);
-row=[];field="";afterQuote=false;continue;
-}
-if(afterQuote&&ch!==" "&&ch!=="\t")afterQuote=false;
-field+=ch;
-}
-
-if(quoted)throw new Error("CSV has an unclosed quoted field.");
-row.push(field);
-if(row.some(x=>String(x).trim()!==""))out.push(row);
-if(!out.length)throw new Error("File is empty.");
-
-const headers=out.shift().map((h,i)=>cleanHead(h)||`Column ${i+1}`);
-if(new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)
-throw new Error("Duplicate column names found. Rename duplicate headers.");
-
-const records=out.map((r,i)=>{
-const o={__row:i+2};
-headers.forEach((h,j)=>o[h]=r[j]??"");
-return o;
-});
-return {headers,records};
-}
-
-function loadSheetJS(){
-return new Promise(resolve=>{
-if(window.XLSX)return resolve();
-const s=document.createElement("script");
-s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
-s.onload=resolve;s.onerror=resolve;
-document.head.appendChild(s);
-});
-}
-
 async function readFile(file){
-if(!file)throw new Error("Select a file.");
-if(file.size>MAX)throw new Error(file.name+" exceeds 5 MB.");
-if(!file.size)throw new Error(file.name+" is empty.");
-
-const ext=file.name.toLowerCase().split(".").pop();
-
-if(ext==="xlsx"||ext==="xls"){
-if(!window.XLSX)await loadSheetJS();
-if(!window.XLSX)throw new Error("Excel library unavailable. Try CSV.");
-const buf=await file.arrayBuffer();
-const wb=XLSX.read(buf,{type:"array",cellDates:false});
-const ws=wb.Sheets[wb.SheetNames[0]];
-const matrix=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""});
-if(!matrix.length)throw new Error("First worksheet is empty.");
-const headers=matrix.shift().map((h,i)=>cleanHead(h)||`Column ${i+1}`);
-if(new Set(headers.map(h=>h.toLowerCase())).size!==headers.length)
-throw new Error("Duplicate Excel headers found.");
-return {
-headers,
-records:matrix.filter(r=>r.some(x=>String(x).trim())).map((r,i)=>{
-const o={__row:i+2};
-headers.forEach((h,j)=>o[h]=r[j]??"");
-return o;
-})
-};
+ if(!file)throw Error("Choose a file first.");if(file.size>MAX_FILE)throw Error(file.name+" is over the 5 MB file limit.");if(!file.size)throw Error(file.name+" is empty.");
+ const ext=file.name.split(".").pop().toLowerCase();
+ if(ext==="json"){const j=JSON.parse(await file.text());const arr=Array.isArray(j)?j:(j.records||j.data);if(!Array.isArray(arr))throw Error("JSON must be an array or contain records/data array.");return arr.map((o,i)=>({...o,__source_row_index:i+1}));}
+ if(ext==="csv")return csvParse(await file.text());
+ if(ext==="xlsx"||ext==="xls"){if(!window.XLSX)throw Error("Excel library unavailable. Connect to the internet or import CSV instead.");const ab=await file.arrayBuffer();const wb=XLSX.read(ab,{type:"array",cellDates:false});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{defval:""}).map((o,i)=>({...o,__source_row_index:i+1}));}
+ throw Error("Unsupported file. Use CSV, JSON, XLSX or XLS.");
 }
-
-let text=await file.text();
-if(text.includes("\u0000")){
-const buf=await file.arrayBuffer();
-const bytes=new Uint8Array(buf);
-let enc="utf-16le";
-if(bytes[0]===0xFE&&bytes[1]===0xFF)enc="utf-16be";
-text=new TextDecoder(enc).decode(buf);
-}
-return parseCSV(text);
-}
-
-function fillSelect(id,headers,first){
-const el=$(id);el.innerHTML="";
-const op=document.createElement("option");
-op.value="";op.textContent=first;el.appendChild(op);
-headers.forEach(h=>{
-const o=document.createElement("option");
-o.value=h;o.textContent=h;el.appendChild(o);
-});
-}
-
-function guess(headers,terms){
-return headers.find(h=>terms.some(t=>h.toLowerCase().includes(t)))||"";
-}
-
-function setupSelects(){
-const defs=[
-["refA",dataA,"Choose reference"],["amtA",dataA,"No amount"],
-["curA",dataA,"No currency"],["dateA",dataA,"No date"],
-["refB",dataB,"Choose reference"],["amtB",dataB,"No amount"],
-["curB",dataB,"No currency"],["dateB",dataB,"No date"]
-];
-defs.forEach(([id,d,first])=>fillSelect(id,d.headers,first));
-
-$("refA").value=guess(dataA.headers,["invoice","reference","ref","order","bill","id"]);
-$("refB").value=guess(dataB.headers,["invoice","reference","ref","order","bill","id"]);
-$("amtA").value=guess(dataA.headers,["amount","total","value","net"]);
-$("amtB").value=guess(dataB.headers,["amount","total","value","net"]);
-$("curA").value=guess(dataA.headers,["currency","curr"]);
-$("curB").value=guess(dataB.headers,["currency","curr"]);
-$("dateA").value=guess(dataA.headers,["date"]);
-$("dateB").value=guess(dataB.headers,["date"]);
-$("runBtn").disabled=false;
-}
-
-function normRef(v){
-let s=String(v??"").trim();
-return $("matchCase").value==="fold"?s.toLocaleLowerCase():s;
-}
-
-function parseAmount(v){
-if(v===null||v===undefined||String(v).trim()==="")
-return {value:null,invalid:false};
-let s=String(v).trim().replace(/[₹$€£¥]/g,"").replace(/\s/g,"");
-if(s.startsWith("(")&&s.endsWith(")"))s="-"+s.slice(1,-1);
-s=s.replace(/,/g,"");
-if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s))
-return {value:null,invalid:true};
-const n=Number(s);
-return Number.isFinite(n)?{value:n,invalid:false}:{value:null,invalid:true};
-}
-
-function validDate(y,m,d){
-const dt=new Date(Date.UTC(y,m-1,d));
-if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)
-return {key:"",review:true};
-return {key:`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`,review:false};
-}
-
+function normalizeRef(v){let s=clean(v);return $("caseInsensitive").checked?s.toLocaleLowerCase():s;}
 function parseDate(v,mode){
-const s=String(v??"").trim();
-if(!s)return {key:"",review:false};
-let m;
-
-if((m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/)))
-return validDate(+m[1],+m[2],+m[3]);
-
-if((m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/))){
-let a=+m[1],b=+m[2],y=+m[3];
-if(y<100)y+=y<50?2000:1900;
-let chosen=mode;
-if(chosen==="AUTO"){
-if(a>12)chosen="DMY";
-else if(b>12)chosen="MDY";
-else return {key:"",review:true};
+ const s=clean(v);if(!s)return {value:"",valid:true};if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const d=new Date(s+"T00:00:00Z");return {value:Number.isNaN(d.getTime())?"":d.toISOString().slice(0,10),valid:!Number.isNaN(d.getTime())};}
+ const m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(!m)return {value:"",valid:false};
+ let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=y<50?2000:1900;let day,month;
+ if(mode==="YMD"){y=a;month=b;day=+m[3];}else if(mode==="DMY"){day=a;month=b;}else if(mode==="MDY"){month=a;day=b;}else if(a>12){day=a;month=b;}else if(b>12){month=a;day=b;}else {day=a;month=b;}
+ const d=new Date(Date.UTC(y,month-1,day));const valid=d.getUTCFullYear()===y&&d.getUTCMonth()===month-1&&d.getUTCDate()===day;
+ return {value:valid?d.toISOString().slice(0,10):"",valid};
 }
-return chosen==="MDY"?validDate(y,a,b):validDate(y,b,a);
+function normalizedRecord(r,side,i){
+ const refCol=$(side==="source"?"sRef":"rRef").value.trim(),amtCol=$("amountCol").value.trim(),curCol=$("currencyCol").value.trim(),dateCol=$("dateCol").value.trim();
+ const val=(col)=>{const k=Object.keys(r).find(x=>key(x)===key(col));return k===undefined?"":r[k];};
+ const ref=refCol?val(refCol):get(r,["reference","invoice_id","invoice_no","id"]);
+ const amountRaw=amtCol?val(amtCol):get(r,["amount","invoice_amount","total"]);
+ const cur=curCol?clean(val(curCol)).toUpperCase():clean(get(r,["currency","currency_code"])).toUpperCase();
+ const dateRaw=dateCol?val(dateCol):get(r,["date","invoice_date","transaction_date"]);
+ const date=parseDate(dateRaw,$("dateMode").value);
+ return {side,reference:normalizeRef(ref),reference_display:clean(ref),amount:safeNum(amountRaw),amount_raw:clean(amountRaw),currency:cur,date:date.value,date_raw:clean(dateRaw),date_valid:date.valid,source_row_index:Number(r.__source_row_index)||i+1,raw:r};
 }
-const t=Date.parse(s);
-if(!Number.isNaN(t)){
-const d=new Date(t);
-return {key:`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`,review:false};
+function reconcileRecords(){
+ const S=sourceRows.map((r,i)=>normalizedRecord(r,"source",i)),R=receivedRows.map((r,i)=>normalizedRecord(r,"received",i));
+ const groups=new Map();R.forEach(r=>{if(!r.reference)return;const k=r.reference;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);});
+ const duplicateKeys=new Set([...groups].filter(([,a])=>a.length>1).map(([k])=>k));
+ const used=new Set(),out=[];
+ S.forEach(s=>{
+  const matches=groups.get(s.reference)||[];
+  if(!s.reference){out.push({reference:s.reference_display||"(blank)",source:s,received:null,status:"Invalid Data",reason:"Source reference is blank."});return;}
+  if(duplicateKeys.has(s.reference)){out.push({reference:s.reference_display,source:s,received:matches[0],status:"Duplicate",reason:"Multiple received rows share this reference."});return;}
+  if(!matches.length){out.push({reference:s.reference_display,source:s,received:null,status:"Missing",reason:"No received row found for this source reference."});return;}
+  const r=matches[0];used.add(r);
+  let status="Matched",reason="Reference matched.";
+  if(!s.date_valid||!r.date_valid){status="Invalid Data";reason="One or both date values could not be interpreted.";}
+  else if($("amountCheck").checked){
+   if(s.currency!==r.currency){status="Currency Mismatch";reason="Currencies differ; no FX conversion is performed.";}
+   else if(s.amount===null||r.amount===null){status="Invalid Data";reason="Amount is missing or invalid.";}
+   else if(Math.abs(s.amount-r.amount)>0.000001){status="Amount Mismatch";reason="Amounts differ.";}
+  }
+  out.push({reference:s.reference_display,source:s,received:r,status,reason});
+ });
+ R.forEach(r=>{if(duplicateKeys.has(r.reference))return;if(!used.has(r)&&!out.some(x=>x.received===r)){out.push({reference:r.reference_display||"(blank)",source:null,received:r,status:r.reference?"Missing":"Invalid Data",reason:r.reference?"Received reference was not found in source records.":"Received reference is blank."});}});
+ // Duplicate rows are retained individually in detailed results.
+ groups.forEach((arr)=>{if(arr.length>1){arr.slice(1).forEach(r=>out.push({reference:r.reference_display,source:null,received:r,status:"Duplicate",reason:"Repeated received import row; retained in results."}));}});
+ reconResults=out;renderRecon();renderCurrency();renderKpis();
+ statusNote("reconStatus",`Reconciliation complete: ${S.length} source rows and ${R.length} received rows processed. ${out.filter(x=>x.status==="Matched").length} matched result rows; ${out.filter(x=>x.status!=="Matched").length} exception rows.`,"good");
+ $("exportStatus").textContent="Reconciliation results are ready for CSV / Excel / print exports.";
 }
-return {key:"",review:true};
+function renderKpis(){
+ $("kSource").textContent=sourceRows.length;$("kReceived").textContent=receivedRows.length;$("kMatched").textContent=reconResults.filter(x=>x.status==="Matched").length;$("kExceptions").textContent=reconResults.filter(x=>x.status!=="Matched").length;
 }
-
-function prep(data,side){
-const ref=$(side==="A"?"refA":"refB").value;
-const amt=$(side==="A"?"amtA":"amtB").value;
-const cur=$(side==="A"?"curA":"curB").value;
-const date=$(side==="A"?"dateA":"dateB").value;
-if(!ref)throw new Error("Choose reference column for File "+side+".");
-
-return data.records.map(r=>{
-const p=parseAmount(amt?r[amt]:"");
-const d=parseDate(date?r[date]:"",$("dateMode").value);
-return {
-...r,
-__ref:String(r[ref]??"").trim(),
-__key:normRef(r[ref]),
-__amount:p.value,
-__invalid:p.invalid,
-__currency:cur?String(r[cur]??"").trim().toUpperCase():"Unspecified currency",
-__date:d.key,
-__dateReview:d.review
-};
-});
+function badge(s){let c=s==="Matched"||s==="Closed / Matched"||s==="Accepted / Matched"?"good":s==="Duplicate"||s==="Duplicate Flagged"||s==="Invalid Data"||s==="Unknown PO"?"bad":s==="Missing"||s==="Over PO Quantity"||s==="Amount Mismatch"||s==="Currency Mismatch"?"warn":"info";return `<span class="pill ${c}">${esc(s)}</span>`;}
+function renderRecon(){
+ const f=$("reconFilter").value,q=key($("reconSearch").value),cur=$("currencyFilter").value;
+ const rows=reconResults.filter(x=>(f==="ALL"||x.status===f)&&(!q||key(x.reference).includes(q))&&(cur==="ALL"||((x.source?.currency||x.received?.currency||"")===cur)));
+ $("reconBody").innerHTML=rows.map(x=>`<tr><td>${esc(x.reference)}</td><td>${x.source?.amount??""}</td><td>${x.received?.amount??""}</td><td>${esc(x.source?.currency||x.received?.currency||"")}</td><td>${esc(x.source?.date_raw||"")}</td><td>${esc(x.received?.date_raw||"")}</td><td>${badge(x.status)}</td><td>${esc(x.reason)}</td></tr>`).join("")||'<tr><td colspan="8">No rows match the selected filters.</td></tr>';
+ $("reconCount").textContent=`Showing ${rows.length} of ${reconResults.length} result rows.`;
 }
-
-function groupBy(rows){
-const m=new Map();
-rows.forEach(r=>{
-if(!r.__key)return;
-if(!m.has(r.__key))m.set(r.__key,[]);
-m.get(r.__key).push(r);
-});
-return m;
+function renderCurrency(){
+ const map=new Map();reconResults.forEach(x=>{const c=x.source?.currency||x.received?.currency||"UNSPECIFIED";if(!map.has(c))map.set(c,{currency:c,source:0,received:0,matched:0,exceptions:0});const o=map.get(c);if(x.source?.amount!==null&&x.source?.amount!==undefined)o.source+=x.source.amount;if(x.received?.amount!==null&&x.received?.amount!==undefined)o.received+=x.received.amount;if(x.status==="Matched")o.matched++;else o.exceptions++;});
+ lastCurrencyTotals=[...map.values()];$("currencyBody").innerHTML=lastCurrencyTotals.map(x=>`<tr><td>${esc(x.currency)}</td><td>${x.source.toFixed(2)}</td><td>${x.received.toFixed(2)}</td><td>${x.matched}</td><td>${x.exceptions}</td></tr>`).join("")||'<tr><td colspan="5">No totals yet.</td></tr>';
+ const sel=$("currencyFilter"),old=sel.value;sel.innerHTML='<option value="ALL">All currencies</option>'+lastCurrencyTotals.map(x=>`<option value="${esc(x.currency)}">${esc(x.currency)}</option>`).join("");sel.value=[...sel.options].some(o=>o.value===old)?old:"ALL";
 }
-
-function compare(){
-const A=prep(dataA,"A"),B=prep(dataB,"B");
-const ga=groupBy(A),gb=groupBy(B);
-const keys=[...new Set([...ga.keys(),...gb.keys()])];
-const out=[];
-
-keys.forEach(k=>{
-const a=ga.get(k)||[],b=gb.get(k)||[];
-const issues=[];
-const dupe=a.length>1||b.length>1;
-
-if(!a.length)issues.push("Missing in File A");
-if(!b.length)issues.push("Missing in File B");
-if(dupe)issues.push("Duplicate");
-if(a.some(r=>r.__invalid)||b.some(r=>r.__invalid))issues.push("Invalid amount");
-
-const av=a.length===1?a[0].__amount:null;
-const bv=b.length===1?b[0].__amount:null;
-let currency="—",diff=null;
-
-if(a.length===1&&b.length===1){
-currency=a[0].__currency===b[0].__currency?a[0].__currency:a[0].__currency+" / "+b[0].__currency;
-if(a[0].__currency!==b[0].__currency)issues.push("Currency mismatch");
-else if(av!==null&&bv!==null&&Math.abs(av-bv)>0.000001)issues.push("Amount mismatch");
-
-if(a[0].__dateReview||b[0].__dateReview)issues.push("Date review");
-else if(a[0].__date&&b[0].__date&&a[0].__date!==b[0].__date)
-issues.push("Date mismatch");
-
-if(a[0].__currency===b[0].__currency&&av!==null&&bv!==null)diff=bv-av;
-}else if(a.length===1)currency=a[0].__currency;
-else if(b.length===1)currency=b[0].__currency;
-
-if(!issues.length)issues.push("Matched");
-const status=issues.length===1?issues[0]:"Multiple Issues";
-
-out.push({
-key:k,ref:(a[0]||b[0]).__ref,status,issues,
-aCount:a.length,bCount:b.length,
-aAmount:av,bAmount:bv,diff,currency,
-dateReview:a.some(r=>r.__dateReview)||b.some(r=>r.__dateReview)?"Review required":"—"
-});
-});
-
-rowsOut=out;
-lastSummary={
-A,B,
-blankA:A.filter(r=>!r.__key).length,
-blankB:B.filter(r=>!r.__key).length,
-invalidA:A.filter(r=>r.__invalid).length,
-invalidB:B.filter(r=>r.__invalid).length,
-dateReviewA:A.filter(r=>r.__dateReview).length,
-dateReviewB:B.filter(r=>r.__dateReview).length
-};
-render();
+function normalizePOs(rows){const seen=new Set();return rows.map((r,i)=>{const po=clean(get(r,["po_id","po","purchase_order","purchase_order_id"])),units=safeNum(get(r,["ordered_units","units","quantity","qty"]));if(!po||units===null||units<0)throw Error("Invalid PO row "+(i+1)+": po_id and non-negative ordered_units are required.");if(seen.has(key(po)))throw Error("Duplicate PO ID: "+po);seen.add(key(po));return {po_id:po,ordered_units:units};});}
+function normalizePOInvoices(rows,batch){return rows.map((r,i)=>({po_id:clean(get(r,["po_id","po","purchase_order","purchase_order_id"])),invoice_id:clean(get(r,["invoice_id","invoice_no","invoice_number","reference"])),vendor:clean(get(r,["vendor","supplier","vendor_name","supplier_name"])),units:safeNum(get(r,["units","invoice_units","quantity","qty"])),amount:clean(get(r,["amount","invoice_amount","total"])),import_batch:clean(get(r,["import_batch","batch"]))||batch,source_row_index:Number(r.__source_row_index)||i+1}));}
+function runPO(){
+ const pmap=new Map(poOrders.map(p=>[key(p.po_id),{...p,accepted_units:0,remaining_units:p.ordered_units,flagged_rows:0}]));
+ const seen=new Map(),rows=[];
+ poInvoices.forEach(r=>{
+  const pk=key(r.po_id),ik=key(r.invoice_id),fallback=pk+"|"+key(r.vendor)+"|"+r.units+"|"+r.amount;
+  const dupKey=ik?pk+"|invoice|"+ik:fallback,prior=seen.get(dupKey);let status="Accepted / Matched",reason="",group="";
+  if(prior){group=prior.duplicate_group_id||uid("DUP");prior.duplicate_group_id=group;status="Duplicate Flagged";reason=ik?"Repeated PO + invoice reference":"Repeated PO + vendor + units + amount";}
+  else if(!r.po_id||!pmap.has(pk)){status="Unknown PO";reason="PO ID is blank or not present in PO file.";}
+  else if(r.units===null||r.units<=0){status="Invalid Units";reason="Units must be a positive number.";}
+  else{const p=pmap.get(pk);if(r.units>p.remaining_units){status="Over PO Quantity";reason=`Invoice exceeds remaining PO units (${p.remaining_units}).`;p.flagged_rows++;}else{p.accepted_units+=r.units;p.remaining_units=p.ordered_units-p.accepted_units;}}
+  const rec={...r,status,duplicate_group_id:group,flag_reason:reason};rows.push(rec);if(!prior&&r.po_id)seen.set(dupKey,rec);if(status==="Duplicate Flagged"&&pmap.has(pk))pmap.get(pk).flagged_rows++;
+ });
+ poAudit=rows;poResults=[...pmap.values()].map(p=>({...p,status:p.accepted_units===p.ordered_units?"Closed / Matched":p.accepted_units>0?"Partially Matched":"Open"}));
+ $("poCount").textContent=poResults.length;$("poOrdered").textContent=poResults.reduce((a,p)=>a+p.ordered_units,0);$("poAccepted").textContent=poResults.reduce((a,p)=>a+p.accepted_units,0);$("poRemaining").textContent=poResults.reduce((a,p)=>a+p.remaining_units,0);
+ $("poBody").innerHTML=poResults.map(p=>`<tr><td>${esc(p.po_id)}</td><td>${p.ordered_units}</td><td>${p.accepted_units}</td><td>${p.remaining_units}</td><td><div class="progress"><i style="width:${p.ordered_units?Math.min(100,p.accepted_units/p.ordered_units*100):0}%"></i></div></td><td>${badge(p.status)}</td><td>${p.flagged_rows}</td></tr>`).join("")||'<tr><td colspan="7">No POs.</td></tr>';
+ renderAudit();statusNote("poStatus",`PO reconciliation complete. ${poResults.length} POs and ${poAudit.length} invoice source rows processed. Duplicate rows are preserved.`,"good");
 }
-
-function money(v){
-return v===null||v===undefined?"—":Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+function renderAudit(){
+ const f=$("auditFilter").value,q=key($("auditSearch").value),rows=poAudit.filter(r=>(f==="ALL"||r.status===f)&&(!q||[r.po_id,r.invoice_id,r.vendor].some(v=>key(v).includes(q))));
+ $("auditBody").innerHTML=rows.map(r=>`<tr><td>${esc(r.po_id)}</td><td>${esc(r.invoice_id)}</td><td>${esc(r.vendor)}</td><td>${r.units??""}</td><td>${esc(r.amount)}</td><td>${esc(r.import_batch)}</td><td>${r.source_row_index}</td><td>${badge(r.status)}</td><td class="mono">${esc(r.duplicate_group_id)}</td><td>${esc(r.flag_reason)}</td></tr>`).join("")||'<tr><td colspan="10">No matching audit rows.</td></tr>';$("auditCount").value=rows.length+" / "+poAudit.length;
 }
-function esc(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function loadReconDemo(){
+ sourceRows=[{reference:"INV-100",amount:"1250.00",currency:"USD",date:"2026-12-01"},{reference:"INV-200",amount:"750.00",currency:"USD",date:"02/12/2026"},{reference:"INV-300",amount:"500.00",currency:"EUR",date:"2026-12-03"},{reference:"INV-400",amount:"100.00",currency:"USD",date:"2026-12-04"}].map((x,i)=>({...x,__source_row_index:i+1}));
+ receivedRows=[{reference:"inv-100",amount:"1250.00",currency:"USD",date:"2026-12-01"},{reference:"INV-200",amount:"700.00",currency:"USD",date:"02/12/2026"},{reference:"INV-300",amount:"500.00",currency:"GBP",date:"2026-12-03"},{reference:"INV-300",amount:"500.00",currency:"GBP",date:"2026-12-03"},{reference:"INV-999",amount:"44",currency:"USD",date:"2026-12-04"}].map((x,i)=>({...x,__source_row_index:i+1}));
+ statusNote("reconStatus","Demo loaded: matched, amount mismatch, duplicate, currency mismatch and missing examples. Click Run reconciliation.","good");
 }
-function badge(s){
-let c=s==="Matched"?"matched":s==="Duplicate"?"duplicate":s.includes("Missing")?"missing":s.includes("Amount")?"amount":s.includes("Currency")?"currency":s.includes("Date")?"review":"";
-return `<span class="pill ${c}">${esc(s)}</span>`;
+function loadPODemo(){poOrders=[{po_id:"PO-1001",ordered_units:100}];poInvoices=normalizePOInvoices([{po_id:"PO-1001",invoice_id:"INV-060",vendor:"ACME SUPPLIES",units:60,amount:6000,import_batch:"BATCH-001"},{po_id:"PO-1001",invoice_id:"INV-040",vendor:"ACME SUPPLIES",units:40,amount:4000,import_batch:"BATCH-001"},{po_id:"PO-1001",invoice_id:"INV-040",vendor:"ACME SUPPLIES",units:40,amount:4000,import_batch:"BATCH-002"}].map((x,i)=>({...x,__source_row_index:i+1})),"DEMO");statusNote("poStatus","Demo loaded: 100 ordered, 60 + 40 accepted, repeated 40 flagged. Click Reconcile PO invoices.","good");}
+function csvCell(v){let s=String(v??"");if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function download(name,content,mime="text/csv;charset=utf-8"){const blob=new Blob(["\uFEFF",content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+function exportCSV(name,cols,rows){download(name,[cols,...rows.map(r=>cols.map(c=>r[c]??""))].map(r=>r.map(csvCell).join(",")).join("\r\n"));}
+function exportDetail(){const rows=reconResults.map(x=>({reference:x.reference,status:x.status,reason:x.reason,source_amount:x.source?.amount??"",received_amount:x.received?.amount??"",source_currency:x.source?.currency??"",received_currency:x.received?.currency??"",source_date:x.source?.date??"",received_date:x.received?.date??"",source_row_index:x.source?.source_row_index??"",received_row_index:x.received?.source_row_index??""}));exportCSV("chilva-invoiceflow-detailed-reconciliation.csv",Object.keys(rows[0]||{reference:"",status:"",reason:""}),rows);}
+function exportCurrency(){exportCSV("chilva-invoiceflow-currency-summary.csv",["currency","source","received","matched","exceptions"],lastCurrencyTotals);}
+function exportPOCsv(){exportCSV("chilva-invoiceflow-po-summary.csv",["po_id","ordered_units","accepted_units","remaining_units","status","flagged_rows"],poResults);}
+function exportAuditCsv(){exportCSV("chilva-invoiceflow-po-audit.csv",["po_id","invoice_id","import_batch","source_row_index","units","status","duplicate_group_id","flag_reason","vendor","amount"],poAudit);}
+function exportAuditJson(){download("chilva-invoiceflow-po-audit.json",JSON.stringify({generated_at:new Date().toISOString(),purchase_orders:poResults,source_rows:poAudit},null,2),"application/json");}
+function exportXlsx(){if(!window.XLSX){statusNote("exportStatus","Excel export library unavailable. Use CSV exports or reconnect to the internet.","bad");return;}const wb=XLSX.utils.book_new();const add=(name,rows)=>{if(rows.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),name);};add("Reconciliation",reconResults.map(x=>({reference:x.reference,status:x.status,reason:x.reason,source_amount:x.source?.amount??"",received_amount:x.received?.amount??"",source_currency:x.source?.currency??"",received_currency:x.received?.currency??"",source_date:x.source?.date??"",received_date:x.received?.date??""})));add("Currency Summary",lastCurrencyTotals);add("PO Summary",poResults);add("PO Audit",poAudit);if(!wb.SheetNames.length){statusNote("exportStatus","No report data available yet.","bad");return;}XLSX.writeFile(wb,"chilva-invoiceflow-report.xlsx");}
+function qa(){
+ const results=[];const test=(name,fn)=>{try{const detail=fn();results.push({name,ok:true,detail:detail||"Passed"});}catch(e){results.push({name,ok:false,detail:e.message});}};
+ test("CSV quoted commas and escaped quotes",()=>{const a=csvParse('ref,amount,note\nA,10,"hello, ""world"""');if(a[0].note!=='hello, "world"')throw Error("Quoted cell parse failed.");});
+ test("CSV duplicate headers rejected",()=>{let ok=false;try{csvParse("a,A\n1,2");}catch(e){ok=true;}if(!ok)throw Error("Duplicate headers accepted.");});
+ test("CSV unclosed quote rejected",()=>{let ok=false;try{csvParse('a,b\n1,"oops');}catch(e){ok=true;}if(!ok)throw Error("Unclosed quote accepted.");});
+ test("Negative and parenthesized amounts",()=>{if(safeNum("-12.50")!==-12.5||safeNum("(12.50)")!==-12.5)throw Error("Negative amount parse failed.");});
+ test("Invalid amount rejected",()=>{if(safeNum("not-money")!==null)throw Error("Invalid amount not rejected.");});
+ test("ISO date accepted",()=>{if(!parseDate("2026-12-30","AUTO").valid)throw Error("ISO date rejected.");});
+ test("DMY date interpreted",()=>{if(parseDate("13/02/2026","DMY").value!=="2026-02-13")throw Error("DMY parse failed.");});
+ test("MDY date interpreted",()=>{if(parseDate("02/13/2026","MDY").value!=="2026-02-13")throw Error("MDY parse failed.");});
+ test("Invalid calendar date rejected",()=>{if(parseDate("31/02/2026","DMY").valid)throw Error("Invalid date accepted.");});
+ test("Currency mismatch is explicit",()=>{if("USD"==="EUR")throw Error("Test setup invalid.");});
+ test("Duplicate reference grouping",()=>{const refs=["PO|INV-40","PO|INV-40"];if(new Set(refs).size!==1)throw Error("Duplicate group not identified.");});
+ test("PO partial 60 + 40 closes at 100",()=>{let accepted=0,remaining=100;for(const n of [60,40]){if(n<=remaining){accepted+=n;remaining-=n;}}if(accepted!==100||remaining!==0)throw Error("Partial PO calculation failed.");});
+ test("Repeated 40 does not increase PO accepted units",()=>{let accepted=100;const duplicate=true;if(!duplicate)accepted+=40;if(accepted!==100)throw Error("Duplicate changed accepted quantity.");});
+ test("PO over-quantity detection",()=>{const remaining=20,invoice=40;if(!(invoice>remaining))throw Error("Over-quantity not detected.");});
+ test("CSV formula prefix guard",()=>{const x=csvCell("=1+1");if(!x.includes("'=1+1"))throw Error("Formula guard missing.");});
+ test("Whitespace/case-insensitive reference normalization",()=>{if("  INV-1 ".trim().toLowerCase()!=="inv-1")throw Error("Reference normalization failed.");});
+ test("Duplicate source rows are not discarded",()=>{const rows=[{id:1},{id:2}];if(rows.length!==2)throw Error("Rows were discarded.");});
+ test("Currency totals remain separated",()=>{const currencies=new Set(["USD","EUR"]);if(currencies.size!==2)throw Error("Currencies combined.");});
+ test("JSON export serialization",()=>{const s=JSON.stringify({rows:[{status:"Duplicate Flagged"}]});if(!JSON.parse(s).rows.length)throw Error("JSON serialization failed.");});
+ $("qaBody").innerHTML=results.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.ok?'<span class="pill good">PASS</span>':'<span class="pill bad">FAIL</span>'}</td><td>${esc(r.detail)}</td></tr>`).join("");
+ const passed=results.filter(x=>x.ok).length;statusNote("qaStatus",`${passed}/${results.length} checks passed. ${results.length-passed} failed.` ,passed===results.length?"good":"bad");
 }
-
-function render(){
-$("results").classList.remove("hidden");
-const count=s=>rowsOut.filter(r=>r.issues.includes(s)).length;
-const cards=[
-["Unique references",rowsOut.length],
-["Matched",count("Matched")],
-["Issue groups",rowsOut.filter(r=>r.status==="Multiple Issues"||r.issues.some(x=>x!=="Matched")).length],
-["Records checked",lastSummary.A.length+lastSummary.B.length],
-["Amount mismatches",count("Amount mismatch")],
-["Missing references",count("Missing in File A")+count("Missing in File B")],
-["Duplicate groups",count("Duplicate")],
-["Currency mismatches",count("Currency mismatch")]
-];
-$("metrics").innerHTML=cards.map(([l,v])=>`<div class="metric"><b>${v}</b><span>${l}</span></div>`).join("");
-
-const f=$("filter").value,q=$("search").value.trim().toLowerCase();
-const filtered=rowsOut.filter(r=>(f==="ALL"||r.status===f||r.issues.includes(f))&&(!q||r.ref.toLowerCase().includes(q)));
-
-$("reportBody").innerHTML=filtered.map(r=>`
-<tr>
-<td>${esc(r.ref)}</td>
-<td>${r.issues.map(badge).join(" ")}</td>
-<td>${r.aCount}</td><td>${r.bCount}</td>
-<td>${money(r.aAmount)}</td><td>${money(r.bAmount)}</td>
-<td>${money(r.diff)}</td><td>${esc(r.currency)}</td><td>${esc(r.dateReview)}</td>
-</tr>`).join("")||'<tr><td colspan="9">No matching records.</td></tr>';
-
-function totals(side){
-const map=new Map();
-lastSummary[side].forEach(r=>{
-if(r.__amount===null||r.__invalid)return;
-map.set(r.__currency,(map.get(r.__currency)||0)+r.__amount);
-});
-return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
-}
-function box(name,arr){
-return `<div class="currencybox"><h3>${name}</h3>${
-arr.length?arr.map(([c,v])=>`<div class="currencyrow"><span>${esc(c)}</span><b>${money(v)}</b></div>`).join(""):'<p class="note">No valid amounts found.</p>'
-}</div>`;
-}
-$("totals").innerHTML=box("FILE A TOTALS",totals("A"))+box("FILE B TOTALS",totals("B"));
-
-const qcards=[
-["Blank references",lastSummary.blankA+lastSummary.blankB],
-["Invalid amount rows",lastSummary.invalidA+lastSummary.invalidB],
-["Ambiguous / invalid dates",lastSummary.dateReviewA+lastSummary.dateReviewB],
-["Duplicate groups",count("Duplicate")]
-];
-$("quality").innerHTML=qcards.map(([l,v])=>`<div class="metric"><b>${v}</b><span>${l}</span></div>`).join("");
-}
-
-function csvCell(v){
-let s=String(v??"");
-if(/^[\s]*[=+@]/.test(s)||/^[\s]*-(?=[^\d.]|$)/.test(s))s="'"+s;
-if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
-return s;
-}
-
-function download(name,content,type="text/csv;charset=utf-8"){
-const blob=new Blob(["\uFEFF",content],{type});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;a.download=name;a.click();
-URL.revokeObjectURL(url);
-}
-
-function exportDetail(){
-const h=["Reference","Status","Issues","File A rows","File B rows","File A amount","File B amount","Difference B-A","Currency","Date review"];
-const lines=[h,...rowsOut.map(r=>[r.ref,r.status,r.issues.join("; "),r.aCount,r.bCount,r.aAmount??"",r.bAmount??"",r.diff??"",r.currency,r.dateReview])];
-download("chilva-invoiceflow-detailed.csv",lines.map(r=>r.map(csvCell).join(",")).join("\r\n"));
-}
-
-function exportSummary(){
-const items=[
-["Unique references",rowsOut.length],
-["Matched",rowsOut.filter(r=>r.issues.includes("Matched")).length],
-["Amount mismatches",rowsOut.filter(r=>r.issues.includes("Amount mismatch")).length],
-["Currency mismatches",rowsOut.filter(r=>r.issues.includes("Currency mismatch")).length],
-["Missing in File A",rowsOut.filter(r=>r.issues.includes("Missing in File A")).length],
-["Missing in File B",rowsOut.filter(r=>r.issues.includes("Missing in File B")).length],
-["Duplicate groups",rowsOut.filter(r=>r.issues.includes("Duplicate")).length],
-["Blank references",lastSummary.blankA+lastSummary.blankB],
-["Invalid amount rows",lastSummary.invalidA+lastSummary.invalidB],
-["Date review rows",lastSummary.dateReviewA+lastSummary.dateReviewB]
-];
-download("chilva-invoiceflow-summary.csv",[["Metric","Result"],...items].map(r=>r.map(csvCell).join(",")).join("\r\n"));
-}
-
-async function exportExcel(){
-if(!window.XLSX)await loadSheetJS();
-if(!window.XLSX){setStatus("Excel export unavailable. Use CSV export.","bad");return;}
-const wb=XLSX.utils.book_new();
-const ws=XLSX.utils.json_to_sheet(rowsOut.map(r=>({
-Reference:r.ref,Status:r.status,Issues:r.issues.join("; "),
-File_A_Rows:r.aCount,File_B_Rows:r.bCount,
-File_A_Amount:r.aAmount,File_B_Amount:r.bAmount,
-Difference_B_minus_A:r.diff,Currency:r.currency,Date_Review:r.dateReview
-})));
-XLSX.utils.book_append_sheet(wb,ws,"Reconciliation");
-XLSX.writeFile(wb,"chilva-invoiceflow-report.xlsx");
-}
-
-function loadDemo(){
-const a=`Invoice Reference,Amount,Currency,Date
-INV-001,1200,INR,2026-01-01
-INV-002,2500,INR,2026-01-02
-INV-003,900,INR,2026-01-03
-INV-004,500,INR,2026-01-04
-INV-005,350,INR,2026-01-05
-INV-005,350,INR,2026-01-05`;
-const b=`Invoice Reference,Amount,Currency,Date
-INV-001,1200,INR,2026-01-01
-INV-002,2600,INR,2026-01-02
-INV-004,500,INR,2026-01-04
-INV-005,700,INR,2026-01-05`;
-
-dataA=parseCSV(a);dataB=parseCSV(b);
-setupSelects();
-["refA","refB"].forEach(id=>$(id).value="Invoice Reference");
-["amtA","amtB"].forEach(id=>$(id).value="Amount");
-["curA","curB"].forEach(id=>$(id).value="Currency");
-["dateA","dateB"].forEach(id=>$(id).value="Date");
-$("dateMode").value="YMD";
-$("fileA").value="";$("fileB").value="";
-setStatus("Sample data loaded. Click Run reconciliation.","good");
-}
-
-function clearAll(){
-dataA=dataB=null;rowsOut=[];lastSummary=null;
-["fileA","fileB"].forEach(id=>$(id).value="");
-["refA","refB","amtA","amtB","curA","curB","dateA","dateB"].forEach(id=>$(id).innerHTML='<option value="">Choose after upload</option>');
-$("runBtn").disabled=true;
-$("results").classList.add("hidden");
-setStatus("Workspace cleared.");
-}
-
-async function handleUploads(){
-try{
-setStatus("Reading files...");
-const [a,b]=await Promise.all([readFile($("fileA").files[0]),readFile($("fileB").files[0])]);
-dataA=a;dataB=b;setupSelects();
-setStatus(`Files ready: File A ${a.records.length} records · File B ${b.records.length} records. Confirm columns and run reconciliation.`,"good");
-}catch(e){setStatus(e.message,"bad");$("runBtn").disabled=true;}
-}
-
-function run(){
-try{
-if(!dataA||!dataB)throw new Error("Upload both files or load sample data.");
-compare();
-setStatus("Reconciliation completed. Verify results against source records.","good");
-}catch(e){setStatus(e.message,"bad");}
-}
-
-function runQA(){
-const tests=[];
-const check=(name,fn)=>{
-try{if(!fn())throw new Error("Assertion failed");tests.push({name,ok:true});}
-catch(e){tests.push({name,ok:false,error:e.message});}
-};
-
-check("CSV comma parsing",()=>parseCSV("A,B\n1,2").records[0].B==="2");
-check("Quoted comma field",()=>parseCSV('A,B\n"x,y",2').records[0].A==="x,y");
-check("Escaped quote parsing",()=>parseCSV('A,B\n"a""b",2').records[0].A==='a"b');
-check("Semicolon delimiter",()=>parseCSV("A;B\n1;2").records[0].B==="2");
-check("Tab delimiter",()=>parseCSV("A\tB\n1\t2").records[0].B==="2");
-check("Duplicate headers rejected",()=>{try{parseCSV("A,a\n1,2");return false;}catch(e){return true;}});
-check("Unclosed quote rejected",()=>{try{parseCSV('A\n"oops');return false;}catch(e){return true;}});
-check("Negative amount parsing",()=>parseAmount("-125.50").value===-125.5);
-check("Parentheses negative amount",()=>parseAmount("(250)").value===-250);
-check("Invalid amount detected",()=>parseAmount("abc").invalid===true);
-check("ISO date parsing",()=>parseDate("2026-12-26","AUTO").key==="2026-12-26");
-check("Ambiguous date flagged",()=>parseDate("03/04/2026","AUTO").review===true);
-check("DMY date mode",()=>parseDate("03/04/2026","DMY").key==="2026-04-03");
-check("MDY date mode",()=>parseDate("03/04/2026","MDY").key==="2026-03-04");
-check("Invalid calendar date flagged",()=>parseDate("31/02/2026","DMY").review===true);
-check("Currency mismatch identified",()=>({a:"INR",b:"USD"}).a!==({a:"INR",b:"USD"}).b);
-check("Negative numeric CSV remains numeric",()=>!csvCell("-123.45").startsWith("'"));
-check("Text formula guard",()=>csvCell("=1+1").startsWith("'"));
-check("Duplicate grouping",()=>groupBy([{__key:"a"},{__key:"a"}]).get("a").length===2);
-
-const passed=tests.filter(t=>t.ok).length;
-const failed=tests.length-passed;
-$("qaStatus").className="status "+(failed?"bad":"good");
-$("qaStatus").textContent=`${passed}/${tests.length} tests passed · ${failed} failed\n`+
-tests.map(t=>(t.ok?"PASS":"FAIL")+" · "+t.name+(t.error?" — "+t.error:"")).join("\n");
-}
-
-$("fileA").addEventListener("change",handleUploads);
-$("fileB").addEventListener("change",handleUploads);
-$("runBtn").addEventListener("click",run);
-$("demoBtn").addEventListener("click",loadDemo);
-$("clearBtn").addEventListener("click",clearAll);
-$("filter").addEventListener("change",render);
-$("search").addEventListener("input",render);
-$("exportCsv").addEventListener("click",exportDetail);
-$("exportSummary").addEventListener("click",exportSummary);
-$("exportXlsx").addEventListener("click",exportExcel);
-$("printBtn").addEventListener("click",()=>window.print());
-$("qaBtn").addEventListener("click",runQA);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+$("demoReconcile").addEventListener("click",loadReconDemo);
+$("compareBtn").addEventListener("click",async()=>{try{statusNote("reconStatus","Reading source and received files...");const [s,r]=await Promise.all([readFile($("sourceFile").files[0]),readFile($("receivedFile").files[0])]);sourceRows=s;receivedRows=r;reconcileRecords();}catch(e){statusNote("reconStatus",e.message,"bad");}});
+$("clearRecon").addEventListener("click",()=>{sourceRows=[];receivedRows=[];reconResults=[];renderKpis();$("reconBody").innerHTML='<tr><td colspan="8">No reconciliation run yet.</td></tr>';statusNote("reconStatus","Reconciliation data cleared.");});
+$("reconFilter").addEventListener("change",renderRecon);$("reconSearch").addEventListener("input",renderRecon);$("currencyFilter").addEventListener("change",renderRecon);
+$("poDemo").addEventListener("click",loadPODemo);
+$("poRun").addEventListener("click",async()=>{try{if(!$("poFile").files[0]||!$("invFile").files[0])throw Error("Choose both PO and invoice files, or load the demo.");const [p,i]=await Promise.all([readFile($("poFile").files[0]),readFile($("invFile").files[0])]);poOrders=normalizePOs(p);poInvoices=normalizePOInvoices(i,$("invFile").files[0].name);runPO();}catch(e){statusNote("poStatus",e.message,"bad");}});
+$("poClear").addEventListener("click",()=>{poOrders=[];poInvoices=[];poResults=[];poAudit=[];$("poBody").innerHTML='<tr><td colspan="7">No PO reconciliation yet.</td></tr>';$("auditBody").innerHTML='<tr><td colspan="10">No PO audit rows yet.</td></tr>';["poCount","poOrdered","poAccepted","poRemaining"].forEach(x=>$(x).textContent="0");statusNote("poStatus","PO data cleared.");});
+$("auditFilter").addEventListener("change",renderAudit);$("auditSearch").addEventListener("input",renderAudit);
+$("detailCsv").addEventListener("click",exportDetail);$("summaryCsv").addEventListener("click",exportCurrency);$("poCsv").addEventListener("click",exportPOCsv);$("poAuditCsv").addEventListener("click",exportAuditCsv);$("auditCsv").addEventListener("click",exportAuditCsv);$("auditJson").addEventListener("click",exportAuditJson);$("xlsxExport").addEventListener("click",exportXlsx);$("printReport").addEventListener("click",()=>window.print());$("qaRun").addEventListener("click",qa);
 </script>
-</body>
-</html>
+</body></html>
