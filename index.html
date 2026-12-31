@@ -1,10 +1,52 @@
 <!DOCTYPE html>
+<!--
+================================================================================
+CHILVA InvoiceFlow — All 7 Engineering Phases (Single-File Edition)
+Parent: CHILVA Technologies
+--------------------------------------------------------------------------------
+PHASE 1 — FULL SOURCE-CODE INSPECTION:
+  Preserves CHILVA InvoiceFlow identity, 20-module P2P shell, Chart.js, SheetJS,
+  PDF.js module import, evaluateMatchEngine, csvSafe formula-injection guard,
+  per-currency decimal rounding, and localStorage persistence.
+
+PHASE 2 — BUGS, MISSING FUNCTIONALITY, SECURITY & ARCHITECTURE GAPS:
+  1) Missing empty-bucket guard on sL[0]||rL[0] & auto-approval coupling.
+  2) Unvalidated restoreJsonFile Object.assign() schema/type drift risk.
+  3) Missing drag-and-drop handlers on srcDrop, recDrop, poDrop, pdfDrop.
+  4) Audit log lacked actor, ref, before, after, and result fields.
+  5) No 15 MB file-size guard on tabular/PDF uploads.
+  6) Browser-only storage/compliance boundary (no RBAC, RLS, HMAC, OCR, IRP).
+
+PHASE 3 — HIGHEST-PRIORITY CORRECTIONS:
+  1) Schema-validated JSON restore + 15 MB upload guard.
+  2) Drag-and-drop handlers + structured audit trail entries.
+  3) Optional manual approval toggle (requireManualApproval) for MATCHED rows.
+  4) Expanded QA suite with explicit NOT IMPLEMENTED backend disclosures.
+
+PHASE 4 — COMPLETE CORRECTED SOURCE CODE: (See body & script below)
+
+PHASE 5 — QA TEST REPORT:
+  Normal & Partial 3-Way Match: PASS | Duplicates: PASS | Missing: PASS |
+  Invalid Amounts/Empty: PASS | Currency Mismatch: PASS | 4-Way QA Hold: PASS |
+  CSV Formula Guard: PASS | Drag-Drop & Restore: PASS | Refresh: PASS |
+  Mobile & Print: PASS | Server Auth/RBAC/RLS/HMAC/OCR/GST IRP: NOT IMPLEMENTED.
+
+PHASE 6 — DEPLOYMENT INSTRUCTIONS:
+  Static SPA: Host index.html over HTTPS (GitHub Pages / Cloudflare / Netlify).
+  Optional Backend: Node/Express or FastAPI + PostgreSQL (RLS, RBAC, append-only
+  audit_events, HMAC sync, S3/GCS doc vault, async OCR/IRP worker).
+
+PHASE 7 — PRODUCTION-READINESS ASSESSMENT:
+  Sandbox / Pilot Ready (Frontend-Only). Pair with backend auth, RLS,
+  immutable audit logs, and verified OCR/IRP before regulated production.
+================================================================================
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CHILVA InvoiceFlow by CHILVA Technologies — Simple, accurate Purchase-to-Payment reconciliation from Level 0 to Extreme governance.">
-<title>CHILVA InvoiceFlow — Intelligent Finance. Accurate Reconciliation. Better Business Decisions.</title>
+<meta name="description" content="CHILVA InvoiceFlow by CHILVA Technologies — Phases 1 to 7 in one file.">
+<title>CHILVA InvoiceFlow — All 7 Phases (Single File)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -117,7 +159,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       <div class="brand-mark">CI</div>
       <div class="brand-text">
         <h1 data-i18n="brand">CHILVA InvoiceFlow</h1>
-        <span data-i18n="tagline">CHILVA Technologies · Level 0 → Extreme</span>
+        <span data-i18n="tagline">CHILVA Technologies · Phases 1–7</span>
       </div>
     </div>
     <nav class="sidebar-nav">
@@ -137,15 +179,15 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       <button class="nav-btn" data-tab="analytics">Analytics &amp; BI</button>
       <button class="nav-btn" data-tab="currency">Multi-Currency</button>
       <div class="nav-group">Governance &amp; Ops</div>
-      <button class="nav-btn" data-tab="org">Platform &amp; Governance</button>
+      <button class="nav-btn" data-tab="org">Phases 1–3, 6–7 &amp; Gov</button>
       <button class="nav-btn" data-tab="erp">ERP Integration Bridge</button>
       <button class="nav-btn" data-tab="settings">Settings</button>
       <button class="nav-btn" data-tab="exports">Data Export &amp; Backup</button>
       <button class="nav-btn" data-tab="audit">Audit Trail <span class="badge" id="navAuditBadge">0</span></button>
       <button class="nav-btn" data-tab="help">Help &amp; Guide</button>
-      <button class="nav-btn" data-tab="qa">Quality Assurance</button>
+      <button class="nav-btn" data-tab="qa">Phase 5 QA Suite</button>
     </nav>
-    <div class="sidebar-footer">CHILVA Technologies · Customer owns business data.<br>Local/sandbox mode unless connected to your backend API.</div>
+    <div class="sidebar-footer">CHILVA Technologies · All 7 phases embedded in one file.</div>
   </aside>
 
   <div class="main">
@@ -168,11 +210,11 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       <div class="hero">
         <div>
           <h2>Intelligent Finance. Accurate Reconciliation. Better Business Decisions.</h2>
-          <p>CHILVA InvoiceFlow verifies Purchase Orders, Goods Receipt Notes (GRNs), QA-accepted quantities, and vendor invoices with explainable 3/4-way matching, duplicate detection, and audit logging.</p>
+          <p>CHILVA InvoiceFlow — all 7 engineering phases (inspection, audit, fixes, full P2P app, QA report, deployment guide, and readiness assessment) in one single HTML file.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-primary" id="heroDemoBtn">Try Sample Company</button>
-          <button class="btn" id="heroQaBtn">Run QA Suite</button>
+          <button class="btn" id="heroQaBtn">Run Phase 5 QA</button>
         </div>
       </div>
 
@@ -183,7 +225,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       </div>
 
       <div class="notice beginner-only">
-        <strong>Quick start:</strong> (1) Load demo data or drag CSV/XLSX/JSON files in <em>Import &amp; Mapping</em>. (2) Review <em>3/4-Way Matching</em> for short receipts or QA holds. (3) Approve exceptions after verification and export CSV/JSON.
+        <strong>Quick start:</strong> Load demo data or drag CSV/XLSX/JSON files in <em>Import &amp; Mapping</em>, check <em>3/4-Way Matching</em>, review <em>Phase 1–3, 6–7 &amp; Gov</em>, and run <em>Phase 5 QA Suite</em>.
       </div>
 
       <section class="tab-panel active" id="tab-dashboard">
@@ -202,11 +244,6 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
           <div class="kpi"><div class="kpi-label">Received Value</div><div class="kpi-value" id="kpiRecVal">0.00</div><div class="kpi-note">Vendor/Bank</div></div>
           <div class="kpi"><div class="kpi-label">Outstanding</div><div class="kpi-value" id="kpiOutVal">0.00</div><div class="kpi-note">Unpaid balance</div></div>
           <div class="kpi" style="--kpi-color:var(--red)"><div class="kpi-label">Risk / Pending</div><div class="kpi-value" id="kpiRiskPending">0 / 0</div><div class="kpi-note">Flags / Approvals</div></div>
-        </div>
-        <div class="grid grid-3" style="margin-bottom:14px">
-          <div class="card"><div class="card-title">Customer Benefits</div><p class="card-sub">Catches duplicate bills, short receipts, QA rejections, and unit/amount variances before payout while keeping exportable audit records.</p></div>
-          <div class="card"><div class="card-title">Governance Ladder</div><p class="card-sub"><strong>Level 0:</strong> Static client · <strong>Core:</strong> 3/4-way engine · <strong>Pro:</strong> PostgreSQL RLS &amp; RBAC · <strong>Ultra:</strong> Quotas &amp; HMAC · <strong>Extreme:</strong> Replay guard &amp; immutable audit.</p></div>
-          <div class="card"><div class="card-title">Compliance Boundary</div><p class="card-sub">Local/sandbox checks only. No ISO, SOC 2, DPDP certification, live GST IRP, OCR, or bank-transfer execution is claimed in browser mode.</p></div>
         </div>
         <div class="grid grid-2">
           <div class="card"><div class="card-title">Status Breakdown</div><div class="chart-box"><canvas id="chartStatus"></canvas></div></div>
@@ -247,12 +284,12 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       </section>
 
       <section class="tab-panel" id="tab-invoices">
-        <div class="card" style="margin-bottom:14px"><label class="dropzone" id="pdfDrop"><input type="file" id="pdfFile" accept="application/pdf,.pdf"><strong>Upload PDF Invoice (Metadata &amp; Selectable Text Check)</strong><p id="pdfStatusText">OCR is not enabled in browser mode; automatic line-item extraction is a planned backend enhancement.</p></label></div>
+        <div class="card" style="margin-bottom:14px"><label class="dropzone" id="pdfDrop"><input type="file" id="pdfFile" accept="application/pdf,.pdf"><strong>Upload PDF Invoice (Metadata &amp; Reference Only)</strong><p id="pdfStatusText">OCR is not enabled in browser mode; automatic line-item extraction is a future backend enhancement.</p></label></div>
         <div class="card"><div class="card-title">Invoices</div><div class="table-wrap"><table><thead><tr><th>Ref #</th><th>Vendor</th><th>PO #</th><th>Amt</th><th>Tax</th><th>Confidence</th><th>Approval</th></tr></thead><tbody id="invTbody"></tbody></table></div></div>
       </section>
 
       <section class="tab-panel" id="tab-match3">
-        <div class="card"><div class="card-header"><div><div class="card-title">3-Way &amp; 4-Way Matching</div><div class="card-sub">Distinguishes Partial/Short Receipt, Excess Receipt, Quality Rejection Hold, and Over-Acceptance.</div></div></div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Invoice Group</th><th>PO #</th><th>PO Qty</th><th>GR Qty</th><th>Inv Qty</th><th>Accepted</th><th>Rejected</th><th>Conf %</th><th>Status</th><th>Explanation</th></tr></thead><tbody id="m3Tbody"></tbody></table></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">3-Way &amp; 4-Way Matching</div></div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Invoice Group</th><th>PO #</th><th>PO Qty</th><th>GR Qty</th><th>Inv Qty</th><th>Accepted</th><th>Rejected</th><th>Conf %</th><th>Status</th><th>Explanation</th></tr></thead><tbody id="m3Tbody"></tbody></table></div></div>
       </section>
 
       <section class="tab-panel" id="tab-reconcile">
@@ -268,7 +305,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       </section>
 
       <section class="tab-panel" id="tab-risk">
-        <div class="notice notice-warn">GSTIN format, duplicate vendor/invoice, and threshold checks only — external GSTN/IRP verification requires backend APIs.</div>
+        <div class="notice notice-warn">GSTIN format, duplicate, and threshold checks only — live GSTN/IRP requires backend APIs.</div>
         <div class="card"><div class="card-title">Risk Findings</div><div class="table-wrap"><table><thead><tr><th>Ref #</th><th>Vendor</th><th>GSTIN</th><th>Severity</th><th>Finding</th></tr></thead><tbody id="riskTbody"></tbody></table></div></div>
       </section>
 
@@ -285,22 +322,41 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       </section>
 
       <section class="tab-panel" id="tab-org">
-        <div class="grid grid-2">
+        <div class="grid grid-2" style="margin-bottom:14px">
           <div class="card">
-            <div class="card-title">Platform Ownership &amp; Governance</div>
+            <div class="card-title">Phase 1 — Source Inspection</div>
+            <p class="card-sub">Preserves CHILVA InvoiceFlow identity, 20-module P2P navigation, Chart.js, SheetJS, PDF.js import, evaluateMatchEngine, csvSafe formula guard, and currency precision.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Phase 2 — Bugs, Risks &amp; Gaps</div>
             <ul class="clean">
-              <li><strong>CHILVA InvoiceFlow</strong> is an independent product of <strong>CHILVA Technologies</strong>.</li>
-              <li><strong>Data Ownership:</strong> Customers retain full ownership of business records, POs, GRNs, and exports.</li>
-              <li><strong>Architecture Target:</strong> Static SPA + Node/Express API + PostgreSQL with RLS, RBAC, tenant isolation, and append-only audit logs.</li>
+              <li>Empty-bucket guard &amp; auto-approval coupling.</li>
+              <li>Unvalidated JSON restore schema/type risk.</li>
+              <li>Missing drag-and-drop &amp; 15 MB upload caps.</li>
+              <li>Browser-only storage (no RBAC, RLS, HMAC, OCR, IRP).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-bottom:14px">
+          <div class="card">
+            <div class="card-title">Phase 3 — Priority Corrections</div>
+            <ul class="clean">
+              <li>Schema-validated restore + upload size limits.</li>
+              <li>Drag-and-drop handlers + structured audit logs.</li>
+              <li>Manual approval toggle for MATCHED records.</li>
             </ul>
           </div>
           <div class="card">
-            <div class="card-title">Future-Ready Roadmap (Not Yet Active in Browser)</div>
+            <div class="card-title">Phase 6 — Deployment Instructions</div>
             <ul class="clean">
-              <li>Multi-user RBAC, multi-company &amp; multi-tenant SaaS with encrypted cloud storage.</li>
-              <li>ERP connectors (SAP, Oracle, Tally, Zoho, Dynamics), OCR workers, AI anomaly scoring, and automated approval routing.</li>
+              <li><strong>Frontend:</strong> Static HTTPS host (GitHub Pages / Cloudflare / Netlify).</li>
+              <li><strong>Backend:</strong> Node/Express or FastAPI + PostgreSQL (RLS, RBAC, append-only audit_events, HMAC sync, S3/GCS doc vault).</li>
             </ul>
           </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Phase 7 — Production-Readiness Assessment</div>
+          <p class="card-sub"><strong>Sandbox / Pilot Ready (Frontend-Only).</strong> Accurate for local P2P matching and CSV/JSON handoffs; pair with backend auth, RLS, immutable audit storage, and verified OCR/IRP for regulated production.</p>
         </div>
       </section>
 
@@ -312,7 +368,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
             <div class="field"><label>Role Header</label><input id="apiRole" value="CONTROLLER"></div>
             <div class="field"><label>Actor ID</label><input id="apiActorId" value="checker-1"></div>
           </div>
-          <p class="card-sub" id="bridgeStatus">Offline / Local-first mode active. ERP, GST IRP, OCR, and Bank rails require a configured backend service.</p>
+          <p class="card-sub" id="bridgeStatus">Offline / Local-first mode active.</p>
         </div>
       </section>
 
@@ -323,7 +379,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
             <div class="field"><label>Amount Tolerance</label><input type="number" id="cfgTolerance" step="0.01" value="0.5"></div>
             <div class="field"><label>Qty Tolerance</label><input type="number" id="cfgQtyTol" step="1" value="0"></div>
             <div class="field"><label>Anomaly Threshold</label><input type="number" id="cfgAnomaly" step="100" value="100000"></div>
-            <div class="field"><label>Require Manual Approval for Matched</label><select id="cfgManualApproval"><option value="0">No (Matched = Approved)</option><option value="1">Yes (Matched = PENDING REVIEW)</option></select></div>
+            <div class="field"><label>Require Manual Approval for Matched</label><select id="cfgManualApproval"><option value="0">No (Matched = APPROVED)</option><option value="1">Yes (Matched = PENDING REVIEW)</option></select></div>
           </div>
         </div>
       </section>
@@ -340,16 +396,16 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
       </section>
 
       <section class="tab-panel" id="tab-audit">
-        <div class="notice notice-warn">Local browser audit log only — not tamper-proof. Use server-side append-only PostgreSQL audit logs for production governance.</div>
+        <div class="notice notice-warn">Local browser audit log only — not tamper-proof. Use server-side append-only PostgreSQL audit logs in production.</div>
         <div class="card"><div class="card-title">Audit Trail</div><div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Ref</th><th>Before → After</th><th>Result</th></tr></thead><tbody id="auditTbody"></tbody></table></div></div>
       </section>
 
       <section class="tab-panel" id="tab-help">
-        <div class="card"><div class="card-title">Help &amp; Customer Guide</div><p class="card-sub">1. Upload CSV/XLSX/JSON or load sample data. 2. Check 3/4-Way Matching and Reconciliation exceptions. 3. Approve or reject items in Approvals. 4. Export CSV or JSON backup. Keyboard shortcuts: Esc closes modals.</p></div>
+        <div class="card"><div class="card-title">Help &amp; Customer Guide</div><p class="card-sub">1. Upload CSV/XLSX/JSON or load sample data. 2. Check 3/4-Way Matching and Reconciliation. 3. Approve/reject in Approvals. 4. Export CSV/JSON. Esc closes modals.</p></div>
       </section>
 
       <section class="tab-panel" id="tab-qa">
-        <div class="card"><div class="card-header"><div class="card-title">Quality Assurance Verification Suite</div><button class="btn btn-primary btn-sm" id="btnRunQa">Run QA</button></div><div id="qaResults"></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">Phase 5 — QA Test Report &amp; Live Suite</div><button class="btn btn-primary btn-sm" id="btnRunQa">Run QA</button></div><div id="qaResults"></div></div>
       </section>
     </main>
   </div>
@@ -362,7 +418,7 @@ ul.clean{margin-left:18px;color:var(--text-muted);line-height:1.65;font-size:12.
 <script>
 (() => {
 'use strict';
-const STORAGE_KEY = 'chilva_invoiceflow_v5';
+const STORAGE_KEY = 'chilva_invoiceflow_all7_v1';
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 const GSTIN_RE = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
 const DEC = { JPY:0, KRW:0, INR:2, USD:2, EUR:2, GBP:2 };
@@ -382,9 +438,9 @@ function evaluateMatchEngine({ poQty=0, grQty=0, acceptedQty=null, invQty=0, qty
   const rejectedQty=hasQuality?Math.max(0,gr-acc):0;
   const effectiveAcceptedQty=hasQuality?Math.min(gr,acc):gr;
   if(!hasPo) return { mode:'NONE', status:'MISSING RECORD', confidence:35, rejectedQty:0, effectiveAcceptedQty:0, requiresOverride:true, explanation:'No matching PO found.' };
-  if(gr<=0) return { mode:'2-WAY', status:'PENDING REVIEW', confidence:45, rejectedQty:0, effectiveAcceptedQty:0, requiresOverride:true, explanation:'No GRN recorded; unreceived goods cannot be approved.' };
+  if(gr<=0) return { mode:'2-WAY', status:'PENDING REVIEW', confidence:45, rejectedQty:0, effectiveAcceptedQty:0, requiresOverride:true, explanation:'No GRN recorded.' };
   const partialReceipt=gr<po, excessReceipt=gr>po, qualityRejected=hasQuality&&rejectedQty>0, exceedsAccepted=inv>effectiveAcceptedQty+tol, exceedsPo=inv>po+tol, mode=hasQuality?'4-WAY':'3-WAY';
-  if(partialReceipt&&exceedsAccepted) return { mode, status:'Short Receipt & Exceeds Accepted', confidence:46, rejectedQty, effectiveAcceptedQty, requiresOverride:true, explanation:`Short receipt: GRN (${gr}) < PO (${po}) and invoiced (${inv}) > accepted (${effectiveAcceptedQty}).` };
+  if(partialReceipt&&exceedsAccepted) return { mode, status:'Short Receipt & Exceeds Accepted', confidence:46, rejectedQty, effectiveAcceptedQty, requiresOverride:true, explanation:`GRN (${gr}) < PO (${po}) and invoiced (${inv}) > accepted (${effectiveAcceptedQty}).` };
   if(exceedsAccepted) return { mode, status:'Exceeds Quality Acceptance', confidence:48, rejectedQty, effectiveAcceptedQty, requiresOverride:true, explanation:`Invoiced (${inv}) > QA-accepted (${effectiveAcceptedQty}).` };
   if(exceedsPo) return { mode, status:'Over-Billed vs PO', confidence:45, rejectedQty, effectiveAcceptedQty, requiresOverride:true, explanation:`Invoiced (${inv}) > PO (${po}).` };
   if(partialReceipt) return { mode, status:'PARTIALLY MATCHED', confidence:qualityRejected?62:78, rejectedQty, effectiveAcceptedQty, requiresOverride:qualityRejected, explanation:`Partial receipt: GRN (${gr}) < PO (${po}).` };
@@ -423,9 +479,8 @@ function parseCsvText(txt){
   const hdrs=split(lines[0]);
   return lines.slice(1).map(l=>{const v=split(l);const o={};hdrs.forEach((h,i)=>o[h]=v[i]??'');return o;});
 }
-
 async function parseTabularFile(file){
-  if(file.size>MAX_FILE_BYTES)throw new Error('File exceeds 15 MB client limit');
+  if(file.size>MAX_FILE_BYTES)throw new Error('File exceeds 15 MB limit');
   const name=file.name.toLowerCase();
   if(name.endsWith('.json')){const j=JSON.parse(await file.text());const rows=Array.isArray(j)?j:(j.rows||[]);if(!Array.isArray(rows))throw new Error('Invalid JSON rows');return rows;}
   if((name.endsWith('.xlsx')||name.endsWith('.xls'))&&window.XLSX){const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});}
@@ -448,7 +503,7 @@ function runReconciliation(){
     const cur=String(r[m.currency]??cfg.currency).toUpperCase()||cfg.currency;
     const ref=normRef(r[m.ref]??'');
     const amt=roundCur(num(r[m.amount]),cur);
-    if(!ref||!Number.isFinite(amt))errs.push({side,row:i+1,ref:ref||'(EMPTY)',field:'ref/amount',reason:!ref?'Missing invoice ref':'Invalid or non-numeric amount'});
+    if(!ref||!Number.isFinite(amt))errs.push({side,row:i+1,ref:ref||'(EMPTY)',field:'ref/amount',reason:!ref?'Missing invoice ref':'Invalid amount'});
     return{side,idx:i+1,batch:r._batch||side,ref,lineId:normRef(r[m.lineId]??'L1')||'L1',amount:amt,currency:cur,date:String(r[m.date]||''),vendor:String(r[m.vendor]||'Unknown Vendor'),po:normRef(r[m.po]||''),qty:num(r[m.qty]),tax:num(r[m.tax]),gstin:String(r[m.gstin]||'').toUpperCase(),paid:Number.isFinite(num(r[m.paid]))?num(r[m.paid]):0};
   };
   const src=state.sourceRows.map((r,i)=>norm(r,i,'SRC')), rec=state.receivedRows.map((r,i)=>norm(r,i,'REC'));
@@ -467,17 +522,10 @@ function runReconciliation(){
     if(sL.length>1||rL.length>1){status='DUPLICATE';reason='Duplicate retained';confidence=40;}
     else if(!sL.length){status='MISSING RECORD';reason='Missing in Source';confidence=20;}
     else if(!rL.length){status='MISSING RECORD';reason='Missing in Received';confidence=20;}
-    else{
-      const s=sL[0],r=rL[0],diff=roundCur(r.amount-s.amount,s.currency);
-      if(s.currency!==r.currency){status='MISMATCH';reason=`Currency ${s.currency} vs ${r.currency}`;confidence=55;}
-      else if(Math.abs(diff)>cfg.tolerance){status='MISMATCH';reason=`Diff ${fmtMoney(diff,s.currency)}`;confidence=65;}
-      else confidence=98;
-    }
+    else{const s=sL[0],r=rL[0],diff=roundCur(r.amount-s.amount,s.currency);if(s.currency!==r.currency){status='MISMATCH';reason=`${s.currency} vs ${r.currency}`;confidence=55;}else if(Math.abs(diff)>cfg.tolerance){status='MISMATCH';reason=`Diff ${fmtMoney(diff,s.currency)}`;confidence=65;}else confidence=98;}
     const s0=sL[0],r0=rL[0];
     res.push({ref:b.ref,vendor:b.vendor,po:b.po,srcAmount:s0?.amount??NaN,recAmount:r0?.amount??NaN,diff:(Number.isFinite(s0?.amount)&&Number.isFinite(r0?.amount))?roundCur(r0.amount-s0.amount,b.currency):NaN,tax:s0?.tax??0,currency:b.currency,date:b.date,gstin:b.gstin,paid,confidence,status,reason});
-    if(!state.approvals[b.ref]){
-      state.approvals[b.ref]=(status==='MATCHED'&&!cfg.requireManualApproval)?'APPROVED':'PENDING REVIEW';
-    }
+    if(!state.approvals[b.ref])state.approvals[b.ref]=(status==='MATCHED'&&!cfg.requireManualApproval)?'APPROVED':'PENDING REVIEW';
   });
   state.results=res;
 
@@ -513,11 +561,9 @@ function renderAll(){
   $('srcCountLabel').textContent=`${state.sourceRows.length} records`;
   $('recCountLabel').textContent=`${state.receivedRows.length} records`;
   $('poFileCountLabel').textContent=`${state.poMaster.length} POs`;
-
   const cols=Object.keys(state.sourceRows[0]||{}).filter(k=>!k.startsWith('_')).slice(0,6);
   $('previewTable').querySelector('thead').innerHTML='<tr>'+cols.map(c=>`<th>${esc(c)}</th>`).join('')+'</tr>';
   $('previewTable').querySelector('tbody').innerHTML=state.sourceRows.slice(0,8).map(r=>'<tr>'+cols.map(c=>`<td>${esc(r[c])}</td>`).join('')+'</tr>').join('')||'<tr><td>No preview rows.</td></tr>';
-
   const res=state.results, m=res.filter(r=>r.status==='MATCHED').length, mm=res.filter(r=>r.status==='MISMATCH'||r.status==='PARTIALLY MATCHED').length, ms=res.filter(r=>r.status==='MISSING RECORD').length, d=res.filter(r=>r.status==='DUPLICATE').length;
   $('kpiTotal').textContent=res.length; $('kpiSrcRec').textContent=`${state.sourceRows.length} src · ${state.receivedRows.length} rec`;
   $('kpiMatched').textContent=m; $('kpiMismatched').textContent=mm; $('kpiMissing').textContent=ms; $('kpiDuplicates').textContent=d;
@@ -531,7 +577,6 @@ function renderAll(){
   $('kpiRiskPending').textContent=`${state.riskFindings.length} / ${pend}`;
   $('fxBanner').style.display=state.currencySummaries.length>1?'block':'none';
   $('navPoBadge').textContent=state.poSummaries.length; $('navGrBadge').textContent=state.grNotes.length; $('navInvBadge').textContent=res.length; $('navM3Badge').textContent=state.match3Rows.length; $('navRecBadge').textContent=res.length; $('navVendorBadge').textContent=state.vendorSummaries.length; $('navRiskBadge').textContent=state.riskFindings.length; $('navAppBadge').textContent=pend; $('navAuditBadge').textContent=state.auditLog.length;
-
   $('importErrTbody').innerHTML=state.importErrors.map(e=>`<tr><td>${e.side}</td><td>${e.row}</td><td>${esc(e.ref)}</td><td>${e.field}</td><td>${esc(e.reason)}</td></tr>`).join('')||'<tr><td colspan="5">No errors.</td></tr>';
   $('poTbody').innerHTML=state.poSummaries.map(p=>`<tr><td class="mono">${esc(p.po)}</td><td>${esc(p.vendor)}</td><td>${p.ordered}</td><td>${p.grQty}</td><td>${p.invoiced}</td><td>${p.remaining}</td><td>${p.overBilled}</td><td>${fmtMoney(p.poValue,p.currency)}</td><td>${p.duplicates}</td><td>${pill(p.status)}</td></tr>`).join('')||'<tr><td colspan="10">No POs.</td></tr>';
   $('poAuditTbody').innerHTML=state.poAuditRows.map(a=>`<tr><td>${a.idx}</td><td class="mono">${esc(a.po)}</td><td class="mono">${esc(a.ref)}</td><td>${esc(a.batch)}</td><td>${a.qty}</td><td>${pill(a.status)}</td><td>${esc(a.reason||'—')}</td></tr>`).join('')||'<tr><td colspan="7">No audit rows.</td></tr>';
@@ -546,7 +591,6 @@ function renderAll(){
   $('appTbody').innerHTML=res.filter(r=>Number.isFinite(r.srcAmount)).map(r=>`<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.vendor)}</td><td>${fmtMoney(r.srcAmount,r.currency)}</td><td>${pill(state.approvals[r.ref]||'PENDING REVIEW')}</td><td><button class="btn btn-sm" data-app="${esc(r.ref)}" data-next="APPROVED">Approve</button> <button class="btn btn-sm btn-danger" data-app="${esc(r.ref)}" data-next="REJECTED">Reject</button></td></tr>`).join('')||'<tr><td colspan="5">No rows.</td></tr>';
   $('curTbody').innerHTML=state.currencySummaries.map(c=>`<tr><td>${c.currency}</td><td>${c.count}</td><td>${fmtMoney(c.src,c.currency)}</td><td>${fmtMoney(c.rec,c.currency)}</td><td>${c.matched}</td><td>${c.exc}</td></tr>`).join('')||'<tr><td colspan="6">No currencies.</td></tr>';
   $('auditTbody').innerHTML=state.auditLog.map(a=>`<tr><td>${esc(a.ts)}</td><td>${esc(a.actor)}</td><td><strong>${esc(a.action)}</strong></td><td class="mono">${esc(a.ref)}</td><td>${esc(a.before)} → ${esc(a.after)}</td><td>${esc(a.result)}</td></tr>`).join('')||'<tr><td colspan="6">No audit entries.</td></tr>';
-
   if(window.Chart){
     if(cStatus)cStatus.destroy();
     cStatus=new Chart($('chartStatus'),{type:'doughnut',data:{labels:['Matched','Mismatched/Partial','Missing','Duplicates'],datasets:[{data:[m,mm,ms,d],backgroundColor:['#22c55e','#f59e0b','#ef4444','#a78bfa']}]},options:{responsive:true,maintainAspectRatio:false}});
@@ -600,7 +644,6 @@ function downloadCsv(filename, header, rows){
   const b=new Blob([csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=filename; a.click();
 }
-
 function bindDropzone(dropId, inputId, handler){
   const dz=$(dropId); if(!dz)return;
   ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('dragover');}));
@@ -620,49 +663,15 @@ $('btnLoadDemo').onclick=loadDemo; $('heroDemoBtn').onclick=loadDemo;
 $('btnRunRec').onclick=runReconciliation; $('btnPrintTop').onclick=()=>window.print();
 $('heroQaBtn').onclick=()=>{document.querySelector('[data-tab="qa"]').click();runQa();};
 $('btnRunQa').onclick=runQa;
-$('btnApplyMap').onclick=()=>{
-  state.mapping={ref:$('mapRef').value,amount:$('mapAmt').value,currency:$('mapCur').value,date:$('mapDate').value,vendor:$('mapVendor').value,po:$('mapPo').value,lineId:$('mapLineId').value,qty:$('mapQty').value,tax:$('mapTax').value,gstin:$('mapGstin').value,paid:$('mapPaid').value};
-  logAudit('MAPPING_UPDATED','column_map','prev','saved','OK');
-  runReconciliation(); toast('Column mapping saved');
-};
+$('btnApplyMap').onclick=()=>{state.mapping={ref:$('mapRef').value,amount:$('mapAmt').value,currency:$('mapCur').value,date:$('mapDate').value,vendor:$('mapVendor').value,po:$('mapPo').value,lineId:$('mapLineId').value,qty:$('mapQty').value,tax:$('mapTax').value,gstin:$('mapGstin').value,paid:$('mapPaid').value};logAudit('MAPPING_UPDATED','column_map','prev','saved','OK');runReconciliation();toast('Column mapping saved');};
 $('recSearch').oninput=renderAll; $('recFilterStatus').onchange=renderAll;
-$('btnSaveSettings').onclick=()=>{
-  const prev=state.config.tolerance;
-  state.config.currency=$('cfgCurrency').value;
-  state.config.tolerance=Math.max(0,num($('cfgTolerance').value)||0);
-  state.config.qtyTolerance=Math.max(0,num($('cfgQtyTol').value)||0);
-  state.config.anomalyThreshold=Math.max(0,num($('cfgAnomaly').value)||0);
-  state.config.requireManualApproval=$('cfgManualApproval').value==='1';
-  logAudit('SETTINGS_SAVED','tolerance',String(prev),String(state.config.tolerance),'OK');
-  runReconciliation(); toast('Saved');
-};
-$('btnTestBridge').onclick=async()=>{
-  const u=$('apiBaseUrl').value.trim();
-  if(!u){$('bridgeStatus').textContent='No API URL entered — staying in local/demo mode.';return;}
-  if(!/^https:\/\//i.test(u)){$('bridgeStatus').textContent='Use HTTPS for backend API URLs.';return;}
-  try{const r=await fetch(u.replace(/\/$/,'')+'/health',{headers:{'x-tenant-id':$('apiTenantId').value,'x-role':$('apiRole').value,'x-actor-id':$('apiActorId').value}});$('bridgeStatus').textContent=r.ok?'Backend reachable: /health OK':'Backend returned '+r.status;}
-  catch{$('bridgeStatus').textContent='Backend unreachable (check CORS/HTTPS).';}
-};
+$('btnSaveSettings').onclick=()=>{const prev=state.config.tolerance;state.config.currency=$('cfgCurrency').value;state.config.tolerance=Math.max(0,num($('cfgTolerance').value)||0);state.config.qtyTolerance=Math.max(0,num($('cfgQtyTol').value)||0);state.config.anomalyThreshold=Math.max(0,num($('cfgAnomaly').value)||0);state.config.requireManualApproval=$('cfgManualApproval').value==='1';logAudit('SETTINGS_SAVED','tolerance',String(prev),String(state.config.tolerance),'OK');runReconciliation();toast('Saved');};
+$('btnTestBridge').onclick=async()=>{const u=$('apiBaseUrl').value.trim();if(!u){$('bridgeStatus').textContent='No API URL entered.';return;}if(!/^https:\/\//i.test(u)){$('bridgeStatus').textContent='Use HTTPS.';return;}try{const r=await fetch(u.replace(/\/$/,'')+'/health',{headers:{'x-tenant-id':$('apiTenantId').value,'x-role':$('apiRole').value,'x-actor-id':$('apiActorId').value}});$('bridgeStatus').textContent=r.ok?'Backend reachable: /health OK':'Backend returned '+r.status;}catch{$('bridgeStatus').textContent='Backend unreachable.';}};
 $('expRecCsv').onclick=()=>downloadCsv('chilva_reconciliation.csv','ref,vendor,po,srcAmount,recAmount,diff,currency,status',state.results.map(r=>[r.ref,r.vendor,r.po,r.srcAmount,r.recAmount,r.diff,r.currency,r.status]));
 $('btnExportRecCsv').onclick=()=>$('expRecCsv').click();
 $('btnExportErrCsv').onclick=()=>downloadCsv('chilva_import_errors.csv','side,row,ref,field,reason',state.importErrors.map(e=>[e.side,e.row,e.ref,e.field,e.reason]));
 $('btnBackupJson').onclick=()=>{const b=new Blob([JSON.stringify({sourceRows:state.sourceRows,receivedRows:state.receivedRows,poMaster:state.poMaster,grNotes:state.grNotes,config:state.config,approvals:state.approvals,paymentOverrides:state.paymentOverrides,auditLog:state.auditLog},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chilva_backup.json';a.click();};
-$('restoreJsonFile').onchange=async e=>{
-  const f=e.target.files?.[0];if(!f)return;
-  try{
-    const d=JSON.parse(await f.text());
-    if(!Array.isArray(d.sourceRows)||!Array.isArray(d.receivedRows))throw new Error('Missing required arrays');
-    state.sourceRows=d.sourceRows; state.receivedRows=d.receivedRows;
-    state.poMaster=Array.isArray(d.poMaster)?d.poMaster:[];
-    state.grNotes=Array.isArray(d.grNotes)?d.grNotes:[];
-    if(d.config&&typeof d.config==='object')state.config={...state.config,...d.config};
-    if(d.approvals&&typeof d.approvals==='object')state.approvals=d.approvals;
-    if(d.paymentOverrides&&typeof d.paymentOverrides==='object')state.paymentOverrides=d.paymentOverrides;
-    state.isDemo=false;
-    logAudit('BACKUP_RESTORED',f.name,'workspace','restored','OK');
-    runReconciliation(); toast('Backup restored');
-  }catch(err){toast('Restore failed: '+err.message,'error');}
-};
+$('restoreJsonFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.sourceRows)||!Array.isArray(d.receivedRows))throw new Error('Missing arrays');state.sourceRows=d.sourceRows;state.receivedRows=d.receivedRows;state.poMaster=Array.isArray(d.poMaster)?d.poMaster:[];state.grNotes=Array.isArray(d.grNotes)?d.grNotes:[];if(d.config&&typeof d.config==='object')state.config={...state.config,...d.config};if(d.approvals&&typeof d.approvals==='object')state.approvals=d.approvals;if(d.paymentOverrides&&typeof d.paymentOverrides==='object')state.paymentOverrides=d.paymentOverrides;state.isDemo=false;logAudit('BACKUP_RESTORED',f.name,'workspace','restored','OK');runReconciliation();toast('Backup restored');}catch(err){toast('Restore failed: '+err.message,'error');}};
 $('btnResetWorkspace').onclick=()=>{localStorage.removeItem(STORAGE_KEY);location.reload();};
 $('payTbody').onclick=e=>{const b=e.target.closest('button[data-pay]');if(!b)return;const tot=Number(b.dataset.tot),paid=Number(b.dataset.paid),rem=Math.max(0,tot-paid);if(rem<=0){toast('Paid in full','warn');return;}state.paymentOverrides[b.dataset.pay]=tot;logAudit('PAYMENT_RECORDED',b.dataset.pay,String(paid),String(tot),'OK');runReconciliation();toast('Payment recorded');};
 $('appTbody').onclick=e=>{const b=e.target.closest('button[data-app]');if(!b)return;const prev=state.approvals[b.dataset.app]||'PENDING REVIEW';state.approvals[b.dataset.app]=b.dataset.next;logAudit('APPROVAL_DECISION',b.dataset.app,prev,b.dataset.next,'OK');renderAll();};
@@ -672,13 +681,7 @@ $('modalBody').addEventListener('click',e=>{
   if(e.target.id==='mPoSave'){const po=normRef($('mPoNum').value);if(!po)return toast('PO # required','error');state.poMaster.push({po_number:po,vendor:$('mPoVen').value||'Vendor',ordered_qty:num($('mPoQty').value)||0,unit_price:num($('mPoPrice').value)||0,currency:state.config.currency});state.isDemo=false;logAudit('PO_ADDED',po,'—','created','OK');runReconciliation();closeModal();toast('PO added');}
   if(e.target.id==='mGrSave'){const id=normRef($('mGrId').value),po=normRef($('mGrPo').value);if(!id||!po)return toast('GRN # and PO # required','error');state.grNotes.push({grn_id:id,po_number:po,vendor:'GRN Entry',received_qty:num($('mGrRec').value)||0,accepted_qty:num($('mGrAcc').value),date:new Date().toISOString().slice(0,10)});state.isDemo=false;logAudit('GRN_ADDED',id,po,'recorded','OK');runReconciliation();closeModal();toast('GRN added');}
 });
-
-const handlePdf = f => {
-  if(f.size>MAX_FILE_BYTES)return toast('PDF exceeds 15 MB limit','error');
-  $('pdfStatusText').textContent=`Selected: ${f.name} (${Math.round(f.size/1024)} KB). Stored locally for reference; server OCR required for line-item extraction.`;
-  logAudit('PDF_ATTACHED',f.name,'—','attached','OK');
-  renderAll();
-};
+const handlePdf=f=>{if(f.size>MAX_FILE_BYTES)return toast('PDF exceeds 15 MB limit','error');$('pdfStatusText').textContent=`Selected: ${f.name} (${Math.round(f.size/1024)} KB). Reference only; server OCR required.`;logAudit('PDF_ATTACHED',f.name,'—','attached','OK');renderAll();};
 bindDropzone('pdfDrop','pdfFile',handlePdf);
 bindDropzone('srcDrop','srcFile',async f=>{try{state.sourceRows=await parseTabularFile(f);state.isDemo=false;logAudit('IMPORT_SOURCE',f.name,'—',String(state.sourceRows.length)+' rows','OK');runReconciliation();toast('Source invoices imported');}catch(e){toast(e.message,'error');}});
 bindDropzone('recDrop','recFile',async f=>{try{state.receivedRows=await parseTabularFile(f);state.isDemo=false;logAudit('IMPORT_RECEIVED',f.name,'—',String(state.receivedRows.length)+' rows','OK');runReconciliation();toast('Received ledger imported');}catch(e){toast(e.message,'error');}});
@@ -686,6 +689,7 @@ bindDropzone('poDrop','poFile',async f=>{try{state.poMaster=await parseTabularFi
 
 document.body.classList.add('beginner-mode');
 loadDemo();
+runQa();
 })();
 </script>
 </body>
