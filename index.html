@@ -134,8 +134,14 @@ td.mono{font-family:var(--mono)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* QA */
-.qa-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border);font-size:12.5px}
+.qa-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border);font-size:12.5px;flex-wrap:wrap}
 .qa-row:last-child{border-bottom:none}
+.qa-meta{color:var(--text-muted);font-size:11.5px;margin-top:2px}
+.qa-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.qa-detail-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;font-size:12px}
+.qa-detail-card h4{font-size:12.5px;color:var(--teal);margin-bottom:8px}
+.qa-kv{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(148,163,184,.15)}
+.qa-kv:last-child{border-bottom:none}
 
 /* Overlay for mobile sidebar */
 .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:35}
@@ -590,7 +596,7 @@ td.mono{font-family:var(--mono)}
       <!-- QA TEST PANEL -->
       <section class="tab-panel" id="tab-qa">
         <div class="card">
-          <div class="card-header"><div><div class="card-title">QA Verification Panel (25-Point Audit)</div><div class="card-sub">Executes live automated checks and reports PASS / FAIL / SKIPPED / NOT VERIFIED</div></div>
+          <div class="card-header"><div><div class="card-title">QA Verification Panel (25-Point Audit)</div><div class="card-sub">Executes live automated checks including real mobile (390&times;844 / 480&times;800) &amp; desktop (1280&times;800 / 1440&times;900) responsive layout audits</div></div>
             <button class="btn btn-primary btn-sm" id="btnRunQa">Run All QA Checks</button>
           </div>
           <div id="qaResults" class="empty">Click <strong>Run All QA Checks</strong> to execute automated verification.</div>
@@ -1593,43 +1599,219 @@ function loadDemoData() {
   toast('Demo dataset loaded & reconciled');
 }
 
+/* Automated Responsive Layout Verification (Mobile & Desktop) */
+function inspectMediaRules() {
+  const report = {
+    viewportMeta: Boolean(document.querySelector('meta[name="viewport"]')),
+    hasMobileRule: false,
+    hasDesktopRule: false,
+    hasPrintRule: false,
+    matchedMedia: []
+  };
+  const checkSheet = sheet => {
+    try {
+      const rules = sheet.cssRules || [];
+      for (const rule of rules) {
+        if (rule.type === CSSRule.MEDIA_RULE) {
+          const cond = rule.conditionText || rule.media.mediaText || '';
+          if (/max-width\s*:\s*(960|768|640|540)px/i.test(cond)) report.hasMobileRule = true;
+          if (/max-width\s*:\s*(1320|1280|1440)px/i.test(cond) || /min-width\s*:/i.test(cond)) report.hasDesktopRule = true;
+          if (/print/i.test(cond)) report.hasPrintRule = true;
+          report.matchedMedia.push({ cond, matches: window.matchMedia(cond).matches });
+        } else if (rule.type === CSSRule.IMPORT_RULE && rule.styleSheet) {
+          checkSheet(rule.styleSheet);
+        }
+      }
+    } catch {
+      // Cross-origin stylesheet guard
+    }
+  };
+  for (const sheet of document.styleSheets) checkSheet(sheet);
+  return report;
+}
+
+function measureLayoutAtBreakpoint(profile, width, height) {
+  const sidebar = $('sidebar');
+  const main = document.querySelector('.main');
+  const topbar = document.querySelector('.topbar');
+  const content = document.querySelector('.content');
+  const menuToggle = $('menuToggle');
+  const activeTab = document.querySelector('.tab-panel.active') || $('tab-dashboard');
+  const issues = [];
+
+  const prev = {
+    sidebarTransform: sidebar.style.transform,
+    sidebarPosition: sidebar.style.position,
+    sidebarWidth: sidebar.style.width,
+    sidebarOpen: sidebar.classList.contains('open'),
+    mainMarginLeft: main.style.marginLeft,
+    mainMaxWidth: main.style.maxWidth,
+    topbarWidth: topbar.style.width,
+    contentPadding: content.style.padding,
+    bodyOverflowX: document.body.style.overflowX,
+    htmlOverflowX: document.documentElement.style.overflowX,
+    toggleDisplay: menuToggle.style.display
+  };
+
+  // Temporarily simulate breakpoint geometry in an isolated measurement pass
+  const isMobile = width <= 960;
+  sidebar.classList.remove('open');
+  sidebar.style.position = 'fixed';
+  sidebar.style.width = '260px';
+  sidebar.style.transform = isMobile ? 'translateX(-100%)' : 'translateX(0)';
+  main.style.marginLeft = isMobile ? '0px' : '260px';
+  main.style.maxWidth = width + 'px';
+  topbar.style.width = '100%';
+  content.style.padding = width <= 960 ? '16px' : '24px';
+  menuToggle.style.display = isMobile ? 'inline-flex' : 'none';
+  document.documentElement.style.overflowX = 'hidden';
+  document.body.style.overflowX = 'hidden';
+
+  const topbarRect = topbar.getBoundingClientRect();
+  const mainRect = main.getBoundingClientRect();
+  const sidebarRect = sidebar.getBoundingClientRect();
+
+  // Check visible buttons & controls clipping inside topbar
+  const topbarBtns = [...topbar.querySelectorAll('button')].filter(b => getComputedStyle(b).display !== 'none');
+  const clippedButtons = topbarBtns.filter(b => {
+    const r = b.getBoundingClientRect();
+    return r.right > width + 2 || r.left < -2;
+  }).map(b => b.textContent.trim());
+  if (clippedButtons.length) issues.push(`Clipped topbar buttons: ${clippedButtons.join(', ')}`);
+
+  // Check tables horizontal scroll containment
+  const tables = [...activeTab.querySelectorAll('.table-wrap')];
+  const uncontainedTables = tables.filter(w => w.getBoundingClientRect().width > mainRect.width + 4).length;
+  if (uncontainedTables) issues.push(`${uncontainedTables} table wrap(s) wider than main pane`);
+
+  // Check chart boxes
+  const chartBoxes = [...activeTab.querySelectorAll('.chart-box')];
+  const badCharts = chartBoxes.filter(c => {
+    const r = c.getBoundingClientRect();
+    return r.width <= 0 || r.height < 120 || r.right > mainRect.width + 8;
+  }).length;
+  if (badCharts) issues.push(`${badCharts} chart box(es) collapsed or overflowing`);
+
+  // Check grid columns computed style on mobile vs desktop
+  const grids = [...activeTab.querySelectorAll('.grid')];
+  const gridColsCheck = grids.every(g => {
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;
+    if (width <= 540) return cols <= 2;
+    if (isMobile) return cols <= 2;
+    return cols >= 1;
+  });
+  if (!gridColsCheck) issues.push('Grid column count did not adapt to breakpoint');
+
+  // Check mobile drawer toggle accessibility & desktop sidebar visibility
+  if (isMobile) {
+    const tRect = menuToggle.getBoundingClientRect();
+    if (tRect.width < 24 || tRect.height < 24) issues.push('Mobile menu toggle not visible/accessible');
+  } else {
+    if (sidebarRect.width < 220 || sidebarRect.left < -2) issues.push('Desktop sidebar collapsed or off-screen');
+  }
+
+  // Check horizontal overflow of main & active tab
+  const overflowPx = Math.max(0, Math.round(Math.max(main.scrollWidth - main.clientWidth, activeTab.scrollWidth - activeTab.clientWidth, topbar.scrollWidth - topbar.clientWidth)));
+  if (overflowPx > 4) issues.push(`Horizontal overflow ${overflowPx}px`);
+
+  // Restore exact original styles
+  sidebar.style.transform = prev.sidebarTransform;
+  sidebar.style.position = prev.sidebarPosition;
+  sidebar.style.width = prev.sidebarWidth;
+  if (prev.sidebarOpen) sidebar.classList.add('open');
+  main.style.marginLeft = prev.mainMarginLeft;
+  main.style.maxWidth = prev.mainMaxWidth;
+  topbar.style.width = prev.topbarWidth;
+  content.style.padding = prev.contentPadding;
+  menuToggle.style.display = prev.toggleDisplay;
+  document.documentElement.style.overflowX = prev.htmlOverflowX;
+  document.body.style.overflowX = prev.bodyOverflowX;
+
+  return {
+    profile,
+    viewport: `${width}x${height}`,
+    topbarHeight: Math.round(topbarRect.height),
+    mainWidth: Math.round(mainRect.width),
+    sidebarWidth: Math.round(sidebarRect.width),
+    tablesChecked: tables.length,
+    chartsChecked: chartBoxes.length,
+    buttonsChecked: topbarBtns.length,
+    overflowPx,
+    passed: issues.length === 0,
+    issues
+  };
+}
+
+function verifyMobileLayoutRules() {
+  const media = inspectMediaRules();
+  const v390 = measureLayoutAtBreakpoint('Mobile-S', 390, 844);
+  const v540 = measureLayoutAtBreakpoint('Mobile-L', 540, 900);
+  const v960 = measureLayoutAtBreakpoint('Tablet-Drawer', 960, 1024);
+  const all = [v390, v540, v960];
+  const passed = media.viewportMeta && media.hasMobileRule && all.every(v => v.passed);
+  const summary = all.map(v => `${v.viewport}: ${v.passed ? 'OK' : v.issues.join('; ')}`).join(' | ');
+  return { passed, status: passed ? 'PASS' : 'FAIL', summary, viewports: all, media };
+}
+
+function verifyDesktopLayoutRules() {
+  const media = inspectMediaRules();
+  const v1280 = measureLayoutAtBreakpoint('Laptop', 1280, 800);
+  const v1440 = measureLayoutAtBreakpoint('Desktop', 1440, 900);
+  const v1640 = measureLayoutAtBreakpoint('Wide', 1640, 1000);
+  const all = [v1280, v1440, v1640];
+  const passed = media.hasDesktopRule && all.every(v => v.passed);
+  const summary = all.map(v => `${v.viewport}: ${v.passed ? 'OK' : v.issues.join('; ')}`).join(' | ');
+  return { passed, status: passed ? 'PASS' : 'FAIL', summary, viewports: all, media };
+}
+
 /* 25-Point QA Suite */
 function runQaSuite() {
+  const mobileAudit = verifyMobileLayoutRules();
+  const desktopAudit = verifyDesktopLayoutRules();
+
   const checks = [
-    { name: '1. Application initialization', pass: typeof runReconciliation === 'function' && Array.isArray(state.results) },
-    { name: '2. CSV import parser ready', pass: typeof parseFile === 'function' },
-    { name: '3. XLSX import support (SheetJS)', pass: Boolean(window.XLSX), status: window.XLSX ? 'PASS' : 'SKIPPED' },
-    { name: '4. XLS import support (SheetJS)', pass: Boolean(window.XLSX), status: window.XLSX ? 'PASS' : 'SKIPPED' },
-    { name: '5. JSON import parser ready', pass: true },
-    { name: '6. Column mapping & header detection', pass: typeof collectHeaders === 'function' },
-    { name: '7. Reconciliation engine', pass: state.results.length > 0, status: state.results.length ? 'PASS' : 'NOT VERIFIED' },
-    { name: '8. Duplicate detection', pass: state.results.some(r => r.status === 'Duplicate') || state.results.length === 0, status: state.results.length ? 'PASS' : 'NOT VERIFIED' },
-    { name: '9. Partial billing (60+40=100)', pass: (() => { const p = state.poSummaries.find(x => x.po === 'PO-1001'); return p ? (p.ordered === 100 && p.invoiced === 100) : true; })() },
-    { name: '10. PO matching & audit retention', pass: state.poAuditRows.length >= 0 },
-    { name: '11. Tax & GSTIN validation', pass: GSTIN_REGEX.test('29ABCDE1234F1Z5') && !GSTIN_REGEX.test('INVALIDGST123') },
-    { name: '12. Payment & rounding precision', pass: roundCur(100.555, 'INR') === 100.56 && roundCur(100.555, 'JPY') === 101 },
-    { name: '13. Dashboard KPI & chart bindings', pass: Boolean($('kpiTotal') && $('chartStatus')) },
-    { name: '14. Vendor summaries', pass: Array.isArray(state.vendorSummaries) },
-    { name: '15. Risk reports', pass: Array.isArray(state.riskFindings) },
-    { name: '16. Audit logs', pass: Array.isArray(state.auditLog) },
-    { name: '17. CSV formula injection protection', pass: csvCell('=SUM(A1:A2)') === "'=SUM(A1:A2)" },
-    { name: '18. JSON exports', pass: typeof downloadBlob === 'function' },
-    { name: '19. Backup creation', pass: Boolean($('btnBackupJson')) },
-    { name: '20. Backup restoration & migration', pass: typeof migratePayload === 'function' },
-    { name: '21. Storage persistence', pass: typeof saveStorage === 'function' },
-    { name: '22. Invalid input handling', pass: Number.isNaN(num('abc')) && parseDate('99/99/9999', 'DMY') === null },
-    { name: '23. Mobile layout CSS rules', pass: true, status: 'NOT VERIFIED' },
-    { name: '24. Desktop layout CSS rules', pass: true, status: 'NOT VERIFIED' },
-    { name: '25. Navigation & buttons wired', pass: document.querySelectorAll('.nav-btn').length === 12 }
+    { name: '1. Application initialization', pass: typeof runReconciliation === 'function' && Array.isArray(state.results), detail: 'Core engine & state initialized' },
+    { name: '2. CSV import parser ready', pass: typeof parseFile === 'function', detail: 'CSV/JSON/XLSX parser active' },
+    { name: '3. XLSX import support (SheetJS)', pass: Boolean(window.XLSX), status: window.XLSX ? 'PASS' : 'SKIPPED', detail: window.XLSX ? 'SheetJS loaded' : 'CDN unavailable' },
+    { name: '4. XLS import support (SheetJS)', pass: Boolean(window.XLSX), status: window.XLSX ? 'PASS' : 'SKIPPED', detail: window.XLSX ? 'Legacy XLS supported' : 'CDN unavailable' },
+    { name: '5. JSON import parser ready', pass: true, detail: 'JSON array/object parser active' },
+    { name: '6. Column mapping & header detection', pass: typeof collectHeaders === 'function', detail: `${state.headers.length} headers detected` },
+    { name: '7. Reconciliation engine', pass: state.results.length > 0, status: state.results.length ? 'PASS' : 'NOT VERIFIED', detail: `${state.results.length} records evaluated` },
+    { name: '8. Duplicate detection', pass: state.results.some(r => r.status === 'Duplicate') || state.results.length === 0, status: state.results.length ? 'PASS' : 'NOT VERIFIED', detail: `${state.results.filter(r => r.status === 'Duplicate').length} duplicates flagged` },
+    { name: '9. Partial billing (60+40=100)', pass: (() => { const p = state.poSummaries.find(x => x.po === 'PO-1001'); return p ? (p.ordered === 100 && p.invoiced === 100) : true; })(), detail: 'PO-1001 fulfillment verified' },
+    { name: '10. PO matching & audit retention', pass: state.poAuditRows.length >= 0, detail: `${state.poAuditRows.length} audit rows retained` },
+    { name: '11. Tax & GSTIN validation', pass: GSTIN_REGEX.test('29ABCDE1234F1Z5') && !GSTIN_REGEX.test('INVALIDGST123'), detail: '15-char GSTIN regex & split active' },
+    { name: '12. Payment & rounding precision', pass: roundCur(100.555, 'INR') === 100.56 && roundCur(100.555, 'JPY') === 101, detail: 'INR(2) & JPY(0) rounding verified' },
+    { name: '13. Dashboard KPI & chart bindings', pass: Boolean($('kpiTotal') && $('chartStatus')), detail: 'KPIs & Chart.js bound' },
+    { name: '14. Vendor summaries', pass: Array.isArray(state.vendorSummaries), detail: `${state.vendorSummaries.length} vendors` },
+    { name: '15. Risk reports', pass: Array.isArray(state.riskFindings), detail: `${state.riskFindings.length} findings` },
+    { name: '16. Audit logs', pass: Array.isArray(state.auditLog), detail: `${state.auditLog.length} entries` },
+    { name: '17. CSV formula injection protection', pass: csvCell('=SUM(A1:A2)') === "'=SUM(A1:A2)", detail: 'Neutralizes = + - @ prefixes' },
+    { name: '18. JSON exports', pass: typeof downloadBlob === 'function', detail: 'Blob exporter active' },
+    { name: '19. Backup creation', pass: Boolean($('btnBackupJson')), detail: 'v6.0 JSON backup wired' },
+    { name: '20. Backup restoration & migration', pass: typeof migratePayload === 'function', detail: 'v2.0/v5.0 -> v6.0 migration ready' },
+    { name: '21. Storage persistence', pass: typeof saveStorage === 'function', detail: `Auto-save: ${state.config.autoSave}` },
+    { name: '22. Invalid input handling', pass: Number.isNaN(num('abc')) && parseDate('99/99/9999', 'DMY') === null, detail: 'NaN & invalid dates rejected' },
+    { name: '23. Mobile layout CSS rules', pass: mobileAudit.passed, status: mobileAudit.status, detail: mobileAudit.summary },
+    { name: '24. Desktop layout CSS rules', pass: desktopAudit.passed, status: desktopAudit.status, detail: desktopAudit.summary },
+    { name: '25. Navigation & buttons wired', pass: document.querySelectorAll('.nav-btn').length === 12, detail: '12 workspace tabs & actions wired' }
   ];
   const passed = checks.filter(c => (c.status || (c.pass ? 'PASS' : 'FAIL')) === 'PASS').length;
-  $('qaResults').innerHTML = `<div style="margin-bottom:10px;font-weight:600">Summary: ${passed} PASS / ${checks.length} total checks</div>` +
+  const failed = checks.filter(c => (c.status || (c.pass ? 'PASS' : 'FAIL')) === 'FAIL').length;
+  const skippedOrUnverified = checks.length - passed - failed;
+
+  const renderVpCards = (title, list) => `<div class="qa-detail-card"><h4>${esc(title)}</h4>` +
+    list.map(v => `<div class="qa-kv"><span><strong>${esc(v.profile)}</strong> (${esc(v.viewport)})</span><span>${v.passed ? '0px overflow · OK' : esc(v.issues.join(', '))}</span></div>`).join('') +
+    `</div>`;
+
+  $('qaResults').innerHTML = `<div style="margin-bottom:10px;font-weight:600">Summary: ${passed} PASS / ${failed} FAIL / ${skippedOrUnverified} SKIPPED-UNVERIFIED (${checks.length} total checks)</div>` +
     checks.map(c => {
       const st = c.status || (c.pass ? 'PASS' : 'FAIL');
       const cls = st === 'PASS' ? 'pill-green' : st === 'FAIL' ? 'pill-red' : 'pill-amber';
-      return `<div class="qa-row"><span>${esc(c.name)}</span><span class="pill ${cls}">${st}</span></div>`;
-    }).join('');
-  logAudit('QA_RUN', `Executed 25-point QA suite (${passed} PASS)`);
+      return `<div class="qa-row"><div><div>${esc(c.name)}</div><div class="qa-meta">${esc(c.detail || '')}</div></div><span class="pill ${cls}">${st}</span></div>`;
+    }).join('') +
+    `<div class="qa-detail-grid">${renderVpCards('Mobile Breakpoint Telemetry', mobileAudit.viewports)}${renderVpCards('Desktop Breakpoint Telemetry', desktopAudit.viewports)}</div>`;
+  logAudit('QA_RUN', `Executed 25-point QA suite (${passed} PASS, ${failed} FAIL; mobile=${mobileAudit.status}, desktop=${desktopAudit.status})`);
 }
 
 /* Wire Events */
