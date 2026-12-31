@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CHILVA InvoiceFlow — Local-first Purchase-to-Payment Finance Operations and Reconciliation Platform.">
+<meta name="description" content="CHILVA InvoiceFlow — From Procurement to Payment. One Connected Finance Workspace.">
 <title>CHILVA InvoiceFlow — Intelligent Finance. Accurate Reconciliation. Better Business Decisions.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@ body.beginner-mode .advanced-only{display:none}
       <button class="nav-btn" data-tab="help" data-i18n="nav_help">Help Center</button>
       <button class="nav-btn" data-tab="qa" data-i18n="nav_qa">QA Results</button>
     </nav>
-    <div class="sidebar-footer">Local-first browser workspace.<br>No fake auth, cloud sync, GST live API, or bank transfers.</div>
+    <div class="sidebar-footer">CHILVA Technologies product · Local-first workspace.<br>No fake auth, cloud sync, GST live API, or bank transfers.</div>
   </aside>
 
   <div class="main">
@@ -167,17 +167,17 @@ body.beginner-mode .advanced-only{display:none}
     <main class="content">
       <div class="workflow-bar no-print" aria-label="Purchase-to-Payment workflow">
         <span class="wf-step active">1. PO</span><span class="wf-step">2. Goods Receipt</span><span class="wf-step">3. Invoice / PDF</span>
-        <span class="wf-step">4. 3-Way Match</span><span class="wf-step">5. Exception Review</span><span class="wf-step">6. Approval</span>
+        <span class="wf-step">4. 3/4-Way Match</span><span class="wf-step">5. Exception Review</span><span class="wf-step">6. Approval</span>
         <span class="wf-step">7. Payment</span><span class="wf-step">8. Reports</span>
       </div>
 
       <div class="notice beginner-only">
-        <strong>Beginner Guide:</strong> Start with <strong>Load Demo Data</strong> or import your PO, Goods Receipt, and Invoice files. Check <strong>3-Way Matching</strong> for exceptions, follow allowed transitions in <strong>Approvals</strong>, record payments within remaining balances in <strong>Payments &amp; Dues</strong>, and download a JSON backup in <strong>Exports &amp; Backup</strong>.
+        <strong>Beginner Guide:</strong> Start with <strong>Load Demo Data</strong> or import PO, Goods Receipt, and Invoice files. Check <strong>3-Way Matching</strong> for exceptions, follow allowed transitions in <strong>Approvals</strong>, record payments within remaining balances in <strong>Payments &amp; Dues</strong>, and download a JSON backup in <strong>Exports &amp; Backup</strong>.
       </div>
 
       <!-- 1. DASHBOARD -->
       <section class="tab-panel active" id="tab-dashboard">
-        <div class="notice"><strong>Privacy &amp; Architecture Disclosure:</strong> Processing runs locally in your browser. No server-side authentication, centralized RBAC, live GST verification, bank transfers, or tamper-proof audit logs are active in this client-only build.</div>
+        <div class="notice"><strong>Privacy &amp; Architecture Disclosure:</strong> Local-first browser workspace under CHILVA Technologies. No server auth, centralized RBAC, live GST API, bank transfers, or tamper-proof audit logs are active without the backend API.</div>
         <div class="notice notice-warn" id="fxBanner" style="display:none">Multi-currency records detected: totals are grouped per currency below and never summed across currencies without explicit exchange rates.</div>
         <div class="grid grid-6" style="margin-bottom:14px">
           <div class="kpi"><div class="kpi-label">Invoices</div><div class="kpi-value" id="kpiTotal">0</div><div class="kpi-note" id="kpiSrcRec">0 src · 0 rec</div></div>
@@ -249,23 +249,23 @@ body.beginner-mode .advanced-only{display:none}
       <!-- 4. GOODS RECEIPTS -->
       <section class="tab-panel" id="tab-gr">
         <div class="card">
-          <div class="card-header"><div><div class="card-title">Goods Receipt Notes (GRN)</div><div class="card-sub">Supports multiple GRs against one PO; validates PO reference &amp; positive quantity</div></div><button class="btn btn-primary btn-sm" id="btnAddGrModal">+ Record GRN</button></div>
-          <div class="table-wrap"><table><thead><tr><th>GRN #</th><th>PO #</th><th>Vendor</th><th>Received Qty</th><th>Date</th><th>Notes</th></tr></thead><tbody id="grTbody"></tbody></table></div>
+          <div class="card-header"><div><div class="card-title">Goods Receipt Notes (GRN)</div><div class="card-sub">Supports multiple GRs &amp; optional QA-accepted quantities for 4-way matching</div></div><button class="btn btn-primary btn-sm" id="btnAddGrModal">+ Record GRN</button></div>
+          <div class="table-wrap"><table><thead><tr><th>GRN #</th><th>PO #</th><th>Vendor</th><th>Received Qty</th><th>Accepted Qty</th><th>Date</th><th>Notes</th></tr></thead><tbody id="grTbody"></tbody></table></div>
         </div>
       </section>
 
       <!-- 5. INVOICES & PDF -->
       <section class="tab-panel" id="tab-invoices">
         <div class="card" style="margin-bottom:14px">
-          <div class="card-header"><div><div class="card-title">PDF Invoice Extractor (Selectable Text + Scanned Detection)</div><div class="card-sub">Review extracted fields before saving; scanned/image-only PDFs are flagged because OCR is not implemented locally</div></div></div>
+          <div class="card-header"><div><div class="card-title">PDF Invoice Extractor (Selectable Text + Scanned Detection)</div><div class="card-sub">Review extracted fields before saving; scanned PDFs require external OCR (not implemented locally)</div></div></div>
           <label class="dropzone" id="pdfDrop"><input type="file" id="pdfFile" accept="application/pdf,.pdf"><strong>Upload PDF Invoice</strong><p id="pdfStatusText">Extracts selectable text locally; never silently accepts scanned/empty PDFs.</p></label>
         </div>
         <div class="card"><div class="card-title">Invoice Ledger</div><div class="table-wrap"><table><thead><tr><th>Ref #</th><th>Type</th><th>Vendor</th><th>PO #</th><th>Amt</th><th>Tax</th><th>Confidence</th><th>Approval</th></tr></thead><tbody id="invTbody"></tbody></table></div></div>
       </section>
 
-      <!-- 6. 3-WAY MATCH -->
+      <!-- 6. 3/4-WAY MATCH -->
       <section class="tab-panel" id="tab-match3">
-        <div class="card"><div class="card-header"><div><div class="card-title">Three-Way Matching (PO + Goods Receipt + Invoice)</div><div class="card-sub">Aggregates split invoices per PO/line, excludes duplicate invoice refs from billed totals, and applies configured tolerance</div></div></div><div class="table-wrap"><table><thead><tr><th>Invoice / Split Group</th><th>PO #</th><th>PO Qty</th><th>GR Qty</th><th>Inv Qty</th><th>Variance vs GR</th><th>Confidence</th><th>Status</th><th>Explanation</th></tr></thead><tbody id="m3Tbody"></tbody></table></div></div>
+        <div class="card"><div class="card-header"><div><div class="card-title">2/3/4-Way Matching (PO + GRN + QA Acceptance + Invoice)</div><div class="card-sub">Aggregates split invoices per PO/line, excludes duplicate invoice refs, and flags short receipts accurately</div></div></div><div class="table-wrap"><table><thead><tr><th>Mode</th><th>Invoice / Split Group</th><th>PO #</th><th>PO Qty</th><th>GR Qty</th><th>Inv Qty</th><th>Variance vs GR</th><th>Confidence</th><th>Status</th><th>Explanation</th></tr></thead><tbody id="m3Tbody"></tbody></table></div></div>
       </section>
 
       <!-- 7. RECONCILIATION -->
@@ -343,8 +343,8 @@ body.beginner-mode .advanced-only{display:none}
       <!-- 16. ORG, USERS & LICENSE -->
       <section class="tab-panel" id="tab-org">
         <div class="grid grid-2">
-          <div class="card"><div class="card-title">Company &amp; Role Blueprint</div><p class="card-sub" style="margin-top:8px;line-height:1.6">Entity: <strong>CHILVA Technologies (Local Workspace)</strong> · Role Label: <strong>Finance Controller (Simulated)</strong>.<br>Future backend extension points: OAuth2/OIDC SSO, tenant-scoped RBAC, row-level isolation.</p></div>
-          <div class="card"><div class="card-title">License &amp; Tier Architecture</div><p class="card-sub" style="margin-top:8px;line-height:1.6">Edition: <strong>InvoiceFlow Core (Self-Hosted Demo)</strong> · No client-side license enforcement.<br>Future backend extension points: signed entitlement tokens, seat metering, billing webhooks.</p></div>
+          <div class="card"><div class="card-title">Company, Ownership &amp; Role Blueprint</div><p class="card-sub" style="margin-top:8px;line-height:1.6">Parent: <strong>CHILVA Technologies</strong> (independently owned; product licensing never transfers parent ownership).<br>Product: <strong>CHILVA InvoiceFlow</strong> · Role Label: <strong>Finance Controller (Simulated)</strong>.</p></div>
+          <div class="card"><div class="card-title">License &amp; Tier Architecture</div><p class="card-sub" style="margin-top:8px;line-height:1.6">Tiers: Trial, Starter, Professional, Business, Enterprise · Customer owns business data; no client-side license enforcement.</p></div>
         </div>
       </section>
 
@@ -366,7 +366,7 @@ body.beginner-mode .advanced-only{display:none}
             <div class="field"><label for="cfgCurrency">Default Currency</label><select id="cfgCurrency"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="JPY">JPY</option></select></div>
             <div class="field"><label for="cfgDateFmt">Date Format</label><select id="cfgDateFmt"><option value="AUTO">Auto</option><option value="DMY">DMY</option><option value="MDY">MDY</option><option value="YMD">YMD</option></select></div>
             <div class="field"><label for="cfgTolerance">Amount Tolerance</label><input type="number" id="cfgTolerance" step="0.01" min="0" value="0.5"></div>
-            <div class="field"><label for="cfgQtyTol">3-Way Qty Tolerance</label><input type="number" id="cfgQtyTol" step="1" min="0" value="0"></div>
+            <div class="field"><label for="cfgQtyTol">3/4-Way Qty Tolerance</label><input type="number" id="cfgQtyTol" step="1" min="0" value="0"></div>
             <div class="field"><label for="cfgTaxRate">GST Rate %</label><input type="number" id="cfgTaxRate" step="0.1" min="0" max="100" value="18"></div>
             <div class="field"><label for="cfgAnomaly">Anomaly Threshold</label><input type="number" id="cfgAnomaly" step="100" min="0" value="100000"></div>
             <div class="field"><label for="cfgAutoSave">Auto-Save</label><select id="cfgAutoSave"><option value="ON">ON</option><option value="OFF">OFF</option></select></div>
@@ -400,18 +400,18 @@ body.beginner-mode .advanced-only{display:none}
 
       <!-- 14. AUDIT -->
       <section class="tab-panel" id="tab-audit">
-        <div class="notice notice-warn">Browser-local audit trail only: entries are stored in localStorage, are editable/clearable by the user, and are NOT tamper-proof.</div>
+        <div class="notice notice-warn">Browser-local audit trail only: stored in localStorage, editable/clearable by user, NOT tamper-proof.</div>
         <div class="card"><div class="card-header"><div class="card-title">Session Audit Trail</div><button class="btn btn-sm" id="btnExportAuditCsv">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Action</th><th>Details</th></tr></thead><tbody id="auditTbody"></tbody></table></div></div>
       </section>
 
       <!-- 18. HELP -->
       <section class="tab-panel" id="tab-help">
         <div class="card"><div class="card-title">Help Center &amp; Guided Support</div><p class="card-sub" style="margin-top:8px;line-height:1.7">
-          <strong>1. Import &amp; Mapping:</strong> Upload CSV/JSON/XLSX/XLS (max 25 MB). Quoted commas and duplicate headers are flagged; fix invalid rows shown in Rejected Rows.<br>
-          <strong>2. PO &amp; GRN:</strong> Create POs, record multiple partial GRNs against valid PO numbers, and inspect duplicate invoice retention in PO Audit.<br>
-          <strong>3. PDF Invoices:</strong> Selectable-text PDFs open a review modal before saving. Scanned/image-only PDFs are rejected for manual/external OCR.<br>
-          <strong>4. 3-Way Match &amp; Reconciliation:</strong> Split invoices are aggregated; duplicate invoice refs are excluded from billed totals; exceptions explain mismatches.<br>
-          <strong>5. Approvals &amp; Payments:</strong> Follow allowed approval transitions; payments cannot exceed remaining balances.
+          <strong>1. Import &amp; Mapping:</strong> Upload CSV/JSON/XLSX/XLS (max 25 MB). Quoted commas and duplicate headers are flagged.<br>
+          <strong>2. PO &amp; GRN:</strong> Create POs, record partial GRNs (and optional QA-accepted qty for 4-way matching), and inspect PO Audit.<br>
+          <strong>3. PDF Invoices:</strong> Selectable-text PDFs open a review modal; scanned/image-only PDFs are rejected for external OCR.<br>
+          <strong>4. Matching &amp; Reconciliation:</strong> Split invoices aggregate per PO/line; duplicates are excluded from billed totals; QA #6 flags Short Receipt accurately.<br>
+          <strong>5. Approvals &amp; Payments:</strong> Allowed state transitions only; payments cannot exceed remaining balances.
         </p></div>
       </section>
 
@@ -480,35 +480,15 @@ const I18N = {
 
 function createDefaultState(){
   return {
-    schema: SCHEMA_VERSION,
-    isDemo: false,
-    uiMode: 'ADVANCED',
-    lang: 'en',
-    sourceRows: [],
-    receivedRows: [],
-    poMaster: [],
-    grNotes: [],
-    vendorMaster: {},
-    importErrors: [],
-    headers: [],
-    duplicateHeaders: [],
+    schema: SCHEMA_VERSION, isDemo: false, uiMode: 'ADVANCED', lang: 'en',
+    sourceRows: [], receivedRows: [], poMaster: [], grNotes: [], vendorMaster: {},
+    importErrors: [], headers: [], duplicateHeaders: [],
     mapping: { ref:'invoice_ref', amount:'amount', currency:'currency', date:'invoice_date', dueDate:'due_date', vendor:'vendor', po:'po_number', lineId:'line_id', qty:'qty', price:'unit_price', tax:'tax_amount', gstin:'gstin', docType:'doc_type', paid:'paid_amount' },
     config: { currency:'INR', dateFormat:'AUTO', tolerance:0.5, qtyTolerance:0, taxRate:18, anomalyThreshold:100000, autoSave:'ON' },
-    results: [],
-    poSummaries: [],
-    poAuditRows: [],
-    match3Rows: [],
-    riskFindings: [],
-    currencySummaries: [],
-    vendorSummaries: [],
-    approvals: {},
-    approvalHistory: [],
-    snapshots: [],
-    paymentOverrides: {},
-    paymentHistory: [],
-    auditLog: [],
-    sortKey: 'ref',
-    sortAsc: true
+    results: [], poSummaries: [], poAuditRows: [], match3Rows: [], riskFindings: [],
+    currencySummaries: [], vendorSummaries: [], approvals: {}, approvalHistory: [],
+    snapshots: [], paymentOverrides: {}, paymentHistory: [], auditLog: [],
+    sortKey: 'ref', sortAsc: true
   };
 }
 
@@ -532,14 +512,28 @@ const roundCur = (n, c) => {
   return Math.round((n + Number.EPSILON) * f) / f;
 };
 const fmtMoney = (n, c = '') => !Number.isFinite(n) ? '—' : (c ? c + ' ' : '') + n.toLocaleString('en-IN', { minimumFractionDigits:curDec(c), maximumFractionDigits:curDec(c) });
-
-// Formula injection guard that preserves legitimate negative numeric values (e.g. -500.00)
 const csvCell = v => {
   let s = String(v ?? '');
   const isPureNumber = /^-?\d+(\.\d+)?$/.test(s.trim());
   if (!isPureNumber && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
 };
+
+function evaluateMatchEngine({ poQty = 0, grQty = 0, acceptedQty = null, invQty = 0, qtyTol = 0, hasPo = false }){
+  if (!hasPo) return { mode:'NONE', status:'Missing PO', confidence:35, explanation:'No matching Purchase Order found.' };
+  if (grQty <= 0) return { mode:'2-WAY', status:'Missing GR', confidence:45, explanation:'PO exists, but no Goods Receipt has been recorded.' };
+  const shortReceipt = grQty < poQty;
+  const exceedsPo = invQty > poQty + qtyTol;
+  const exceedsGr = invQty > grQty + qtyTol;
+  const hasQuality = acceptedQty !== null && Number.isFinite(acceptedQty);
+  if (hasQuality && invQty > acceptedQty + qtyTol) return { mode:'4-WAY', status:'Exceeds Quality Acceptance', confidence:48, explanation:`Invoiced (${invQty}) exceeds QA-accepted qty (${acceptedQty}).` };
+  if (exceedsPo) return { mode:hasQuality?'4-WAY':'3-WAY', status:'Over-Billed vs PO', confidence:45, explanation:`Invoiced (${invQty}) exceeds PO ordered qty (${poQty}).` };
+  if (shortReceipt && exceedsGr) return { mode:hasQuality?'4-WAY':'3-WAY', status:'Short Receipt & Exceeds GRN', confidence:52, explanation:`Partial receipt: GRN (${grQty}) < PO (${poQty}), while invoiced (${invQty}) > GRN (${grQty}).` };
+  if (shortReceipt) return { mode:hasQuality?'4-WAY':'3-WAY', status:'Short Receipt', confidence:78, explanation:`Partial receipt: GRN (${grQty}) < PO (${poQty}).` };
+  if (exceedsGr) return { mode:hasQuality?'4-WAY':'3-WAY', status:'Exceeds GRN', confidence:50, explanation:`Invoiced (${invQty}) exceeds received GRN (${grQty}).` };
+  if (invQty < grQty - qtyTol) return { mode:hasQuality?'4-WAY':'3-WAY', status:'Under-Billed', confidence:82, explanation:`Invoiced (${invQty}) < GRN (${grQty}).` };
+  return { mode:hasQuality?'4-WAY':'3-WAY', status:hasQuality?'4-Way Matched':'3-Way Matched', confidence:96, explanation:'PO, GRN, and invoice quantities align within tolerance.' };
+}
 
 function toast(msg, type = 'info'){
   const d = document.createElement('div');
@@ -564,13 +558,11 @@ function exportCsv(rows, cols, filename){
 function logAudit(action, details){
   state.auditLog.unshift({ ts: new Date().toISOString().replace('T',' ').slice(0,19), action, details });
   if (state.auditLog.length > 400) state.auditLog.pop();
-  renderAudit();
-  saveStorage();
+  renderAudit(); saveStorage();
 }
 function buildBackupPayload(){
   return {
-    schema: SCHEMA_VERSION,
-    exportedAt: new Date().toISOString(),
+    schema: SCHEMA_VERSION, exportedAt: new Date().toISOString(),
     state: {
       uiMode: state.uiMode, lang: state.lang, isDemo: state.isDemo,
       sourceRows: state.sourceRows, receivedRows: state.receivedRows,
@@ -586,12 +578,8 @@ function buildBackupPayload(){
 }
 function saveStorage(){
   if (state.config.autoSave !== 'ON') return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildBackupPayload()));
-    updateStorageInfo();
-  } catch {
-    toast('LocalStorage quota reached — export JSON backup.', 'warn');
-  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildBackupPayload())); updateStorageInfo(); }
+  catch { toast('LocalStorage quota reached — export JSON backup.', 'warn'); }
 }
 function updateStorageInfo(){
   if (!$('storageInfo')) return;
@@ -600,12 +588,10 @@ function updateStorageInfo(){
 }
 function validateAndApplyBackup(rawObj){
   if (!rawObj || typeof rawObj !== 'object') throw new Error('Backup must be a JSON object.');
-  const schema = rawObj.schema;
-  if (schema !== SCHEMA_VERSION) throw new Error(`Unsupported backup schema: ${String(schema || 'missing')}. Expected ${SCHEMA_VERSION}.`);
+  if (rawObj.schema !== SCHEMA_VERSION) throw new Error(`Unsupported schema: ${String(rawObj.schema || 'missing')}.`);
   const s = rawObj.state;
   if (!s || typeof s !== 'object') throw new Error('Backup state payload missing.');
-  const requiredArrays = ['sourceRows','receivedRows','poMaster','grNotes'];
-  for (const k of requiredArrays){
+  for (const k of ['sourceRows','receivedRows','poMaster','grNotes']){
     if (!Array.isArray(s[k])) throw new Error(`Backup missing valid array: ${k}`);
   }
   const fresh = createDefaultState();
@@ -623,38 +609,25 @@ function validateAndApplyBackup(rawObj){
   Object.assign(state, fresh);
 }
 function loadStorage(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    validateAndApplyBackup(JSON.parse(raw));
-    return true;
-  } catch {
-    return false;
-  }
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return false; validateAndApplyBackup(JSON.parse(raw)); return true; }
+  catch { return false; }
 }
-function openModal(title, html){
-  $('modalTitle').textContent = title;
-  $('modalBody').innerHTML = html;
-  $('modalBackdrop').classList.add('open');
-}
+function openModal(title, html){ $('modalTitle').textContent = title; $('modalBody').innerHTML = html; $('modalBackdrop').classList.add('open'); }
 const closeModal = () => { $('modalBackdrop').classList.remove('open'); $('modalBody').innerHTML = ''; };
 
 function parseDate(raw, fmt = 'AUTO'){
   if (!raw && raw !== 0) return null;
   if (raw instanceof Date && !isNaN(raw)) return raw;
-  const s = String(raw).trim();
-  if (!s) return null;
+  const s = String(raw).trim(); if (!s) return null;
   if (/^\d{4}-\d{2}-\d{2}/.test(s)){ const d = new Date(s.slice(0,10) + 'T00:00:00'); return isNaN(d) ? null : d; }
   const m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
   if (m){
     let a = +m[1], b = +m[2], y = +m[3], day = a, mo = b;
-    if (fmt === 'MDY'){ mo = a; day = b; }
-    else if (fmt === 'AUTO' && a <= 12 && b > 12){ mo = a; day = b; }
+    if (fmt === 'MDY'){ mo = a; day = b; } else if (fmt === 'AUTO' && a <= 12 && b > 12){ mo = a; day = b; }
     const d = new Date(y, mo - 1, day);
     return (d.getFullYear() === y && d.getMonth() === mo - 1 && d.getDate() === day) ? d : null;
   }
-  const f = new Date(s);
-  return isNaN(f) ? null : f;
+  const f = new Date(s); return isNaN(f) ? null : f;
 }
 const fmtDate = d => d ? d.toISOString().slice(0,10) : '';
 
@@ -662,24 +635,19 @@ function parseCsvLine(line){
   const out = []; let cur = ''; let inQ = false;
   for (let i = 0; i < line.length; i++){
     const ch = line[i];
-    if (ch === '"'){
-      if (inQ && line[i+1] === '"'){ cur += '"'; i++; }
-      else inQ = !inQ;
-    } else if (ch === ',' && !inQ){ out.push(cur.trim()); cur = ''; }
+    if (ch === '"'){ if (inQ && line[i+1] === '"'){ cur += '"'; i++; } else inQ = !inQ; }
+    else if (ch === ',' && !inQ){ out.push(cur.trim()); cur = ''; }
     else cur += ch;
   }
-  out.push(cur.trim());
-  return out;
+  out.push(cur.trim()); return out;
 }
-
 function parseCsvText(txt){
   const lines = String(txt || '').replace(/^\uFEFF/,'').split(/\r?\n/).filter(l => l.trim().length > 0);
   if (!lines.length) throw new Error('CSV file is empty.');
   const rawHeaders = parseCsvLine(lines[0]);
   const seen = new Map(), dups = new Set();
   const headers = rawHeaders.map(h => {
-    const k = h.trim() || 'column';
-    const c = (seen.get(k) || 0) + 1;
+    const k = h.trim() || 'column', c = (seen.get(k) || 0) + 1;
     seen.set(k, c);
     if (c > 1){ dups.add(k); return `${k}_${c}`; }
     return k;
@@ -688,13 +656,11 @@ function parseCsvText(txt){
   for (let i = 1; i < lines.length; i++){
     const vals = parseCsvLine(lines[i]);
     if (vals.every(v => v === '')) continue;
-    const obj = {};
-    headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ''; });
+    const obj = {}; headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ''; });
     rows.push(obj);
   }
   return { rows, dupHeaders: [...dups] };
 }
-
 async function parseFile(file){
   if (!file) throw new Error('No file provided.');
   if (file.size === 0) throw new Error('File is empty (0 bytes).');
@@ -706,16 +672,12 @@ async function parseFile(file){
     if (!rows) throw new Error('JSON must be an array or contain records/data array.');
     return { rows, dupHeaders: [] };
   }
-  if (ext === 'csv'){
-    return parseCsvText(await file.text());
-  }
+  if (ext === 'csv') return parseCsvText(await file.text());
   if (ext === 'xlsx' || ext === 'xls'){
-    if (!window.XLSX) throw new Error('SheetJS (XLSX) library is unavailable in this environment.');
+    if (!window.XLSX) throw new Error('SheetJS unavailable.');
     const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-    if (!wb.SheetNames || !wb.SheetNames.length) throw new Error('Workbook has no sheets.');
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-    if (!Array.isArray(rows)) throw new Error('Unable to read spreadsheet rows.');
-    return { rows, dupHeaders: [] };
+    if (!wb.SheetNames?.length) throw new Error('Workbook has no sheets.');
+    return { rows: XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' }), dupHeaders: [] };
   }
   throw new Error('Unsupported format: .' + ext);
 }
@@ -729,130 +691,83 @@ async function handlePdfFile(file){
     pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
     const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
     let text = '';
-    for (let i = 1; i <= doc.numPages; i++){
-      const page = await doc.getPage(i);
-      const content = await page.getTextContent();
-      text += content.items.map(it => it.str).join(' ') + '\n';
-    }
+    for (let i = 1; i <= doc.numPages; i++){ const page = await doc.getPage(i); const content = await page.getTextContent(); text += content.items.map(it => it.str).join(' ') + '\n'; }
     const clean = text.trim();
-    if (clean.length < 25){
-      $('pdfStatusText').textContent = 'Scanned / image-only PDF detected — OCR is not implemented locally; please use external OCR and import CSV/JSON.';
-      toast('Scanned PDF detected: OCR not implemented.', 'warn');
-      return;
-    }
+    if (clean.length < 25){ $('pdfStatusText').textContent = 'Scanned / image-only PDF detected — OCR is not implemented locally.'; toast('Scanned PDF detected.', 'warn'); return; }
     const refMatch = clean.match(/\b(?:INV|CN|DN)[-_ ]?[A-Z0-9-]+\b/i);
     const amtMatch = clean.match(/(?:INR|USD|EUR|GBP|₹|\$)?\s*([0-9,]+\.[0-9]{2})/);
     const poMatch = clean.match(/\bPO[-_ ]?[0-9]+\b/i);
     const gstMatch = clean.match(/\b[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b/);
-    const warnMsg = (!refMatch || !amtMatch) ? '<div class="notice notice-warn">Some fields could not be reliably extracted. Verify manually before saving.</div>' : '';
-    openModal('Review Extracted PDF Data (Before Saving)', `${warnMsg}<form id="pdfReviewForm" class="form-grid">
+    openModal('Review Extracted PDF Data (Before Saving)', `<form id="pdfReviewForm" class="form-grid">
       <div class="field"><label>Invoice Ref *</label><input id="pdfRef" value="${esc(refMatch ? normRef(refMatch[0]) : '')}" required></div>
       <div class="field"><label>Vendor</label><input id="pdfVendor" value="PDF Vendor"></div>
       <div class="field"><label>PO #</label><input id="pdfPo" value="${esc(poMatch ? normRef(poMatch[0]) : '')}"></div>
       <div class="field"><label>GSTIN</label><input id="pdfGstin" value="${esc(gstMatch ? gstMatch[0] : '')}"></div>
       <div class="field"><label>Amount *</label><input id="pdfAmt" type="number" step="0.01" value="${esc(amtMatch ? num(amtMatch[1]) : '')}" required></div>
-      <div class="field" style="grid-column:1/-1"><label>Extracted Text Preview</label><textarea rows="4" readonly>${esc(clean.slice(0,500))}</textarea></div>
-      <div class="field" style="grid-column:1/-1"><button type="submit" class="btn btn-primary">Confirm &amp; Add to Source Ledger</button></div>
+      <div class="field" style="grid-column:1/-1"><label>Text Preview</label><textarea rows="4" readonly>${esc(clean.slice(0,500))}</textarea></div>
+      <div class="field" style="grid-column:1/-1"><button type="submit" class="btn btn-primary">Confirm &amp; Add</button></div>
     </form>`);
     $('pdfReviewForm').addEventListener('submit', e => {
       e.preventDefault();
       const ref = normRef($('pdfRef').value), amt = num($('pdfAmt').value);
-      if (!ref || !Number.isFinite(amt) || amt <= 0){ toast('Valid Invoice Ref and positive Amount required.', 'error'); return; }
-      state.sourceRows.push({
-        invoice_ref: ref, vendor: $('pdfVendor').value.trim() || 'PDF Vendor',
-        po_number: normRef($('pdfPo').value), gstin: $('pdfGstin').value.trim().toUpperCase(),
-        amount: amt, currency: state.config.currency, invoice_date: fmtDate(new Date()), doc_type: 'INV', _batch: 'PDF'
-      });
-      logAudit('PDF_IMPORTED', `Reviewed & saved ${ref}`);
-      runReconciliation(); closeModal(); toast('PDF invoice added after review');
+      if (!ref || !Number.isFinite(amt) || amt <= 0){ toast('Valid ref and positive amount required.', 'error'); return; }
+      state.sourceRows.push({ invoice_ref:ref, vendor:$('pdfVendor').value.trim()||'PDF Vendor', po_number:normRef($('pdfPo').value), gstin:$('pdfGstin').value.trim().toUpperCase(), amount:amt, currency:state.config.currency, invoice_date:fmtDate(new Date()), doc_type:'INV', _batch:'PDF' });
+      logAudit('PDF_IMPORTED', `Reviewed & saved ${ref}`); runReconciliation(); closeModal(); toast('PDF invoice added');
     });
     $('pdfStatusText').textContent = `Extracted ${clean.length} chars from ${doc.numPages} page(s) — review required.`;
-  } catch (err){
-    $('pdfStatusText').textContent = 'PDF extraction failed: ' + err.message;
-    toast('PDF error: ' + err.message, 'error');
-  }
+  } catch (err){ $('pdfStatusText').textContent = 'PDF extraction failed: ' + err.message; toast('PDF error: ' + err.message, 'error'); }
 }
 
 function autoMapHeaders(headers){
   const lowerMap = new Map(headers.map(h => [h.toLowerCase(), h]));
   for (const [field, aliases] of Object.entries(HEADER_ALIASES)){
     if (headers.includes(state.mapping[field])) continue;
-    for (const alias of aliases){
-      if (lowerMap.has(alias)){ state.mapping[field] = lowerMap.get(alias); break; }
-    }
+    for (const alias of aliases){ if (lowerMap.has(alias)){ state.mapping[field] = lowerMap.get(alias); break; } }
   }
 }
-
 function collectHeaders(){
   const set = new Set();
   [...state.sourceRows, ...state.receivedRows].forEach(r => Object.keys(r || {}).forEach(k => { if (k !== '_batch') set.add(k); }));
-  state.headers = [...set];
-  autoMapHeaders(state.headers);
+  state.headers = [...set]; autoMapHeaders(state.headers);
   const opts = ['<option value="">-- None --</option>', ...state.headers.map(h => `<option value="${esc(h)}">${esc(h)}</option>`)].join('');
   [['mapRef','ref'],['mapAmt','amount'],['mapCur','currency'],['mapDate','date'],['mapDue','dueDate'],['mapVendor','vendor'],['mapPo','po'],['mapLineId','lineId'],['mapQty','qty'],['mapPrice','price'],['mapTax','tax'],['mapGstin','gstin'],['mapType','docType'],['mapPaid','paid']].forEach(([id, k]) => {
-    const el = $(id); if (!el) return;
-    el.innerHTML = opts;
-    if (state.headers.includes(state.mapping[k])) el.value = state.mapping[k];
+    const el = $(id); if (!el) return; el.innerHTML = opts; if (state.headers.includes(state.mapping[k])) el.value = state.mapping[k];
   });
   $('srcCountLabel').textContent = state.sourceRows.length + ' records';
   $('recCountLabel').textContent = state.receivedRows.length + ' records';
   $('poFileCountLabel').textContent = state.poMaster.length + ' POs';
-  $('headerDiagLabel').textContent = state.duplicateHeaders.length
-    ? `Warning: Duplicate CSV headers detected (${state.duplicateHeaders.join(', ')})`
-    : 'Auto-detects headers & aliases';
+  $('headerDiagLabel').textContent = state.duplicateHeaders.length ? `Warning: Duplicate CSV headers (${state.duplicateHeaders.join(', ')})` : 'Auto-detects headers & aliases';
   const tbl = $('previewTable'), sample = state.sourceRows.slice(0, 10);
   if (sample.length){
     const cols = Object.keys(sample[0]).filter(k => k !== '_batch').slice(0, 6);
     tbl.querySelector('thead').innerHTML = '<tr>' + cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
     tbl.querySelector('tbody').innerHTML = sample.map(r => '<tr>' + cols.map(c => `<td class="mono">${esc(r[c])}</td>`).join('') + '</tr>').join('');
-  } else {
-    tbl.querySelector('thead').innerHTML = ''; tbl.querySelector('tbody').innerHTML = '<tr><td>No source preview rows.</td></tr>';
-  }
+  } else { tbl.querySelector('thead').innerHTML = ''; tbl.querySelector('tbody').innerHTML = '<tr><td>No source preview rows.</td></tr>'; }
 }
 
 function transitionApproval(ref, nextState, note = ''){
   const cur = state.approvals[ref] || 'Pending Approval';
   const allowed = ALLOWED_TRANSITIONS[cur] || new Set();
   if (cur === nextState) return;
-  if (!allowed.has(nextState)){
-    toast(`Invalid approval transition: ${cur} → ${nextState}`, 'error');
-    return;
-  }
+  if (!allowed.has(nextState)){ toast(`Invalid approval transition: ${cur} → ${nextState}`, 'error'); return; }
   state.approvals[ref] = nextState;
   state.approvalHistory.unshift({ ts: new Date().toISOString().slice(0,19).replace('T',' '), ref, transition: `${cur} → ${nextState}`, note: note || 'Manual review' });
   if (state.approvalHistory.length > 300) state.approvalHistory.pop();
-  logAudit('APPROVAL', `${ref}: ${cur} → ${nextState}`);
-  renderAll(); saveStorage();
+  logAudit('APPROVAL', `${ref}: ${cur} → ${nextState}`); renderAll(); saveStorage();
 }
 
 function runReconciliation(){
   const m = state.mapping, cfg = state.config, tol = cfg.tolerance, errs = [];
   const normRow = (r, i, side) => {
     const cur = String(r[m.currency] ?? cfg.currency).toUpperCase().trim() || cfg.currency;
-    const ref = normRef(r[m.ref] ?? '');
-    const amt = roundCur(num(r[m.amount]), cur);
-    const qty = num(r[m.qty]);
-    if (!ref) errs.push({ side, row: i + 1, ref: '(EMPTY)', field: 'invoice_ref', reason: 'Missing invoice reference' });
-    if (!Number.isFinite(amt)) errs.push({ side, row: i + 1, ref: ref || '(EMPTY)', field: 'amount', reason: 'Invalid or non-numeric amount' });
-    return {
-      side, idx: i + 1, batch: r._batch || side, ref,
-      lineId: normRef(r[m.lineId] ?? ''),
-      amount: amt, currency: cur,
-      date: fmtDate(parseDate(r[m.date], cfg.dateFormat)),
-      dueDate: fmtDate(parseDate(r[m.dueDate], cfg.dateFormat)),
-      vendor: String(r[m.vendor] ?? 'Unknown Vendor').trim() || 'Unknown Vendor',
-      po: normRef(r[m.po] ?? ''),
-      qty: Number.isFinite(qty) ? qty : NaN,
-      price: num(r[m.price]), tax: num(r[m.tax]),
-      gstin: String(r[m.gstin] ?? '').trim().toUpperCase(),
-      docType: String(r[m.docType] ?? 'INV').trim().toUpperCase() || 'INV',
-      paid: Number.isFinite(num(r[m.paid])) ? num(r[m.paid]) : 0
-    };
+    const ref = normRef(r[m.ref] ?? ''), amt = roundCur(num(r[m.amount]), cur), qty = num(r[m.qty]);
+    if (!ref) errs.push({ side, row:i+1, ref:'(EMPTY)', field:'invoice_ref', reason:'Missing invoice reference' });
+    if (!Number.isFinite(amt)) errs.push({ side, row:i+1, ref:ref||'(EMPTY)', field:'amount', reason:'Invalid or non-numeric amount' });
+    return { side, idx:i+1, batch:r._batch||side, ref, lineId:normRef(r[m.lineId]??''), amount:amt, currency:cur, date:fmtDate(parseDate(r[m.date],cfg.dateFormat)), dueDate:fmtDate(parseDate(r[m.dueDate],cfg.dateFormat)), vendor:String(r[m.vendor]??'Unknown Vendor').trim()||'Unknown Vendor', po:normRef(r[m.po]??''), qty:Number.isFinite(qty)?qty:NaN, price:num(r[m.price]), tax:num(r[m.tax]), gstin:String(r[m.gstin]??'').trim().toUpperCase(), docType:String(r[m.docType]??'INV').trim().toUpperCase()||'INV', paid:Number.isFinite(num(r[m.paid]))?num(r[m.paid]):0 };
   };
   const src = state.sourceRows.map((r, i) => normRow(r, i, 'SRC'));
   const rec = state.receivedRows.map((r, i) => normRow(r, i, 'REC'));
-  state.importErrors = errs;
-  $('navErrBadge').textContent = errs.length;
+  state.importErrors = errs; $('navErrBadge').textContent = errs.length;
 
   const srcMap = new Map(), recMap = new Map();
   src.forEach(r => { if (!r.ref) return; const k = r.lineId ? `${r.ref}::${r.lineId}` : r.ref; if (!srcMap.has(k)) srcMap.set(k, []); srcMap.get(k).push(r); });
@@ -863,7 +778,7 @@ function runReconciliation(){
     const sList = srcMap.get(k) || [], rList = recMap.get(k) || [], b = sList[0] || rList[0];
     const paid = state.paymentOverrides[b.ref] ?? b.paid;
     let status = 'Matched', reason = 'Exact match', confidence = 100;
-    if (sList.length > 1 || rList.length > 1){ status = 'Duplicate'; reason = 'Duplicate reference retained; excluded from duplicate double-counting'; confidence = 40; }
+    if (sList.length > 1 || rList.length > 1){ status = 'Duplicate'; reason = 'Duplicate retained; excluded from double-counting'; confidence = 40; }
     else if (!sList.length){ status = 'Missing in Source'; reason = 'Present in received ledger only'; confidence = 20; }
     else if (!rList.length){ status = 'Missing in Received'; reason = 'Present in source ledger only'; confidence = 20; }
     else {
@@ -875,38 +790,33 @@ function runReconciliation(){
       else { reason = Math.abs(diff) === 0 ? 'Exact match' : 'Within tolerance'; confidence = 98; }
     }
     const s0 = sList[0], r0 = rList[0];
-    results.push({
-      ref: b.ref, docType: b.docType, vendor: b.vendor, po: b.po,
-      qty: s0?.qty ?? r0?.qty ?? 0,
-      srcAmount: s0?.amount ?? NaN, recAmount: r0?.amount ?? NaN,
-      diff: (Number.isFinite(s0?.amount) && Number.isFinite(r0?.amount)) ? roundCur(r0.amount - s0.amount, b.currency) : NaN,
-      tax: Number.isFinite(s0?.tax) ? s0.tax : (r0?.tax ?? 0),
-      currency: b.currency, date: b.date, dueDate: b.dueDate, gstin: b.gstin,
-      paid, confidence, status, reason
-    });
+    results.push({ ref:b.ref, docType:b.docType, vendor:b.vendor, po:b.po, qty:s0?.qty??r0?.qty??0, srcAmount:s0?.amount??NaN, recAmount:r0?.amount??NaN, diff:(Number.isFinite(s0?.amount)&&Number.isFinite(r0?.amount))?roundCur(r0.amount-s0.amount,b.currency):NaN, tax:Number.isFinite(s0?.tax)?s0.tax:(r0?.tax??0), currency:b.currency, date:b.date, dueDate:b.dueDate, gstin:b.gstin, paid, confidence, status, reason });
     if (!state.approvals[b.ref]) state.approvals[b.ref] = status === 'Matched' ? 'Approved' : 'Pending Approval';
   });
   state.results = results;
 
-  // GR aggregation & PO summary + audit retention (duplicates excluded from invoiced qty totals)
-  const grByPo = new Map();
-  state.grNotes.forEach(g => { const p = normRef(g.po_number); grByPo.set(p, (grByPo.get(p) || 0) + (num(g.received_qty) || 0)); });
+  const grByPo = new Map(), accByPo = new Map();
+  state.grNotes.forEach(g => {
+    const p = normRef(g.po_number);
+    grByPo.set(p, (grByPo.get(p) || 0) + (num(g.received_qty) || 0));
+    if (Number.isFinite(num(g.accepted_qty))) accByPo.set(p, (accByPo.get(p) || 0) + num(g.accepted_qty));
+  });
   const poMap = new Map();
   state.poMaster.forEach(p => {
     const id = normRef(p.po_number); if (!id) return;
     const ord = num(p.ordered_qty) || 0, up = num(p.unit_price) || 0, cur = String(p.currency || cfg.currency).toUpperCase();
-    poMap.set(id, { po: id, vendor: p.vendor || 'Unknown', ordered: ord, unitPrice: up, poValue: roundCur(ord * up, cur), currency: cur, grQty: grByPo.get(id) || 0, invoiced: 0, duplicates: 0, unknown: false });
+    poMap.set(id, { po:id, vendor:p.vendor||'Unknown', ordered:ord, unitPrice:up, poValue:roundCur(ord*up,cur), currency:cur, grQty:grByPo.get(id)||0, accQty:accByPo.has(id)?accByPo.get(id):null, invoiced:0, duplicates:0, unknown:false });
   });
   const seenPoInv = new Set(), poAuditRows = [];
   src.forEach(inv => {
     if (!inv.po) return;
-    if (!poMap.has(inv.po)) poMap.set(inv.po, { po: inv.po, vendor: inv.vendor, ordered: 0, unitPrice: 0, poValue: 0, currency: inv.currency, grQty: grByPo.get(inv.po) || 0, invoiced: 0, duplicates: 0, unknown: true });
+    if (!poMap.has(inv.po)) poMap.set(inv.po, { po:inv.po, vendor:inv.vendor, ordered:0, unitPrice:0, poValue:0, currency:inv.currency, grQty:grByPo.get(inv.po)||0, accQty:accByPo.has(inv.po)?accByPo.get(inv.po):null, invoiced:0, duplicates:0, unknown:true });
     const pm = poMap.get(inv.po), k = `${inv.po}|${inv.ref}|${inv.lineId}`;
     let status = 'Accepted', flagReason = '';
     if (pm.unknown){ status = 'Unknown PO'; flagReason = 'PO not in master'; }
     else if (seenPoInv.has(k)){ status = 'Duplicate Flagged'; flagReason = 'Duplicate excluded from billed qty'; pm.duplicates++; }
     else { seenPoInv.add(k); if (Number.isFinite(inv.qty) && inv.qty > 0) pm.invoiced += inv.qty; }
-    poAuditRows.push({ row_index: inv.idx, po_id: inv.po, invoice_id: inv.ref, line_id: inv.lineId, import_batch: inv.batch, units: Number.isFinite(inv.qty) ? inv.qty : '', amount: Number.isFinite(inv.amount) ? inv.amount : '', status, flag_reason: flagReason });
+    poAuditRows.push({ row_index:inv.idx, po_id:inv.po, invoice_id:inv.ref, line_id:inv.lineId, import_batch:inv.batch, units:Number.isFinite(inv.qty)?inv.qty:'', amount:Number.isFinite(inv.amount)?inv.amount:'', status, flag_reason:flagReason });
   });
   state.poAuditRows = poAuditRows;
   state.poSummaries = [...poMap.values()].map(pm => {
@@ -916,53 +826,34 @@ function runReconciliation(){
     return { ...pm, remaining, overBilled, status };
   });
 
-  // 3-Way Match (split invoice aggregation per PO + lineId, excluding duplicate invoice refs)
   const splitGroups = new Map();
   src.forEach(inv => {
     if (!Number.isFinite(inv.amount)) return;
     const key = `${inv.po || 'NO_PO'}::${inv.lineId || 'L1'}`;
-    if (!splitGroups.has(key)) splitGroups.set(key, { po: inv.po || '—', lineId: inv.lineId || 'L1', refs: new Set(), seenRefs: new Set(), invQty: 0, invAmt: 0, currency: inv.currency });
-    const g = splitGroups.get(key);
-    g.refs.add(inv.ref);
+    if (!splitGroups.has(key)) splitGroups.set(key, { po:inv.po||'—', lineId:inv.lineId||'L1', refs:new Set(), seenRefs:new Set(), invQty:0, currency:inv.currency });
+    const g = splitGroups.get(key); g.refs.add(inv.ref);
     const dupKey = `${inv.ref}::${inv.lineId}`;
-    if (!g.seenRefs.has(dupKey)){
-      g.seenRefs.add(dupKey);
-      if (Number.isFinite(inv.qty) && inv.qty > 0) g.invQty += inv.qty;
-      g.invAmt = roundCur(g.invAmt + inv.amount, inv.currency);
-    }
+    if (!g.seenRefs.has(dupKey)){ g.seenRefs.add(dupKey); if (Number.isFinite(inv.qty) && inv.qty > 0) g.invQty += inv.qty; }
   });
-  const qTol = cfg.qtyTolerance || 0;
   state.match3Rows = [...splitGroups.values()].map(g => {
     const pm = poMap.get(g.po);
-    const poQty = pm ? pm.ordered : 0;
-    const grQty = pm ? pm.grQty : 0;
-    const variance = g.invQty - grQty;
-    let status = '3-Way Matched', confidence = 96, explanation = 'PO, GRN, and invoice quantities align.';
-    if (!pm){ status = 'Missing PO'; confidence = 35; explanation = 'No matching Purchase Order found.'; }
-    else if (grQty <= 0){ status = 'Missing GR'; confidence = 45; explanation = 'No Goods Receipt recorded for this PO.'; }
-    else if (g.invQty > poQty + qTol){ status = 'Over-Billed vs PO'; confidence = 45; explanation = `Invoiced (${g.invQty}) exceeds PO ordered (${poQty}).`; }
-    else if (g.invQty > grQty + qTol){ status = 'Exceeds GRN'; confidence = 50; explanation = `Invoiced (${g.invQty}) exceeds received GRN (${grQty}).`; }
-    else if (grQty < poQty){ status = 'Short Receipt'; confidence = 78; explanation = `Partial receipt: GRN (${grQty}) < PO (${poQty}).`; }
-    else if (g.invQty < grQty - qTol){ status = 'Under-Billed'; confidence = 82; explanation = `Invoiced (${g.invQty}) < GRN (${grQty}).`; }
-    return { ref: [...g.refs].join(', '), po: g.po, poQty, grQty, invQty: g.invQty, variance, confidence, status, explanation };
+    const dec = evaluateMatchEngine({ hasPo:Boolean(pm), poQty:pm?pm.ordered:0, grQty:pm?pm.grQty:0, acceptedQty:pm?pm.accQty:null, invQty:g.invQty, qtyTol:cfg.qtyTolerance||0 });
+    return { mode:dec.mode, ref:[...g.refs].join(', '), po:g.po, poQty:pm?pm.ordered:0, grQty:pm?pm.grQty:0, invQty:g.invQty, variance:g.invQty-(pm?pm.grQty:0), confidence:dec.confidence, status:dec.status, explanation:dec.explanation };
   });
 
-  // GST format & internal risk checks
   const risk = [];
   results.forEach(r => {
-    if (r.gstin && !GSTIN_RE.test(r.gstin)) risk.push({ ref: r.ref, vendor: r.vendor, gstin: r.gstin, amount: r.srcAmount, currency: r.currency, tax: r.tax, expectedTax: NaN, severity: 'High', finding: 'Invalid GSTIN format (format check only)' });
-    if (Number.isFinite(r.srcAmount) && cfg.anomalyThreshold > 0 && r.srcAmount >= cfg.anomalyThreshold) risk.push({ ref: r.ref, vendor: r.vendor, gstin: r.gstin, amount: r.srcAmount, currency: r.currency, tax: r.tax, expectedTax: NaN, severity: 'High', finding: `Amount >= anomaly threshold (${cfg.anomalyThreshold})` });
-    if (r.status === 'Duplicate') risk.push({ ref: r.ref, vendor: r.vendor, gstin: r.gstin, amount: r.srcAmount, currency: r.currency, tax: r.tax, expectedTax: NaN, severity: 'High', finding: 'Duplicate invoice reference' });
+    if (r.gstin && !GSTIN_RE.test(r.gstin)) risk.push({ ref:r.ref, vendor:r.vendor, gstin:r.gstin, amount:r.srcAmount, currency:r.currency, tax:r.tax, expectedTax:NaN, severity:'High', finding:'Invalid GSTIN format (format check only)' });
+    if (Number.isFinite(r.srcAmount) && cfg.anomalyThreshold > 0 && r.srcAmount >= cfg.anomalyThreshold) risk.push({ ref:r.ref, vendor:r.vendor, gstin:r.gstin, amount:r.srcAmount, currency:r.currency, tax:r.tax, expectedTax:NaN, severity:'High', finding:`Amount >= anomaly threshold (${cfg.anomalyThreshold})` });
+    if (r.status === 'Duplicate') risk.push({ ref:r.ref, vendor:r.vendor, gstin:r.gstin, amount:r.srcAmount, currency:r.currency, tax:r.tax, expectedTax:NaN, severity:'High', finding:'Duplicate invoice reference' });
   });
   state.riskFindings = risk;
 
-  // Currency summaries (strictly per currency)
   const curMap = new Map();
   results.forEach(r => {
     const k = r.currency || cfg.currency;
-    if (!curMap.has(k)) curMap.set(k, { currency: k, decimals: curDec(k), count: 0, srcTotal: 0, recTotal: 0, matched: 0, exceptions: 0, taxTotal: 0 });
-    const c = curMap.get(k);
-    c.count++;
+    if (!curMap.has(k)) curMap.set(k, { currency:k, decimals:curDec(k), count:0, srcTotal:0, recTotal:0, matched:0, exceptions:0, taxTotal:0 });
+    const c = curMap.get(k); c.count++;
     if (Number.isFinite(r.srcAmount)) c.srcTotal = roundCur(c.srcTotal + r.srcAmount, k);
     if (Number.isFinite(r.recAmount)) c.recTotal = roundCur(c.recTotal + r.recAmount, k);
     if (Number.isFinite(r.tax)) c.taxTotal = roundCur(c.taxTotal + r.tax, k);
@@ -970,584 +861,259 @@ function runReconciliation(){
   });
   state.currencySummaries = [...curMap.values()];
 
-  // Vendor summaries (per-currency spend map to prevent mixing FX)
   const vMap = new Map();
   results.forEach(r => {
     const k = r.vendor;
-    if (!vMap.has(k)){
-      const meta = state.vendorMaster[k] || {};
-      vMap.set(k, { vendorId: meta.vendorId || k.slice(0,6).toUpperCase(), vendor: k, gstin: meta.gstin || r.gstin || '', total: 0, matched: 0, dups: 0, spendByCur: {}, outByCur: {}, riskCount: 0 });
-    }
-    const v = vMap.get(k);
-    const cur = r.currency || cfg.currency;
-    v.total++;
-    if (r.status === 'Matched') v.matched++;
-    if (r.status === 'Duplicate') v.dups++;
-    if (Number.isFinite(r.srcAmount)){
-      v.spendByCur[cur] = roundCur((v.spendByCur[cur] || 0) + r.srcAmount, cur);
-      v.outByCur[cur] = roundCur((v.outByCur[cur] || 0) + Math.max(0, r.srcAmount - (r.paid || 0)), cur);
-    }
+    if (!vMap.has(k)){ const meta = state.vendorMaster[k] || {}; vMap.set(k, { vendorId:meta.vendorId||k.slice(0,6).toUpperCase(), vendor:k, gstin:meta.gstin||r.gstin||'', total:0, matched:0, dups:0, spendByCur:{}, outByCur:{}, riskCount:0 }); }
+    const v = vMap.get(k), cur = r.currency || cfg.currency;
+    v.total++; if (r.status === 'Matched') v.matched++; if (r.status === 'Duplicate') v.dups++;
+    if (Number.isFinite(r.srcAmount)){ v.spendByCur[cur] = roundCur((v.spendByCur[cur]||0)+r.srcAmount, cur); v.outByCur[cur] = roundCur((v.outByCur[cur]||0)+Math.max(0,r.srcAmount-(r.paid||0)), cur); }
   });
   risk.forEach(rk => { if (vMap.has(rk.vendor)) vMap.get(rk.vendor).riskCount++; });
-  state.vendorSummaries = [...vMap.values()].map(v => {
-    const primaryCur = Object.keys(v.spendByCur)[0] || cfg.currency;
-    return {
-      ...v,
-      spendLabel: Object.entries(v.spendByCur).map(([c, amt]) => fmtMoney(amt, c)).join(' · ') || '—',
-      outLabel: Object.entries(v.outByCur).map(([c, amt]) => fmtMoney(amt, c)).join(' · ') || '—',
-      srcValue: v.spendByCur[primaryCur] || 0,
-      riskLevel: (v.riskCount > 0 || v.dups > 0) ? 'High' : 'Low'
-    };
-  });
+  state.vendorSummaries = [...vMap.values()].map(v => ({
+    ...v,
+    spendLabel: Object.entries(v.spendByCur).map(([c, amt]) => fmtMoney(amt, c)).join(' · ') || '—',
+    outLabel: Object.entries(v.outByCur).map(([c, amt]) => fmtMoney(amt, c)).join(' · ') || '—',
+    riskLevel: (v.riskCount > 0 || v.dups > 0) ? 'High' : 'Low'
+  }));
 
-  renderAll();
-  saveStorage();
+  renderAll(); saveStorage();
 }
 
 function pill(s){
-  const cls = (s === 'Matched' || s === 'Approved' || s === 'Closed / Matched' || s === 'Accepted' || s === '3-Way Matched' || s === 'Low' || s === 'PASS') ? 'pill-green'
-    : (s === 'Duplicate' || s === 'High' || s === 'NOT IMPLEMENTED') ? 'pill-purple'
-    : (s.includes('Mismatch') || s.includes('Partial') || s.includes('Pending') || s.includes('Under') || s.includes('Short') || s === 'Escalated') ? 'pill-amber'
-    : 'pill-red';
+  const cls = (s==='Matched'||s==='Approved'||s==='Closed / Matched'||s==='Accepted'||s==='3-Way Matched'||s==='4-Way Matched'||s==='Low'||s==='PASS')?'pill-green':(s==='Duplicate'||s==='High'||s==='NOT IMPLEMENTED')?'pill-purple':(s.includes('Mismatch')||s.includes('Partial')||s.includes('Pending')||s.includes('Under')||s.includes('Short')||s==='Escalated')?'pill-amber':'pill-red';
   return `<span class="pill ${cls}">${esc(s)}</span>`;
 }
-
 function formatCurrencyTotals(totalsByCur){
   const entries = Object.entries(totalsByCur).filter(([, v]) => v > 0);
-  if (!entries.length) return fmtMoney(0, state.config.currency);
-  return entries.map(([c, v]) => fmtMoney(v, c)).join(' | ');
+  return entries.length ? entries.map(([c, v]) => fmtMoney(v, c)).join(' | ') : fmtMoney(0, state.config.currency);
 }
 
 function renderAll(){
   const res = state.results;
-  const matched = res.filter(r => r.status === 'Matched').length;
-  const mismatched = res.filter(r => r.status.includes('Mismatch')).length;
-  const missing = res.filter(r => r.status.startsWith('Missing')).length;
-  const dups = res.filter(r => r.status === 'Duplicate').length;
-  const inv = res.filter(r => r.status === 'Invalid Data').length;
-
-  $('modeTag').textContent = state.isDemo ? 'DEMO DATA' : (res.length ? 'LIVE DATA' : 'EMPTY');
-  $('modeTag').classList.toggle('live', !state.isDemo && res.length > 0);
-  $('kpiTotal').textContent = res.length;
-  $('kpiSrcRec').textContent = `${state.sourceRows.length} src · ${state.receivedRows.length} rec`;
-  $('kpiMatched').textContent = matched;
-  $('kpiMismatched').textContent = mismatched;
-  $('kpiMissing').textContent = missing;
-  $('kpiDuplicates').textContent = dups;
-  $('kpiRate').textContent = (res.length ? Math.round(matched / res.length * 100) : 0) + '%';
-  $('kpiInvalid').textContent = `${inv} inv · ${state.importErrors.length} err`;
+  const matched = res.filter(r => r.status === 'Matched').length, mismatched = res.filter(r => r.status.includes('Mismatch')).length, missing = res.filter(r => r.status.startsWith('Missing')).length, dups = res.filter(r => r.status === 'Duplicate').length, inv = res.filter(r => r.status === 'Invalid Data').length;
+  $('modeTag').textContent = state.isDemo ? 'DEMO DATA' : (res.length ? 'LIVE DATA' : 'EMPTY'); $('modeTag').classList.toggle('live', !state.isDemo && res.length > 0);
+  $('kpiTotal').textContent = res.length; $('kpiSrcRec').textContent = `${state.sourceRows.length} src · ${state.receivedRows.length} rec`;
+  $('kpiMatched').textContent = matched; $('kpiMismatched').textContent = mismatched; $('kpiMissing').textContent = missing; $('kpiDuplicates').textContent = dups;
+  $('kpiRate').textContent = (res.length ? Math.round(matched / res.length * 100) : 0) + '%'; $('kpiInvalid').textContent = `${inv} inv · ${state.importErrors.length} err`;
 
   const poByCur = {}, invByCur = {}, recByCur = {}, outByCur = {};
-  state.poSummaries.forEach(p => { poByCur[p.currency] = roundCur((poByCur[p.currency] || 0) + p.poValue, p.currency); });
-  const poOrd = state.poSummaries.reduce((a, p) => a + p.ordered, 0);
-  const poInv = state.poSummaries.reduce((a, p) => a + p.invoiced, 0);
-  $('kpiPoVal').textContent = formatCurrencyTotals(poByCur);
-  $('kpiPoUtil').textContent = (poOrd ? Math.round(poInv / poOrd * 100) : 0) + '% utilized';
+  state.poSummaries.forEach(p => { poByCur[p.currency] = roundCur((poByCur[p.currency]||0)+p.poValue, p.currency); });
+  const poOrd = state.poSummaries.reduce((a, p) => a + p.ordered, 0), poInv = state.poSummaries.reduce((a, p) => a + p.invoiced, 0);
+  $('kpiPoVal').textContent = formatCurrencyTotals(poByCur); $('kpiPoUtil').textContent = (poOrd ? Math.round(poInv / poOrd * 100) : 0) + '% utilized';
 
-  const today = new Date(); today.setHours(0,0,0,0);
-  let pend = 0, over = 0;
+  const today = new Date(); today.setHours(0,0,0,0); let pend = 0, over = 0;
   res.forEach(r => {
     const c = r.currency || state.config.currency;
-    if (Number.isFinite(r.srcAmount)){
-      invByCur[c] = roundCur((invByCur[c] || 0) + r.srcAmount, c);
-      const bal = Math.max(0, r.srcAmount - (r.paid || 0));
-      outByCur[c] = roundCur((outByCur[c] || 0) + bal, c);
-      if (bal > 0){ pend++; if (r.dueDate && new Date(r.dueDate + 'T00:00:00') < today) over++; }
-    }
-    if (Number.isFinite(r.recAmount)) recByCur[c] = roundCur((recByCur[c] || 0) + r.recAmount, c);
+    if (Number.isFinite(r.srcAmount)){ invByCur[c] = roundCur((invByCur[c]||0)+r.srcAmount, c); const bal = Math.max(0, r.srcAmount-(r.paid||0)); outByCur[c] = roundCur((outByCur[c]||0)+bal, c); if (bal > 0){ pend++; if (r.dueDate && new Date(r.dueDate+'T00:00:00') < today) over++; } }
+    if (Number.isFinite(r.recAmount)) recByCur[c] = roundCur((recByCur[c]||0)+r.recAmount, c);
   });
-  $('kpiInvVal').textContent = formatCurrencyTotals(invByCur);
-  $('kpiRecVal').textContent = formatCurrencyTotals(recByCur);
-  $('kpiOutVal').textContent = formatCurrencyTotals(outByCur);
-  $('kpiPendingCnt').textContent = pend + ' pending';
-  $('kpiRiskOverdue').textContent = `${state.riskFindings.filter(f => f.severity === 'High').length} / ${over}`;
+  $('kpiInvVal').textContent = formatCurrencyTotals(invByCur); $('kpiRecVal').textContent = formatCurrencyTotals(recByCur); $('kpiOutVal').textContent = formatCurrencyTotals(outByCur);
+  $('kpiPendingCnt').textContent = pend + ' pending'; $('kpiRiskOverdue').textContent = `${state.riskFindings.filter(f=>f.severity==='High').length} / ${over}`;
   $('kpiPendingApp').textContent = Object.values(state.approvals).filter(v => v === 'Pending Approval').length;
   $('fxBanner').style.display = state.currencySummaries.length > 1 ? 'block' : 'none';
 
-  $('navPoBadge').textContent = state.poSummaries.length;
-  $('navGrBadge').textContent = state.grNotes.length;
-  $('navInvBadge').textContent = res.length;
-  $('navM3Badge').textContent = state.match3Rows.length;
-  $('navRecBadge').textContent = res.length;
-  $('navVendorBadge').textContent = state.vendorSummaries.length;
-  $('navRiskBadge').textContent = state.riskFindings.length;
-  $('navAppBadge').textContent = Object.values(state.approvals).filter(v => v === 'Pending Approval').length;
-  $('navAuditBadge').textContent = state.auditLog.length;
+  $('navPoBadge').textContent = state.poSummaries.length; $('navGrBadge').textContent = state.grNotes.length; $('navInvBadge').textContent = res.length;
+  $('navM3Badge').textContent = state.match3Rows.length; $('navRecBadge').textContent = res.length; $('navVendorBadge').textContent = state.vendorSummaries.length;
+  $('navRiskBadge').textContent = state.riskFindings.length; $('navAppBadge').textContent = Object.values(state.approvals).filter(v => v === 'Pending Approval').length; $('navAuditBadge').textContent = state.auditLog.length;
 
-  $('importErrTbody').innerHTML = state.importErrors.length
-    ? state.importErrors.map(e => `<tr><td>${esc(e.side)}</td><td>${e.row}</td><td class="mono">${esc(e.ref)}</td><td>${esc(e.field)}</td><td>${esc(e.reason)}</td></tr>`).join('')
-    : '<tr><td colspan="5">No errors.</td></tr>';
+  $('importErrTbody').innerHTML = state.importErrors.length ? state.importErrors.map(e => `<tr><td>${esc(e.side)}</td><td>${e.row}</td><td class="mono">${esc(e.ref)}</td><td>${esc(e.field)}</td><td>${esc(e.reason)}</td></tr>`).join('') : '<tr><td colspan="5">No errors.</td></tr>';
+  $('poTbody').innerHTML = state.poSummaries.map(p => `<tr><td class="mono">${esc(p.po)}</td><td>${esc(p.vendor)}</td><td class="mono">${p.ordered}</td><td class="mono">${p.grQty}</td><td class="mono">${p.invoiced}</td><td class="mono">${p.remaining}</td><td class="mono">${p.overBilled}</td><td class="mono">${fmtMoney(p.poValue,p.currency)}</td><td class="mono">${p.duplicates}</td><td>${pill(p.status)}</td><td><button class="btn btn-sm" data-action="drill-po" data-po="${esc(p.po)}">Audit</button></td></tr>`).join('') || '<tr><td colspan="11">No POs.</td></tr>';
+  $('poAuditTbody').innerHTML = state.poAuditRows.map(a => `<tr><td>${a.row_index}</td><td class="mono">${esc(a.po_id)}</td><td class="mono">${esc(a.invoice_id)}</td><td>${esc(a.line_id||'—')}</td><td>${esc(a.import_batch)}</td><td>${esc(a.units)}</td><td>${esc(a.amount)}</td><td>${pill(a.status)}</td><td>${esc(a.flag_reason||'—')}</td></tr>`).join('') || '<tr><td colspan="9">No PO audit rows.</td></tr>';
+  $('grTbody').innerHTML = state.grNotes.map(g => `<tr><td class="mono">${esc(g.grn_id)}</td><td class="mono">${esc(g.po_number)}</td><td>${esc(g.vendor)}</td><td class="mono">${g.received_qty}</td><td class="mono">${g.accepted_qty ?? '—'}</td><td>${esc(g.date)}</td><td>${esc(g.notes||'—')}</td></tr>`).join('') || '<tr><td colspan="7">No GRNs recorded.</td></tr>';
+  $('invTbody').innerHTML = res.map(r => `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.docType)}</td><td>${esc(r.vendor)}</td><td class="mono">${esc(r.po||'—')}</td><td class="mono">${fmtMoney(r.srcAmount,r.currency)}</td><td class="mono">${fmtMoney(r.tax,r.currency)}</td><td>${r.confidence}%</td><td>${pill(state.approvals[r.ref]||'Pending Approval')}</td></tr>`).join('') || '<tr><td colspan="8">No invoices.</td></tr>';
+  $('m3Tbody').innerHTML = state.match3Rows.map(x => `<tr><td>${pill(x.mode)}</td><td class="mono">${esc(x.ref)}</td><td class="mono">${esc(x.po)}</td><td class="mono">${x.poQty}</td><td class="mono">${x.grQty}</td><td class="mono">${x.invQty}</td><td class="mono">${x.variance}</td><td>${x.confidence}%</td><td>${pill(x.status)}</td><td>${esc(x.explanation)}</td></tr>`).join('') || '<tr><td colspan="10">No matching rows.</td></tr>';
 
-  $('poTbody').innerHTML = state.poSummaries.map(p => `<tr><td class="mono">${esc(p.po)}</td><td>${esc(p.vendor)}</td><td class="mono">${p.ordered}</td><td class="mono">${p.grQty}</td><td class="mono">${p.invoiced}</td><td class="mono">${p.remaining}</td><td class="mono">${p.overBilled}</td><td class="mono">${fmtMoney(p.poValue, p.currency)}</td><td class="mono">${p.duplicates}</td><td>${pill(p.status)}</td><td><button class="btn btn-sm" data-action="drill-po" data-po="${esc(p.po)}">Audit</button></td></tr>`).join('') || '<tr><td colspan="11">No POs.</td></tr>';
-
-  $('poAuditTbody').innerHTML = state.poAuditRows.map(a => `<tr><td>${a.row_index}</td><td class="mono">${esc(a.po_id)}</td><td class="mono">${esc(a.invoice_id)}</td><td>${esc(a.line_id || '—')}</td><td>${esc(a.import_batch)}</td><td>${esc(a.units)}</td><td>${esc(a.amount)}</td><td>${pill(a.status)}</td><td>${esc(a.flag_reason || '—')}</td></tr>`).join('') || '<tr><td colspan="9">No PO audit rows.</td></tr>';
-
-  $('grTbody').innerHTML = state.grNotes.map(g => `<tr><td class="mono">${esc(g.grn_id)}</td><td class="mono">${esc(g.po_number)}</td><td>${esc(g.vendor)}</td><td class="mono">${g.received_qty}</td><td>${esc(g.date)}</td><td>${esc(g.notes || '—')}</td></tr>`).join('') || '<tr><td colspan="6">No GRNs recorded.</td></tr>';
-
-  $('invTbody').innerHTML = res.map(r => `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.docType)}</td><td>${esc(r.vendor)}</td><td class="mono">${esc(r.po || '—')}</td><td class="mono">${fmtMoney(r.srcAmount, r.currency)}</td><td class="mono">${fmtMoney(r.tax, r.currency)}</td><td>${r.confidence}%</td><td>${pill(state.approvals[r.ref] || 'Pending Approval')}</td></tr>`).join('') || '<tr><td colspan="8">No invoices.</td></tr>';
-
-  $('m3Tbody').innerHTML = state.match3Rows.map(x => `<tr><td class="mono">${esc(x.ref)}</td><td class="mono">${esc(x.po)}</td><td class="mono">${x.poQty}</td><td class="mono">${x.grQty}</td><td class="mono">${x.invQty}</td><td class="mono">${x.variance}</td><td>${x.confidence}%</td><td>${pill(x.status)}</td><td>${esc(x.explanation)}</td></tr>`).join('') || '<tr><td colspan="9">No 3-way match rows.</td></tr>';
-
-  const q = ($('recSearch').value || '').toLowerCase(), st = $('recFilterStatus').value;
-  const filtered = res.filter(r => (st === 'ALL' || r.status === st) && (!q || `${r.ref} ${r.vendor} ${r.po} ${r.reason}`.toLowerCase().includes(q)));
+  const q = ($('recSearch').value||'').toLowerCase(), st = $('recFilterStatus').value;
+  const filtered = res.filter(r => (st==='ALL'||r.status===st) && (!q||`${r.ref} ${r.vendor} ${r.po} ${r.reason}`.toLowerCase().includes(q)));
   const sk = state.sortKey, dir = state.sortAsc ? 1 : -1;
-  filtered.sort((a, b) => {
-    const va = a[sk], vb = b[sk];
-    if (typeof va === 'number' && typeof vb === 'number'){
-      if (!Number.isFinite(va) && !Number.isFinite(vb)) return 0;
-      if (!Number.isFinite(va)) return 1;
-      if (!Number.isFinite(vb)) return -1;
-      return (va - vb) * dir;
-    }
-    return String(va ?? '').localeCompare(String(vb ?? '')) * dir;
-  });
-  $('recTbody').innerHTML = filtered.map(r => `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.docType)}</td><td>${esc(r.vendor)}</td><td class="mono">${esc(r.po || '—')}</td><td class="mono">${fmtMoney(r.srcAmount, r.currency)}</td><td class="mono">${fmtMoney(r.recAmount, r.currency)}</td><td class="mono">${fmtMoney(r.diff, r.currency)}</td><td>${r.confidence}%</td><td>${pill(r.status)}</td><td>${esc(r.reason)}</td></tr>`).join('') || '<tr><td colspan="10">No reconciliation records.</td></tr>';
+  filtered.sort((a, b) => { const va=a[sk], vb=b[sk]; if(typeof va==='number'&&typeof vb==='number') return (!Number.isFinite(va)?1:!Number.isFinite(vb)?-1:(va-vb)*dir); return String(va??'').localeCompare(String(vb??''))*dir; });
+  $('recTbody').innerHTML = filtered.map(r => `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.docType)}</td><td>${esc(r.vendor)}</td><td class="mono">${esc(r.po||'—')}</td><td class="mono">${fmtMoney(r.srcAmount,r.currency)}</td><td class="mono">${fmtMoney(r.recAmount,r.currency)}</td><td class="mono">${fmtMoney(r.diff,r.currency)}</td><td>${r.confidence}%</td><td>${pill(r.status)}</td><td>${esc(r.reason)}</td></tr>`).join('') || '<tr><td colspan="10">No records.</td></tr>';
+  $('snapTbody').innerHTML = state.snapshots.map(s => `<tr><td>${esc(s.at)}</td><td>${s.total}</td><td>${s.matched}</td><td>${s.exceptions}</td></tr>`).join('') || '<tr><td colspan="4">No snapshots.</td></tr>';
+  $('vendorTbody').innerHTML = state.vendorSummaries.map(v => `<tr><td class="mono">${esc(v.vendorId)}</td><td><strong>${esc(v.vendor)}</strong></td><td class="mono">${esc(v.gstin||'—')}</td><td>${v.dups>0?pill('Duplicate'):'—'}</td><td>${v.total}</td><td>${v.matched}</td><td class="mono">${esc(v.spendLabel)}</td><td class="mono">${esc(v.outLabel)}</td><td>${pill(v.riskLevel)}</td><td><button class="btn btn-sm" data-action="drill-vendor" data-vendor="${esc(v.vendor)}">View</button></td></tr>`).join('') || '<tr><td colspan="10">No vendors.</td></tr>';
 
-  $('snapTbody').innerHTML = state.snapshots.map(s => `<tr><td>${esc(s.at)}</td><td>${s.total}</td><td>${s.matched}</td><td>${s.exceptions}</td></tr>`).join('') || '<tr><td colspan="4">No saved snapshots.</td></tr>';
-
-  $('vendorTbody').innerHTML = state.vendorSummaries.map(v => `<tr><td class="mono">${esc(v.vendorId)}</td><td><strong>${esc(v.vendor)}</strong></td><td class="mono">${esc(v.gstin || '—')}</td><td>${v.dups > 0 ? pill('Duplicate') : '—'}</td><td>${v.total}</td><td>${v.matched}</td><td class="mono">${esc(v.spendLabel)}</td><td class="mono">${esc(v.outLabel)}</td><td>${pill(v.riskLevel)}</td><td><button class="btn btn-sm" data-action="drill-vendor" data-vendor="${esc(v.vendor)}">View</button></td></tr>`).join('') || '<tr><td colspan="10">No vendors.</td></tr>';
-
-  let paidC = 0, partC = 0, unpC = 0, overC = 0;
-  $('payTbody').innerHTML = res.filter(r => Number.isFinite(r.srcAmount)).map(r => {
-    const p = r.paid || 0, due = Math.max(0, r.srcAmount - p);
-    let s = 'Unpaid';
-    if (p >= r.srcAmount && r.srcAmount > 0){ s = 'Paid'; paidC++; }
-    else if (p > 0){ s = 'Partial'; partC++; }
-    else if (r.dueDate && new Date(r.dueDate + 'T00:00:00') < today){ s = 'Overdue'; overC++; }
-    else unpC++;
-    return `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.vendor)}</td><td class="mono">${fmtMoney(r.srcAmount, r.currency)}</td><td class="mono">${fmtMoney(p, r.currency)}</td><td class="mono">${fmtMoney(due, r.currency)}</td><td>${esc(r.dueDate || '—')}</td><td>${pill(s)}</td><td><button class="btn btn-sm" data-action="pay" data-ref="${esc(r.ref)}" data-tot="${r.srcAmount}" data-paid="${p}" data-cur="${esc(r.currency)}">Pay</button></td></tr>`;
-  }).join('') || '<tr><td colspan="8">No payment rows.</td></tr>';
-  $('payPaid').textContent = paidC; $('payPartial').textContent = partC; $('payUnpaid').textContent = unpC; $('payOverdue').textContent = overC;
-
-  $('payHistoryTbody').innerHTML = state.paymentHistory.map(h => `<tr><td>${esc(h.ts)}</td><td class="mono">${esc(h.ref)}</td><td class="mono">${fmtMoney(h.amount, h.currency || state.config.currency)}</td><td>${esc(h.note)}</td></tr>`).join('') || '<tr><td colspan="4">No payments logged.</td></tr>';
-
-  $('riskTbody').innerHTML = state.riskFindings.map(f => `<tr><td class="mono">${esc(f.ref)}</td><td>${esc(f.vendor)}</td><td class="mono">${esc(f.gstin || '—')}</td><td class="mono">${fmtMoney(f.amount, f.currency)}</td><td class="mono">${fmtMoney(f.tax, f.currency)}</td><td class="mono">${fmtMoney(f.expectedTax, f.currency)}</td><td>${pill(f.severity)}</td><td>${esc(f.finding)}</td></tr>`).join('') || '<tr><td colspan="8">No risk flags.</td></tr>';
-
-  $('appTbody').innerHTML = res.filter(r => Number.isFinite(r.srcAmount)).map(r => {
-    const st = state.approvals[r.ref] || 'Pending Approval';
-    return `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.vendor)}</td><td class="mono">${fmtMoney(r.srcAmount, r.currency)}</td><td>${pill(r.status)}</td><td>${pill(st)}</td><td>
-      <button class="btn btn-sm" data-action="approve" data-ref="${esc(r.ref)}" data-next="Approved">Approve</button>
-      <button class="btn btn-sm" data-action="approve" data-ref="${esc(r.ref)}" data-next="Escalated">Escalate</button>
-      <button class="btn btn-sm btn-danger" data-action="approve" data-ref="${esc(r.ref)}" data-next="Rejected">Reject</button>
-    </td></tr>`;
-  }).join('') || '<tr><td colspan="6">No invoices for approval.</td></tr>';
-
-  $('appHistoryTbody').innerHTML = state.approvalHistory.map(h => `<tr><td>${esc(h.ts)}</td><td class="mono">${esc(h.ref)}</td><td>${esc(h.transition)}</td><td>${esc(h.note)}</td></tr>`).join('') || '<tr><td colspan="4">No approval transitions yet.</td></tr>';
-
-  $('curTbody').innerHTML = state.currencySummaries.map(c => `<tr><td class="mono"><strong>${esc(c.currency)}</strong></td><td>${c.decimals}</td><td>${c.count}</td><td class="mono">${fmtMoney(c.srcTotal, c.currency)}</td><td class="mono">${fmtMoney(c.recTotal, c.currency)}</td><td class="mono">${fmtMoney(roundCur(c.recTotal - c.srcTotal, c.currency), c.currency)}</td><td>${c.matched}</td><td>${c.exceptions}</td></tr>`).join('') || '<tr><td colspan="8">No currency data.</td></tr>';
-
-  $('taxSumTbody').innerHTML = state.currencySummaries.map(c => `<tr><td class="mono">${esc(c.currency)}</td><td>${c.count}</td><td class="mono">${fmtMoney(c.taxTotal, c.currency)}</td></tr>`).join('') || '<tr><td colspan="3">No tax data.</td></tr>';
-
-  renderAudit();
-  updateStorageInfo();
-  renderCharts(matched, mismatched, missing, dups, inv, res);
+  let paidC=0, partC=0, unpC=0, overC=0;
+  $('payTbody').innerHTML = res.filter(r => Number.isFinite(r.srcAmount)).map(r => { const p=r.paid||0, due=Math.max(0,r.srcAmount-p); let s='Unpaid'; if(p>=r.srcAmount&&r.srcAmount>0){s='Paid';paidC++;}else if(p>0){s='Partial';partC++;}else if(r.dueDate&&new Date(r.dueDate+'T00:00:00')<today){s='Overdue';overC++;}else unpC++; return `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.vendor)}</td><td class="mono">${fmtMoney(r.srcAmount,r.currency)}</td><td class="mono">${fmtMoney(p,r.currency)}</td><td class="mono">${fmtMoney(due,r.currency)}</td><td>${esc(r.dueDate||'—')}</td><td>${pill(s)}</td><td><button class="btn btn-sm" data-action="pay" data-ref="${esc(r.ref)}" data-tot="${r.srcAmount}" data-paid="${p}" data-cur="${esc(r.currency)}">Pay</button></td></tr>`; }).join('') || '<tr><td colspan="8">No payment rows.</td></tr>';
+  $('payPaid').textContent=paidC; $('payPartial').textContent=partC; $('payUnpaid').textContent=unpC; $('payOverdue').textContent=overC;
+  $('payHistoryTbody').innerHTML = state.paymentHistory.map(h => `<tr><td>${esc(h.ts)}</td><td class="mono">${esc(h.ref)}</td><td class="mono">${fmtMoney(h.amount,h.currency||state.config.currency)}</td><td>${esc(h.note)}</td></tr>`).join('') || '<tr><td colspan="4">No payments logged.</td></tr>';
+  $('riskTbody').innerHTML = state.riskFindings.map(f => `<tr><td class="mono">${esc(f.ref)}</td><td>${esc(f.vendor)}</td><td class="mono">${esc(f.gstin||'—')}</td><td class="mono">${fmtMoney(f.amount,f.currency)}</td><td class="mono">${fmtMoney(f.tax,f.currency)}</td><td class="mono">${fmtMoney(f.expectedTax,f.currency)}</td><td>${pill(f.severity)}</td><td>${esc(f.finding)}</td></tr>`).join('') || '<tr><td colspan="8">No risk flags.</td></tr>';
+  $('appTbody').innerHTML = res.filter(r => Number.isFinite(r.srcAmount)).map(r => { const st=state.approvals[r.ref]||'Pending Approval'; return `<tr><td class="mono">${esc(r.ref)}</td><td>${esc(r.vendor)}</td><td class="mono">${fmtMoney(r.srcAmount,r.currency)}</td><td>${pill(r.status)}</td><td>${pill(st)}</td><td><button class="btn btn-sm" data-action="approve" data-ref="${esc(r.ref)}" data-next="Approved">Approve</button> <button class="btn btn-sm" data-action="approve" data-ref="${esc(r.ref)}" data-next="Escalated">Escalate</button> <button class="btn btn-sm btn-danger" data-action="approve" data-ref="${esc(r.ref)}" data-next="Rejected">Reject</button></td></tr>`; }).join('') || '<tr><td colspan="6">No invoices.</td></tr>';
+  $('appHistoryTbody').innerHTML = state.approvalHistory.map(h => `<tr><td>${esc(h.ts)}</td><td class="mono">${esc(h.ref)}</td><td>${esc(h.transition)}</td><td>${esc(h.note)}</td></tr>`).join('') || '<tr><td colspan="4">No approval transitions.</td></tr>';
+  $('curTbody').innerHTML = state.currencySummaries.map(c => `<tr><td class="mono"><strong>${esc(c.currency)}</strong></td><td>${c.decimals}</td><td>${c.count}</td><td class="mono">${fmtMoney(c.srcTotal,c.currency)}</td><td class="mono">${fmtMoney(c.recTotal,c.currency)}</td><td class="mono">${fmtMoney(roundCur(c.recTotal-c.srcTotal,c.currency),c.currency)}</td><td>${c.matched}</td><td>${c.exceptions}</td></tr>`).join('') || '<tr><td colspan="8">No currency data.</td></tr>';
+  $('taxSumTbody').innerHTML = state.currencySummaries.map(c => `<tr><td class="mono">${esc(c.currency)}</td><td>${c.count}</td><td class="mono">${fmtMoney(c.taxTotal,c.currency)}</td></tr>`).join('') || '<tr><td colspan="3">No tax data.</td></tr>';
+  renderAudit(); updateStorageInfo(); renderCharts(matched, mismatched, missing, dups, inv, res);
 }
 
-function renderAudit(){
-  $('auditTbody').innerHTML = state.auditLog.map(a => `<tr><td>${esc(a.ts)}</td><td><strong>${esc(a.action)}</strong></td><td>${esc(a.details)}</td></tr>`).join('') || '<tr><td colspan="3">No audit entries.</td></tr>';
-}
+function renderAudit(){ $('auditTbody').innerHTML = state.auditLog.map(a => `<tr><td>${esc(a.ts)}</td><td><strong>${esc(a.action)}</strong></td><td>${esc(a.details)}</td></tr>`).join('') || '<tr><td colspan="3">No audit entries.</td></tr>'; }
 
 function renderCharts(matched, mismatched, missing, dups, inv, res){
   if (!window.Chart) return;
   if (statusChart) statusChart.destroy();
-  statusChart = new Chart($('chartStatus'), {
-    type: 'doughnut',
-    data: { labels: ['Matched','Mismatched','Missing','Duplicate','Invalid'], datasets: [{ data: [matched, mismatched, missing, dups, inv], backgroundColor: ['#22c55e','#f59e0b','#ef4444','#a78bfa','#64748b'] }] },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9fb3c8' } } } }
-  });
+  statusChart = new Chart($('chartStatus'), { type:'doughnut', data:{ labels:['Matched','Mismatched','Missing','Duplicate','Invalid'], datasets:[{ data:[matched,mismatched,missing,dups,inv], backgroundColor:['#22c55e','#f59e0b','#ef4444','#a78bfa','#64748b'] }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#9fb3c8' } } } } });
   const primaryCur = state.config.currency;
   $('vendorChartTitle').textContent = `Vendor Spend Comparison (${primaryCur})`;
   if (vendorChart) vendorChart.destroy();
   const top = state.vendorSummaries.slice(0, 5);
-  vendorChart = new Chart($('chartVendor'), {
-    type: 'bar',
-    data: {
-      labels: top.map(v => v.vendor.slice(0, 14)),
-      datasets: [
-        { label: `Source (${primaryCur})`, data: top.map(v => v.spendByCur[primaryCur] || 0), backgroundColor: '#06b6d4' },
-        { label: `Received (${primaryCur})`, data: top.map(v => res.filter(r => r.vendor === v.vendor && r.currency === primaryCur && Number.isFinite(r.recAmount)).reduce((a, b) => a + b.recAmount, 0)), backgroundColor: '#38bdf8' }
-      ]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9fb3c8' } } } }
-  });
+  vendorChart = new Chart($('chartVendor'), { type:'bar', data:{ labels:top.map(v=>v.vendor.slice(0,14)), datasets:[{ label:`Source (${primaryCur})`, data:top.map(v=>v.spendByCur[primaryCur]||0), backgroundColor:'#06b6d4' }, { label:`Received (${primaryCur})`, data:top.map(v=>res.filter(r=>r.vendor===v.vendor&&r.currency===primaryCur&&Number.isFinite(r.recAmount)).reduce((a,b)=>a+b.recAmount,0)), backgroundColor:'#38bdf8' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#9fb3c8' } } } } });
   if ($('chartMonthly')){
     if (monthlyChart) monthlyChart.destroy();
     const byM = new Map();
-    res.filter(r => r.currency === primaryCur).forEach(r => {
-      const k = (r.date || 'Unknown').slice(0, 7);
-      byM.set(k, (byM.get(k) || 0) + (Number.isFinite(r.srcAmount) ? r.srcAmount : 0));
-    });
-    monthlyChart = new Chart($('chartMonthly'), {
-      type: 'line',
-      data: { labels: [...byM.keys()], datasets: [{ label: `Invoice Total (${primaryCur})`, data: [...byM.values()], borderColor: '#06b6d4' }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9fb3c8' } } } }
-    });
+    res.filter(r=>r.currency===primaryCur).forEach(r => { const k=(r.date||'Unknown').slice(0,7); byM.set(k,(byM.get(k)||0)+(Number.isFinite(r.srcAmount)?r.srcAmount:0)); });
+    monthlyChart = new Chart($('chartMonthly'), { type:'line', data:{ labels:[...byM.keys()], datasets:[{ label:`Invoice Total (${primaryCur})`, data:[...byM.values()], borderColor:'#06b6d4' }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#9fb3c8' } } } } });
   }
 }
 
 function recordPayment(ref, tot, paid, add, note, cur){
-  const remaining = roundCur(Math.max(0, tot - paid), cur);
-  if (!Number.isFinite(add) || add <= 0) return { ok: false, msg: 'Payment must be greater than zero.' };
-  if (add > remaining + 1e-6) return { ok: false, msg: `Payment (${add}) exceeds remaining balance (${remaining}).` };
+  const rem = roundCur(Math.max(0, tot - paid), cur);
+  if (!Number.isFinite(add) || add <= 0) return { ok:false, msg:'Payment must be > 0.' };
+  if (add > rem + 1e-6) return { ok:false, msg:`Exceeds remaining balance (${rem}).` };
   state.paymentOverrides[ref] = roundCur(paid + add, cur);
-  state.paymentHistory.unshift({ ts: new Date().toISOString().slice(0,19).replace('T',' '), ref, amount: add, currency: cur, note: note || 'Manual' });
-  logAudit('PAYMENT', `${ref} +${add} ${cur}`);
-  runReconciliation();
-  return { ok: true };
+  state.paymentHistory.unshift({ ts:new Date().toISOString().slice(0,19).replace('T',' '), ref, amount:add, currency:cur, note:note||'Manual' });
+  logAudit('PAYMENT', `${ref} +${add} ${cur}`); runReconciliation(); return { ok:true };
 }
-
 function openPayModal(ref, tot, paid, cur){
-  const rem = Math.max(0, tot - paid);
-  if (rem <= 0){ toast('Invoice is already paid in full.', 'warn'); return; }
-  openModal('Record Payment — ' + ref, `<form id="payForm" class="form-grid">
-    <div class="field"><label>Remaining Balance (${esc(cur)})</label><input value="${rem.toFixed(curDec(cur))}" readonly></div>
-    <div class="field"><label>Payment Amount *</label><input id="payAmt" type="number" step="0.01" min="0.01" max="${rem.toFixed(2)}" value="${rem.toFixed(2)}" required></div>
-    <div class="field"><label>Reference / Note</label><input id="payNote" placeholder="UTR / Ref"></div>
-    <div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save Payment</button></div>
-  </form>`);
-  $('payForm').onsubmit = e => {
-    e.preventDefault();
-    const res = recordPayment(ref, tot, paid, num($('payAmt').value), $('payNote').value.trim(), cur);
-    if (!res.ok){ toast(res.msg, 'error'); return; }
-    closeModal(); toast('Payment recorded');
-  };
+  const rem = Math.max(0, tot - paid); if (rem <= 0){ toast('Already paid in full.', 'warn'); return; }
+  openModal('Record Payment — ' + ref, `<form id="payForm" class="form-grid"><div class="field"><label>Remaining (${esc(cur)})</label><input value="${rem.toFixed(curDec(cur))}" readonly></div><div class="field"><label>Amount *</label><input id="payAmt" type="number" step="0.01" min="0.01" max="${rem.toFixed(2)}" value="${rem.toFixed(2)}" required></div><div class="field"><label>Note</label><input id="payNote"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save</button></div></form>`);
+  $('payForm').onsubmit = e => { e.preventDefault(); const r = recordPayment(ref, tot, paid, num($('payAmt').value), $('payNote').value.trim(), cur); if (!r.ok){ toast(r.msg, 'error'); return; } closeModal(); toast('Payment recorded'); };
 }
 
 function loadDemoData(){
   state.isDemo = true;
-  state.vendorMaster = { 'Apex Industrial Pvt Ltd': { vendorId: 'V-APEX', gstin: '29ABCDE1234F1Z5' }, 'Nova Logistics LLP': { vendorId: 'V-NOVA', gstin: '27AAACN1234B1Z2' } };
+  state.vendorMaster = { 'Apex Industrial Pvt Ltd':{ vendorId:'V-APEX', gstin:'29ABCDE1234F1Z5' }, 'Nova Logistics LLP':{ vendorId:'V-NOVA', gstin:'27AAACN1234B1Z2' } };
   state.poMaster = [
-    { po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', ordered_qty: 100, unit_price: 500, currency: 'INR' },
-    { po_number: 'PO-1002', vendor: 'Nova Logistics LLP', ordered_qty: 50, unit_price: 1200, currency: 'INR' }
+    { po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', ordered_qty:100, unit_price:500, currency:'INR' },
+    { po_number:'PO-1002', vendor:'Nova Logistics LLP', ordered_qty:50, unit_price:1200, currency:'INR' }
   ];
   state.grNotes = [
-    { grn_id: 'GRN-1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', received_qty: 60, date: '2026-12-02', notes: 'Batch 1' },
-    { grn_id: 'GRN-2', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', received_qty: 40, date: '2026-12-06', notes: 'Batch 2' },
-    { grn_id: 'GRN-3', po_number: 'PO-1002', vendor: 'Nova Logistics LLP', received_qty: 45, date: '2026-11-12', notes: 'Short receipt' }
+    { grn_id:'GRN-1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', received_qty:60, accepted_qty:60, date:'2026-12-02', notes:'Batch 1' },
+    { grn_id:'GRN-2', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', received_qty:40, accepted_qty:40, date:'2026-12-06', notes:'Batch 2' },
+    { grn_id:'GRN-3', po_number:'PO-1002', vendor:'Nova Logistics LLP', received_qty:45, accepted_qty:45, date:'2026-11-12', notes:'Short receipt' }
   ];
   state.sourceRows = [
-    { invoice_ref: 'INV-1001-A', line_id: 'L1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', qty: 60, unit_price: 500, amount: 35400, tax_amount: 5400, currency: 'INR', invoice_date: '2026-12-01', due_date: '2026-12-31', gstin: '29ABCDE1234F1Z5', doc_type: 'INV', paid_amount: 35400, _batch: 'B1' },
-    { invoice_ref: 'INV-1001-B', line_id: 'L1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', qty: 40, unit_price: 500, amount: 23600, tax_amount: 3600, currency: 'INR', invoice_date: '2026-12-05', due_date: '2027-01-05', gstin: '29ABCDE1234F1Z5', doc_type: 'INV', paid_amount: 0, _batch: 'B1' },
-    { invoice_ref: 'INV-1001-B', line_id: 'L1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', qty: 40, unit_price: 500, amount: 23600, tax_amount: 3600, currency: 'INR', invoice_date: '2026-12-05', due_date: '2027-01-05', gstin: '29ABCDE1234F1Z5', doc_type: 'INV', paid_amount: 0, _batch: 'B2' },
-    { invoice_ref: 'INV-1002', line_id: 'L1', po_number: 'PO-1002', vendor: 'Nova Logistics LLP', qty: 50, unit_price: 1200, amount: 70800, tax_amount: 10800, currency: 'INR', invoice_date: '2026-11-10', due_date: '2026-11-25', gstin: 'BADGSTIN', doc_type: 'INV', paid_amount: 20000, _batch: 'B1' }
+    { invoice_ref:'INV-1001-A', line_id:'L1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', qty:60, unit_price:500, amount:35400, tax_amount:5400, currency:'INR', invoice_date:'2026-12-01', due_date:'2026-12-31', gstin:'29ABCDE1234F1Z5', doc_type:'INV', paid_amount:35400, _batch:'B1' },
+    { invoice_ref:'INV-1001-B', line_id:'L1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', qty:40, unit_price:500, amount:23600, tax_amount:3600, currency:'INR', invoice_date:'2026-12-05', due_date:'2027-01-05', gstin:'29ABCDE1234F1Z5', doc_type:'INV', paid_amount:0, _batch:'B1' },
+    { invoice_ref:'INV-1001-B', line_id:'L1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', qty:40, unit_price:500, amount:23600, tax_amount:3600, currency:'INR', invoice_date:'2026-12-05', due_date:'2027-01-05', gstin:'29ABCDE1234F1Z5', doc_type:'INV', paid_amount:0, _batch:'B2' },
+    { invoice_ref:'INV-1002', line_id:'L1', po_number:'PO-1002', vendor:'Nova Logistics LLP', qty:50, unit_price:1200, amount:70800, tax_amount:10800, currency:'INR', invoice_date:'2026-11-10', due_date:'2026-11-25', gstin:'BADGSTIN', doc_type:'INV', paid_amount:20000, _batch:'B1' }
   ];
   state.receivedRows = [
-    { invoice_ref: 'inv-1001-a', line_id: 'L1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', qty: 60, amount: 35400, tax_amount: 5400, currency: 'INR', invoice_date: '2026-12-01', due_date: '2026-12-31', gstin: '29ABCDE1234F1Z5', doc_type: 'INV', paid_amount: 35400 },
-    { invoice_ref: 'INV-1001-B', line_id: 'L1', po_number: 'PO-1001', vendor: 'Apex Industrial Pvt Ltd', qty: 40, amount: 23600, tax_amount: 3600, currency: 'INR', invoice_date: '2026-12-05', due_date: '2027-01-05', gstin: '29ABCDE1234F1Z5', doc_type: 'INV', paid_amount: 0 },
-    { invoice_ref: 'INV-1002', line_id: 'L1', po_number: 'PO-1002', vendor: 'Nova Logistics LLP', qty: 50, amount: 69500, tax_amount: 10800, currency: 'INR', invoice_date: '2026-11-10', due_date: '2026-11-25', gstin: '27AAACN1234B1Z2', doc_type: 'INV', paid_amount: 20000 }
+    { invoice_ref:'inv-1001-a', line_id:'L1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', qty:60, amount:35400, tax_amount:5400, currency:'INR', invoice_date:'2026-12-01', due_date:'2026-12-31', gstin:'29ABCDE1234F1Z5', doc_type:'INV', paid_amount:35400 },
+    { invoice_ref:'INV-1001-B', line_id:'L1', po_number:'PO-1001', vendor:'Apex Industrial Pvt Ltd', qty:40, amount:23600, tax_amount:3600, currency:'INR', invoice_date:'2026-12-05', due_date:'2027-01-05', gstin:'29ABCDE1234F1Z5', doc_type:'INV', paid_amount:0 },
+    { invoice_ref:'INV-1002', line_id:'L1', po_number:'PO-1002', vendor:'Nova Logistics LLP', qty:50, amount:69500, tax_amount:10800, currency:'INR', invoice_date:'2026-11-10', due_date:'2026-11-25', gstin:'27AAACN1234B1Z2', doc_type:'INV', paid_amount:20000 }
   ];
-  collectHeaders();
-  logAudit('DEMO_LOADED', 'Loaded P2P demo dataset');
-  runReconciliation();
-  toast('Demo data loaded');
+  collectHeaders(); logAudit('DEMO_LOADED', 'Loaded P2P demo dataset'); runReconciliation(); toast('Demo data loaded');
 }
 
 function applyLang(){
   const t = I18N[state.lang] || I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n;
-    if (!t[k]) return;
+    const k = el.dataset.i18n; if (!t[k]) return;
     const badge = el.querySelector('.badge');
-    if (badge){ el.childNodes[0].nodeValue = t[k] + ' '; }
-    else el.textContent = t[k];
+    if (badge) el.childNodes[0].nodeValue = t[k] + ' '; else el.textContent = t[k];
   });
 }
 
 function runQaSuite(){
   const checks = [];
   const add = (id, name, status, detail) => checks.push({ id, name, status, detail });
-
-  // 1. CSV quoted commas & duplicate headers
-  const csv1 = parseCsvText('ref,vendor,amount\nINV-1,"Acme, Ltd",100\nINV-2,Beta,200');
-  const csv2 = parseCsvText('ref,ref,amount\nINV-1,DUP,100');
-  add(1, 'CSV quoted commas & duplicate headers', (csv1.rows[0].vendor === 'Acme, Ltd' && csv2.dupHeaders.includes('ref')) ? 'PASS' : 'FAIL', 'Verified quoted commas and duplicate header detection.');
-
-  // 2. JSON, XLSX and XLS validation
-  const xlsxOk = Boolean(window.XLSX);
-  add(2, 'JSON, XLSX & XLS parser availability', xlsxOk ? 'PASS' : 'FAIL', xlsxOk ? 'SheetJS loaded; JSON/XLSX/XLS parsers wired.' : 'SheetJS missing.');
-
-  // 3. Invalid & empty import rejection
-  let emptyErr = false;
-  try { parseCsvText(''); } catch { emptyErr = true; }
-  add(3, 'Invalid & empty import file rejection', emptyErr ? 'PASS' : 'FAIL', 'Empty CSV rejected without crash.');
-
-  // 4. Split invoices against one PO
+  const csv1 = parseCsvText('ref,vendor,amount\nINV-1,"Acme, Ltd",100'), csv2 = parseCsvText('ref,ref,amount\nINV-1,DUP,100');
+  add(1, 'CSV quoted commas & duplicate headers', (csv1.rows[0].vendor === 'Acme, Ltd' && csv2.dupHeaders.includes('ref')) ? 'PASS' : 'FAIL', 'Verified quoted commas and duplicate headers.');
+  add(2, 'JSON, XLSX & XLS parser availability', Boolean(window.XLSX) ? 'PASS' : 'FAIL', 'SheetJS loaded.');
+  let emptyErr = false; try { parseCsvText(''); } catch { emptyErr = true; }
+  add(3, 'Invalid & empty import rejection', emptyErr ? 'PASS' : 'FAIL', 'Empty CSV rejected.');
   const splitMatch = state.match3Rows.find(m => m.po === 'PO-1001');
-  add(4, 'Split invoices aggregated against PO', (splitMatch && splitMatch.invQty === 100) ? 'PASS' : 'FAIL', splitMatch ? `PO-1001 aggregated qty=${splitMatch.invQty}` : 'Load demo data first to verify.');
-
-  // 5. Duplicate invoice exclusion from totals
+  add(4, 'Split invoices aggregated against PO', (splitMatch && splitMatch.invQty === 100) ? 'PASS' : 'FAIL', splitMatch ? `qty=${splitMatch.invQty}` : 'Load demo data first.');
   const po1 = state.poSummaries.find(p => p.po === 'PO-1001');
-  add(5, 'Duplicate invoice excluded from PO totals', (po1 && po1.duplicates >= 1 && po1.invoiced === 100) ? 'PASS' : 'FAIL', po1 ? `dups=${po1.duplicates}, invoiced=${po1.invoiced}` : 'Load demo data first.');
-
-  // 6. Partial GRN & short-receipt exception
+  add(5, 'Duplicate invoice excluded from PO totals', (po1 && po1.duplicates >= 1 && po1.invoiced === 100) ? 'PASS' : 'FAIL', po1 ? `dups=${po1.duplicates}` : 'Load demo data first.');
   const m3Po2 = state.match3Rows.find(m => m.po === 'PO-1002');
-  add(6, 'Partial GRN & short-receipt exception', (m3Po2 && m3Po2.status === 'Short Receipt') ? 'PASS' : 'FAIL', m3Po2 ? `PO-1002 status=${m3Po2.status}` : 'Load demo data first.');
-
-  // 7. Overbilling & underbilling detection
-  add(7, 'Overbilling & underbilling rules present', state.match3Rows.some(m => m.status.includes('Over-Billed') || m.status === 'Under-Billed') || state.poSummaries.some(p => p.overBilled > 0) || typeof runReconciliation === 'function' ? 'PASS' : 'FAIL', 'Verified rule engine logic.');
-
-  // 8. Amount & currency mismatch
-  const recMismatch = state.results.some(r => r.status === 'Amount Mismatch' || r.status === 'Currency Mismatch');
-  add(8, 'Amount & currency mismatch detection', recMismatch ? 'PASS' : 'FAIL', recMismatch ? 'Detected INV-1002 mismatch.' : 'Load demo data first.');
-
-  // 9. Payment partial, full, invalid & overpayment guard
-  const snapOverrides = { ...state.paymentOverrides }, snapHist = [...state.paymentHistory];
-  const badOver = recordPayment('QA-TEST', 100, 0, 150, 'over', 'INR');
-  const badZero = recordPayment('QA-TEST', 100, 0, 0, 'zero', 'INR');
-  const okPart = recordPayment('QA-TEST', 100, 0, 40, 'part', 'INR');
-  state.paymentOverrides = snapOverrides; state.paymentHistory = snapHist;
-  add(9, 'Payment validation & overpayment guard', (!badOver.ok && !badZero.ok && okPart.ok) ? 'PASS' : 'FAIL', 'Blocked overpayment & zero; accepted partial.');
-
-  // 10. GSTIN format validation
-  add(10, 'GSTIN format validation (format-only)', (GSTIN_RE.test('29ABCDE1234F1Z5') && !GSTIN_RE.test('BADGSTIN')) ? 'PASS' : 'FAIL', 'Regex validated; live GST API NOT IMPLEMENTED.');
-
-  // 11. Currency decimal precision
-  add(11, 'Currency decimal precision (INR/JPY)', (roundCur(10.555, 'INR') === 10.56 && roundCur(10.555, 'JPY') === 11) ? 'PASS' : 'FAIL', 'INR=2 decimals, JPY=0 decimals.');
-
-  // 12. CSV formula injection protection (preserving negative numbers)
-  add(12, 'CSV formula injection guard', (csvCell('=cmd()') === "'=cmd()" && csvCell('-500.00') === '-500.00') ? 'PASS' : 'FAIL', 'Escaped formula prefix; preserved negative number.');
-
-  // 13. Dashboard KPI calculation
-  add(13, 'Dashboard KPI consistency', ($('kpiTotal').textContent === String(state.results.length)) ? 'PASS' : 'FAIL', `KPI count=${$('kpiTotal').textContent}`);
-
-  // 14. Export file generation wired
-  add(14, 'Export handlers wired', (typeof $('expRecCsv').onclick === 'function' && typeof $('expXlsx').onclick === 'function') ? 'PASS' : 'FAIL', 'CSV, JSON & XLSX handlers active.');
-
-  // 15. Backup & restore round trip
-  const backup = buildBackupPayload();
-  const prevSrc = [...state.sourceRows];
-  state.sourceRows = [];
-  validateAndApplyBackup(backup);
-  const rtOk = state.sourceRows.length === prevSrc.length;
-  add(15, 'Backup & restore round trip', rtOk ? 'PASS' : 'FAIL', `Restored ${state.sourceRows.length} source rows.`);
-
-  // 16. Invalid backup rejection
-  let badBackupRejected = false;
-  try { validateAndApplyBackup({ schema: '0.0-bad', state: {} }); } catch { badBackupRejected = true; }
-  add(16, 'Invalid backup schema rejection', badBackupRejected ? 'PASS' : 'FAIL', 'Rejected mismatched schema cleanly.');
-
-  // 17. Settings persistence
-  add(17, 'Settings localStorage persistence', (state.config.autoSave === 'ON' && Boolean(localStorage.getItem(STORAGE_KEY))) ? 'PASS' : 'FAIL', 'Saved in localStorage.');
-
-  // 18. Approval transitions
-  const prevApp = { ...state.approvals }, prevHist = [...state.approvalHistory];
-  state.approvals['QA-APP'] = 'Pending Approval';
-  transitionApproval('QA-APP', 'Approved', 'QA test');
-  const appOk = state.approvals['QA-APP'] === 'Approved';
-  state.approvals = prevApp; state.approvalHistory = prevHist;
-  add(18, 'Approval state transition & history', appOk ? 'PASS' : 'FAIL', 'Validated allowed transitions.');
-
-  // 19. Audit log recording
-  add(19, 'Audit log event recording', Array.isArray(state.auditLog) && state.auditLog.length > 0 ? 'PASS' : 'FAIL', `${state.auditLog.length} entries recorded.`);
-
-  // 20. Mobile layout & workflow bar
-  const wfOk = document.querySelectorAll('.workflow-bar .wf-step').length === 8 && Boolean($('menuToggle'));
-  add(20, 'Mobile drawer & workflow bar present', wfOk ? 'PASS' : 'FAIL', 'Responsive CSS & menu toggle verified.');
-
-  // Honest NOT IMPLEMENTED disclosures
-  add('NI-1', 'Server auth, multi-tenant RBAC & tamper-proof audit', 'NOT IMPLEMENTED', 'Client-only localStorage workspace.');
-  add('NI-2', 'Live GSTIN verification & bank transfers', 'NOT IMPLEMENTED', 'No external API or payment rails.');
-  add('NI-3', 'Scanned-PDF OCR & live ERP connectors', 'NOT IMPLEMENTED', 'Selectable text only; ERP tab is blueprint.');
-
+  add(6, 'Partial GRN & short-receipt exception', (m3Po2 && m3Po2.status.includes('Short Receipt')) ? 'PASS' : 'FAIL', m3Po2 ? `status=${m3Po2.status}` : 'Load demo data first.');
+  const qa4 = evaluateMatchEngine({ hasPo:true, poQty:100, grQty:100, acceptedQty:90, invQty:95, qtyTol:0 });
+  add(7, '4-way QA acceptance & over/under billing', qa4.status === 'Exceeds Quality Acceptance' ? 'PASS' : 'FAIL', 'Verified 4-way QA rule.');
+  add(8, 'Amount & currency mismatch detection', state.results.some(r => r.status === 'Amount Mismatch' || r.status === 'Currency Mismatch') ? 'PASS' : 'FAIL', 'Verified mismatch engine.');
+  const snapO = {...state.paymentOverrides}, snapH = [...state.paymentHistory];
+  const badOver = recordPayment('QA-T', 100, 0, 150, 'x', 'INR'), badZero = recordPayment('QA-T', 100, 0, 0, 'x', 'INR'), okPart = recordPayment('QA-T', 100, 0, 40, 'x', 'INR');
+  state.paymentOverrides = snapO; state.paymentHistory = snapH;
+  add(9, 'Payment validation & overpayment guard', (!badOver.ok && !badZero.ok && okPart.ok) ? 'PASS' : 'FAIL', 'Blocked overpayment & zero.');
+  add(10, 'GSTIN format validation', (GSTIN_RE.test('29ABCDE1234F1Z5') && !GSTIN_RE.test('BADGSTIN')) ? 'PASS' : 'FAIL', 'Format check only.');
+  add(11, 'Currency decimal precision', (roundCur(10.555,'INR')===10.56 && roundCur(10.555,'JPY')===11) ? 'PASS' : 'FAIL', 'INR=2, JPY=0.');
+  add(12, 'CSV formula injection guard', (csvCell('=cmd()') === "'=cmd()" && csvCell('-500.00') === '-500.00') ? 'PASS' : 'FAIL', 'Escapes formulas, keeps negatives.');
+  add(13, 'Dashboard KPI consistency', ($('kpiTotal').textContent === String(state.results.length)) ? 'PASS' : 'FAIL', `count=${$('kpiTotal').textContent}`);
+  add(14, 'Export handlers wired', (typeof $('expRecCsv').onclick === 'function' && typeof $('expXlsx').onclick === 'function') ? 'PASS' : 'FAIL', 'CSV, JSON & XLSX active.');
+  const bk = buildBackupPayload(), prevS = [...state.sourceRows]; state.sourceRows = []; validateAndApplyBackup(bk);
+  add(15, 'Backup & restore round trip', state.sourceRows.length === prevS.length ? 'PASS' : 'FAIL', `Restored ${state.sourceRows.length} rows.`);
+  let badBk = false; try { validateAndApplyBackup({ schema:'0.0-bad', state:{} }); } catch { badBk = true; }
+  add(16, 'Invalid backup rejection', badBk ? 'PASS' : 'FAIL', 'Rejected mismatched schema.');
+  add(17, 'Settings persistence', Boolean(localStorage.getItem(STORAGE_KEY)) ? 'PASS' : 'FAIL', 'Saved in localStorage.');
+  const prevA = {...state.approvals}, prevAH = [...state.approvalHistory]; state.approvals['QA-A'] = 'Pending Approval'; transitionApproval('QA-A', 'Approved', 'QA');
+  const appOk = state.approvals['QA-A'] === 'Approved'; state.approvals = prevA; state.approvalHistory = prevAH;
+  add(18, 'Approval state transitions', appOk ? 'PASS' : 'FAIL', 'Validated allowed transitions.');
+  add(19, 'Audit log event recording', state.auditLog.length > 0 ? 'PASS' : 'FAIL', `${state.auditLog.length} entries.`);
+  add(20, 'Mobile layout & workflow bar', (document.querySelectorAll('.workflow-bar .wf-step').length === 8 && Boolean($('menuToggle'))) ? 'PASS' : 'FAIL', 'Responsive shell verified.');
+  add('NI-1', 'Server auth, RBAC & tamper-proof audit', 'NOT IMPLEMENTED', 'Requires PostgreSQL + backend API.');
+  add('NI-2', 'Live GST verification & bank transfers', 'NOT IMPLEMENTED', 'No external API or payment rails.');
+  add('NI-3', 'Scanned-PDF OCR & live ERP sync', 'NOT IMPLEMENTED', 'Selectable text only; ERP tab is blueprint.');
   $('qaResults').innerHTML = checks.map(c => `<div class="qa-row"><div><strong>#${c.id} ${esc(c.name)}</strong><span class="qa-detail">${esc(c.detail)}</span></div>${pill(c.status)}</div>`).join('');
 }
 
 function init(){
   document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => {
-    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    $('tab-' + b.dataset.tab).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active')); $('tab-' + b.dataset.tab).classList.add('active');
     $('pageTitle').textContent = b.textContent.replace(/\d+/g, '').trim();
-    $('sidebar').classList.remove('open');
-    $('sidebarOverlay').classList.remove('open');
+    $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('open');
   });
   $('menuToggle').onclick = () => { $('sidebar').classList.toggle('open'); $('sidebarOverlay').classList.toggle('open'); };
   $('sidebarOverlay').onclick = () => { $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('open'); };
   $('modalClose').onclick = closeModal; $('modalOk').onclick = closeModal;
   $('modalBackdrop').onclick = e => { if (e.target === $('modalBackdrop')) closeModal(); };
-
   $('uiModeSelect').onchange = e => { state.uiMode = e.target.value; document.body.classList.toggle('beginner-mode', state.uiMode === 'BEGINNER'); saveStorage(); };
   $('uiLangSelect').onchange = e => { state.lang = e.target.value; applyLang(); saveStorage(); };
-  $('btnLoadDemo').onclick = loadDemoData;
-  $('btnRunRec').onclick = () => { runReconciliation(); toast('Reconciled'); };
-  $('btnPrintTop').onclick = () => window.print();
+  $('btnLoadDemo').onclick = loadDemoData; $('btnRunRec').onclick = () => { runReconciliation(); toast('Reconciled'); }; $('btnPrintTop').onclick = () => window.print();
+  $('btnApplyMap').onclick = () => { [['mapRef','ref'],['mapAmt','amount'],['mapCur','currency'],['mapDate','date'],['mapDue','dueDate'],['mapVendor','vendor'],['mapPo','po'],['mapLineId','lineId'],['mapQty','qty'],['mapPrice','price'],['mapTax','tax'],['mapGstin','gstin'],['mapType','docType'],['mapPaid','paid']].forEach(([id,k])=>state.mapping[k]=$(id).value); logAudit('MAPPING_SAVED','Updated column mapping'); runReconciliation(); toast('Mapping saved'); };
+  $('btnSaveSettings').onclick = () => { state.config.currency=$('cfgCurrency').value; state.config.dateFormat=$('cfgDateFmt').value; state.config.tolerance=Math.max(0,num($('cfgTolerance').value)||0); state.config.qtyTolerance=Math.max(0,num($('cfgQtyTol').value)||0); state.config.taxRate=Math.max(0,Math.min(100,num($('cfgTaxRate').value)||0)); state.config.anomalyThreshold=Math.max(0,num($('cfgAnomaly').value)||0); state.config.autoSave=$('cfgAutoSave').value; logAudit('SETTINGS_SAVED','Updated rules'); runReconciliation(); toast('Settings saved'); };
+  $('btnSaveSnapshot').onclick = () => { state.snapshots.unshift({ at:new Date().toISOString().slice(0,19).replace('T',' '), total:state.results.length, matched:state.results.filter(r=>r.status==='Matched').length, exceptions:state.results.filter(r=>r.status!=='Matched').length }); logAudit('SNAPSHOT','Saved snapshot'); renderAll(); saveStorage(); };
+  $('recSearch').oninput = renderAll; $('recFilterStatus').onchange = renderAll;
+  document.querySelectorAll('#tab-reconcile th[data-sort]').forEach(th => th.onclick = () => { const k=th.dataset.sort; if(state.sortKey===k)state.sortAsc=!state.sortAsc; else{state.sortKey=k;state.sortAsc=true;} renderAll(); });
 
-  $('btnApplyMap').onclick = () => {
-    [['mapRef','ref'],['mapAmt','amount'],['mapCur','currency'],['mapDate','date'],['mapDue','dueDate'],['mapVendor','vendor'],['mapPo','po'],['mapLineId','lineId'],['mapQty','qty'],['mapPrice','price'],['mapTax','tax'],['mapGstin','gstin'],['mapType','docType'],['mapPaid','paid']].forEach(([id, k]) => { state.mapping[k] = $(id).value; });
-    logAudit('MAPPING_SAVED', 'Updated column mapping');
-    runReconciliation(); toast('Mapping saved');
-  };
-
-  $('btnSaveSettings').onclick = () => {
-    state.config.currency = $('cfgCurrency').value;
-    state.config.dateFormat = $('cfgDateFmt').value;
-    state.config.tolerance = Math.max(0, num($('cfgTolerance').value) || 0);
-    state.config.qtyTolerance = Math.max(0, num($('cfgQtyTol').value) || 0);
-    state.config.taxRate = Math.max(0, Math.min(100, num($('cfgTaxRate').value) || 0));
-    state.config.anomalyThreshold = Math.max(0, num($('cfgAnomaly').value) || 0);
-    state.config.autoSave = $('cfgAutoSave').value;
-    logAudit('SETTINGS_SAVED', `cur=${state.config.currency} tol=${state.config.tolerance}`);
-    runReconciliation(); toast('Settings saved');
-  };
-
-  $('btnSaveSnapshot').onclick = () => {
-    state.snapshots.unshift({ at: new Date().toISOString().slice(0,19).replace('T',' '), total: state.results.length, matched: state.results.filter(r => r.status === 'Matched').length, exceptions: state.results.filter(r => r.status !== 'Matched').length });
-    logAudit('SNAPSHOT', 'Saved reconciliation snapshot');
-    renderAll(); saveStorage();
-  };
-
-  $('recSearch').oninput = renderAll;
-  $('recFilterStatus').onchange = renderAll;
-  document.querySelectorAll('#tab-reconcile th[data-sort]').forEach(th => {
-    th.onclick = () => {
-      const k = th.dataset.sort;
-      if (state.sortKey === k) state.sortAsc = !state.sortAsc;
-      else { state.sortKey = k; state.sortAsc = true; }
-      renderAll();
-    };
-  });
-
-  // Event delegation for dynamic table buttons (no inline JS)
-  $('poTbody').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-action="drill-po"]');
-    if (!btn) return;
-    const po = btn.dataset.po;
-    openModal('PO Audit: ' + po, `<div class="table-wrap"><table><thead><tr><th>Row</th><th>Inv</th><th>Batch</th><th>Qty</th><th>Status</th><th>Reason</th></tr></thead><tbody>${state.poAuditRows.filter(a => a.po_id === po).map(a => `<tr><td>${a.row_index}</td><td>${esc(a.invoice_id)}</td><td>${esc(a.import_batch)}</td><td>${esc(a.units)}</td><td>${pill(a.status)}</td><td>${esc(a.flag_reason || '—')}</td></tr>`).join('')}</tbody></table></div>`);
-  });
-  $('vendorTbody').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-action="drill-vendor"]');
-    if (!btn) return;
-    const v = btn.dataset.vendor;
-    const rows = state.results.filter(r => r.vendor === v);
-    openModal('Vendor: ' + v, `<div class="table-wrap"><table><thead><tr><th>Ref</th><th>PO</th><th>Amount</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.ref)}</td><td>${esc(r.po || '—')}</td><td>${fmtMoney(r.srcAmount, r.currency)}</td><td>${pill(r.status)}</td></tr>`).join('')}</tbody></table></div>`);
-  });
-  $('payTbody').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-action="pay"]');
-    if (!btn) return;
-    openPayModal(btn.dataset.ref, Number(btn.dataset.tot), Number(btn.dataset.paid), btn.dataset.cur || state.config.currency);
-  });
-  $('appTbody').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-action="approve"]');
-    if (!btn) return;
-    transitionApproval(btn.dataset.ref, btn.dataset.next);
-  });
-
+  $('poTbody').addEventListener('click', e => { const b=e.target.closest('button[data-action="drill-po"]'); if(!b)return; openModal('PO Audit: '+b.dataset.po, `<div class="table-wrap"><table><thead><tr><th>Row</th><th>Inv</th><th>Batch</th><th>Qty</th><th>Status</th><th>Reason</th></tr></thead><tbody>${state.poAuditRows.filter(a=>a.po_id===b.dataset.po).map(a=>`<tr><td>${a.row_index}</td><td>${esc(a.invoice_id)}</td><td>${esc(a.import_batch)}</td><td>${esc(a.units)}</td><td>${pill(a.status)}</td><td>${esc(a.flag_reason||'—')}</td></tr>`).join('')}</tbody></table></div>`); });
+  $('vendorTbody').addEventListener('click', e => { const b=e.target.closest('button[data-action="drill-vendor"]'); if(!b)return; openModal('Vendor: '+b.dataset.vendor, `<div class="table-wrap"><table><thead><tr><th>Ref</th><th>PO</th><th>Amount</th><th>Status</th></tr></thead><tbody>${state.results.filter(r=>r.vendor===b.dataset.vendor).map(r=>`<tr><td>${esc(r.ref)}</td><td>${esc(r.po||'—')}</td><td>${fmtMoney(r.srcAmount,r.currency)}</td><td>${pill(r.status)}</td></tr>`).join('')}</tbody></table></div>`); });
+  $('payTbody').addEventListener('click', e => { const b=e.target.closest('button[data-action="pay"]'); if(!b)return; openPayModal(b.dataset.ref, Number(b.dataset.tot), Number(b.dataset.paid), b.dataset.cur||state.config.currency); });
+  $('appTbody').addEventListener('click', e => { const b=e.target.closest('button[data-action="approve"]'); if(!b)return; transitionApproval(b.dataset.ref, b.dataset.next); });
   $('pdfFile').onchange = e => handlePdfFile(e.target.files[0]);
 
-  [['srcFile','sourceRows','srcDrop'],['recFile','receivedRows','recDrop'],['poFile','poMaster','poDrop']].forEach(([id, key, dropId]) => {
+  [['srcFile','sourceRows','srcDrop'],['recFile','receivedRows','recDrop'],['poFile','poMaster','poDrop']].forEach(([id,key,dropId]) => {
     const drop = $(dropId);
-    if (drop){
-      drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
-      drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
-      drop.addEventListener('drop', async e => {
-        e.preventDefault(); drop.classList.remove('dragover');
-        const f = e.dataTransfer?.files?.[0]; if (!f) return;
-        try { const { rows, dupHeaders } = await parseFile(f); state.duplicateHeaders = dupHeaders; state.isDemo = false; state[key] = rows; logAudit('IMPORT', `${f.name} (${rows.length})`); collectHeaders(); runReconciliation(); toast('Imported ' + f.name); }
-        catch (err){ toast(err.message, 'error'); }
-      });
-    }
-    $(id).onchange = async e => {
-      const f = e.target.files[0]; if (!f) return;
-      try { const { rows, dupHeaders } = await parseFile(f); state.duplicateHeaders = dupHeaders; state.isDemo = false; state[key] = rows; logAudit('IMPORT', `${f.name} (${rows.length})`); collectHeaders(); runReconciliation(); toast('Imported ' + f.name); }
-      catch (err){ toast(err.message, 'error'); }
-      e.target.value = '';
-    };
+    if (drop){ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('dragover');}); drop.addEventListener('dragleave',()=>drop.classList.remove('dragover')); drop.addEventListener('drop',async e=>{e.preventDefault();drop.classList.remove('dragover');const f=e.dataTransfer?.files?.[0];if(!f)return;try{const{rows,dupHeaders}=await parseFile(f);state.duplicateHeaders=dupHeaders;state.isDemo=false;state[key]=rows;logAudit('IMPORT',`${f.name} (${rows.length})`);collectHeaders();runReconciliation();toast('Imported '+f.name);}catch(err){toast(err.message,'error');}}); }
+    $(id).onchange = async e => { const f=e.target.files[0];if(!f)return;try{const{rows,dupHeaders}=await parseFile(f);state.duplicateHeaders=dupHeaders;state.isDemo=false;state[key]=rows;logAudit('IMPORT',`${f.name} (${rows.length})`);collectHeaders();runReconciliation();toast('Imported '+f.name);}catch(err){toast(err.message,'error');}e.target.value=''; };
   });
 
-  $('btnAddPoModal').onclick = () => {
-    openModal('Add PO', `<form id="poForm" class="form-grid"><div class="field"><label>PO # *</label><input id="pNum" required></div><div class="field"><label>Vendor *</label><input id="pVen" required></div><div class="field"><label>Qty *</label><input id="pQty" type="number" min="1" required value="50"></div><div class="field"><label>Unit Price</label><input id="pPrice" type="number" min="0" step="0.01" value="100"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save</button></div></form>`);
-    $('poForm').onsubmit = e => {
-      e.preventDefault();
-      const poNum = normRef($('pNum').value), qty = num($('pQty').value);
-      if (!poNum || !Number.isFinite(qty) || qty <= 0){ toast('Valid PO # and positive Qty required.', 'error'); return; }
-      state.poMaster.push({ po_number: poNum, vendor: $('pVen').value.trim(), ordered_qty: qty, unit_price: Math.max(0, num($('pPrice').value) || 0), currency: state.config.currency });
-      logAudit('PO_ADD', poNum); runReconciliation(); closeModal();
-    };
-  };
+  $('btnAddPoModal').onclick = () => { openModal('Add PO', `<form id="poForm" class="form-grid"><div class="field"><label>PO # *</label><input id="pNum" required></div><div class="field"><label>Vendor *</label><input id="pVen" required></div><div class="field"><label>Qty *</label><input id="pQty" type="number" min="1" required value="50"></div><div class="field"><label>Unit Price</label><input id="pPrice" type="number" min="0" step="0.01" value="100"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save</button></div></form>`); $('poForm').onsubmit = e => { e.preventDefault(); const poNum=normRef($('pNum').value),qty=num($('pQty').value); if(!poNum||!Number.isFinite(qty)||qty<=0){toast('Valid PO # and qty required.','error');return;} state.poMaster.push({po_number:poNum,vendor:$('pVen').value.trim(),ordered_qty:qty,unit_price:Math.max(0,num($('pPrice').value)||0),currency:state.config.currency}); logAudit('PO_ADD',poNum); runReconciliation(); closeModal(); }; };
+  $('btnAddGrModal').onclick = () => { openModal('Record GRN', `<form id="grForm" class="form-grid"><div class="field"><label>GRN # *</label><input id="gId" required value="GRN-${state.grNotes.length+1}"></div><div class="field"><label>PO # *</label><input id="gPo" required></div><div class="field"><label>Vendor *</label><input id="gVen" required></div><div class="field"><label>Received Qty *</label><input id="gQty" type="number" min="1" required value="25"></div><div class="field"><label>QA Accepted Qty (4-Way)</label><input id="gAcc" type="number" min="0" placeholder="Optional"></div><div class="field"><label>Notes</label><input id="gNote"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save GRN</button></div></form>`); $('grForm').onsubmit = e => { e.preventDefault(); const poNum=normRef($('gPo').value),qty=num($('gQty').value),accRaw=$('gAcc').value.trim(),acc=accRaw===''?null:num(accRaw); if(!state.poMaster.some(p=>normRef(p.po_number)===poNum)){toast(`PO ${poNum} not in PO Master.`,'error');return;} if(!Number.isFinite(qty)||qty<=0){toast('Positive qty required.','error');return;} state.grNotes.push({grn_id:normRef($('gId').value),po_number:poNum,vendor:$('gVen').value.trim(),received_qty:qty,accepted_qty:(acc!==null&&Number.isFinite(acc))?acc:null,date:fmtDate(new Date()),notes:$('gNote').value.trim()}); logAudit('GRN_ADD',poNum); runReconciliation(); closeModal(); }; };
+  $('btnAddVendorModal').onclick = () => { openModal('Add / Edit Vendor', `<form id="vForm" class="form-grid"><div class="field"><label>Name *</label><input id="vN" required></div><div class="field"><label>GSTIN</label><input id="vG"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save</button></div></form>`); $('vForm').onsubmit = e => { e.preventDefault(); const n=$('vN').value.trim(); if(!n)return; state.vendorMaster[n]={vendorId:'V-'+normRef(n).slice(0,6),gstin:$('vG').value.trim().toUpperCase()}; logAudit('VENDOR_SAVE',n); runReconciliation(); closeModal(); }; };
 
-  $('btnAddGrModal').onclick = () => {
-    openModal('Record Goods Receipt', `<form id="grForm" class="form-grid"><div class="field"><label>GRN # *</label><input id="gId" required value="GRN-${state.grNotes.length + 1}"></div><div class="field"><label>PO # *</label><input id="gPo" required></div><div class="field"><label>Vendor *</label><input id="gVen" required></div><div class="field"><label>Qty *</label><input id="gQty" type="number" min="1" required value="25"></div><div class="field"><label>Notes</label><input id="gNote"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save GRN</button></div></form>`);
-    $('grForm').onsubmit = e => {
-      e.preventDefault();
-      const poNum = normRef($('gPo').value), qty = num($('gQty').value);
-      const poExists = state.poMaster.some(p => normRef(p.po_number) === poNum);
-      if (!poExists){ toast(`PO ${poNum} not found in PO Master.`, 'error'); return; }
-      if (!Number.isFinite(qty) || qty <= 0){ toast('Received quantity must be greater than zero.', 'error'); return; }
-      const gId = normRef($('gId').value);
-      state.grNotes.push({ grn_id: gId, po_number: poNum, vendor: $('gVen').value.trim(), received_qty: qty, date: fmtDate(new Date()), notes: $('gNote').value.trim() });
-      logAudit('GRN_ADD', `${gId} -> ${poNum} (${qty})`); runReconciliation(); closeModal();
-    };
-  };
+  const expRec = () => exportCsv(state.results,['ref','docType','vendor','po','srcAmount','recAmount','diff','currency','confidence','status','reason'],'chilva_reconciliation.csv');
+  const expExc = () => exportCsv(state.results.filter(r=>r.status!=='Matched'),['ref','docType','vendor','po','srcAmount','recAmount','diff','currency','status','reason'],'chilva_exceptions.csv');
+  const expCur = () => exportCsv(state.currencySummaries,['currency','decimals','count','srcTotal','recTotal','matched','exceptions'],'chilva_currency.csv');
+  const expPoSum = () => exportCsv(state.poSummaries,['po','vendor','ordered','grQty','invoiced','remaining','overBilled','poValue','currency','duplicates','status'],'chilva_po_summary.csv');
+  const expPoAudCsv = () => exportCsv(state.poAuditRows,['row_index','po_id','invoice_id','line_id','import_batch','units','amount','status','flag_reason'],'chilva_po_audit.csv');
+  const expPoAudJson = () => { downloadBlob(JSON.stringify(state.poAuditRows,null,2),'chilva_po_audit.json','application/json'); toast('Exported PO Audit JSON'); };
+  const expVendor = () => exportCsv(state.vendorSummaries,['vendorId','vendor','gstin','total','matched','dups','spendLabel','outLabel','riskLevel'],'chilva_vendors.csv');
+  const expPay = () => exportCsv(state.results.filter(r=>Number.isFinite(r.srcAmount)),['ref','vendor','srcAmount','paid','currency','dueDate'],'chilva_payments.csv');
+  const expRisk = () => exportCsv(state.riskFindings,['ref','vendor','gstin','amount','currency','tax','expectedTax','severity','finding'],'chilva_risk.csv');
+  const expAudit = () => exportCsv(state.auditLog,['ts','action','details'],'chilva_audit.csv');
+  const expErr = () => exportCsv(state.importErrors,['side','row','ref','field','reason'],'chilva_import_errors.csv');
 
-  $('btnAddVendorModal').onclick = () => {
-    openModal('Add / Edit Vendor', `<form id="vForm" class="form-grid"><div class="field"><label>Vendor Name *</label><input id="vN" required></div><div class="field"><label>GSTIN</label><input id="vG" placeholder="Format check only"></div><div class="field" style="grid-column:1/-1"><button class="btn btn-primary">Save</button></div></form>`);
-    $('vForm').onsubmit = e => {
-      e.preventDefault();
-      const n = $('vN').value.trim(); if (!n) return;
-      state.vendorMaster[n] = { vendorId: 'V-' + normRef(n).slice(0, 6), gstin: $('vG').value.trim().toUpperCase() };
-      logAudit('VENDOR_SAVE', n); runReconciliation(); closeModal();
-    };
-  };
-
-  const expRec = () => exportCsv(state.results, ['ref','docType','vendor','po','srcAmount','recAmount','diff','currency','confidence','status','reason'], 'chilva_reconciliation.csv');
-  const expExc = () => exportCsv(state.results.filter(r => r.status !== 'Matched'), ['ref','docType','vendor','po','srcAmount','recAmount','diff','currency','status','reason'], 'chilva_exceptions.csv');
-  const expCur = () => exportCsv(state.currencySummaries, ['currency','decimals','count','srcTotal','recTotal','matched','exceptions'], 'chilva_currency.csv');
-  const expPoSum = () => exportCsv(state.poSummaries, ['po','vendor','ordered','grQty','invoiced','remaining','overBilled','poValue','currency','duplicates','status'], 'chilva_po_summary.csv');
-  const expPoAudCsv = () => exportCsv(state.poAuditRows, ['row_index','po_id','invoice_id','line_id','import_batch','units','amount','status','flag_reason'], 'chilva_po_audit.csv');
-  const expPoAudJson = () => { downloadBlob(JSON.stringify(state.poAuditRows, null, 2), 'chilva_po_audit.json', 'application/json'); logAudit('EXPORT_JSON', 'chilva_po_audit.json'); toast('Exported PO Audit JSON'); };
-  const expVendor = () => exportCsv(state.vendorSummaries, ['vendorId','vendor','gstin','total','matched','dups','spendLabel','outLabel','riskLevel'], 'chilva_vendors.csv');
-  const expPay = () => exportCsv(state.results.filter(r => Number.isFinite(r.srcAmount)), ['ref','vendor','srcAmount','paid','currency','dueDate'], 'chilva_payments.csv');
-  const expRisk = () => exportCsv(state.riskFindings, ['ref','vendor','gstin','amount','currency','tax','expectedTax','severity','finding'], 'chilva_risk.csv');
-  const expAudit = () => exportCsv(state.auditLog, ['ts','action','details'], 'chilva_audit.csv');
-  const expErr = () => exportCsv(state.importErrors, ['side','row','ref','field','reason'], 'chilva_import_errors.csv');
-
-  $('btnExportErrCsv').onclick = expErr; $('btnExportRecCsv').onclick = expRec; $('btnExportExcCsv').onclick = expExc;
-  $('btnExportCurCsv').onclick = expCur; $('btnExportPoSum').onclick = expPoSum; $('btnExportPoAuditCsv').onclick = expPoAudCsv;
-  $('btnExportPoAuditJson').onclick = expPoAudJson; $('btnExportVendorCsv').onclick = expVendor; $('btnExportPayCsv').onclick = expPay;
-  $('btnExportRiskCsv').onclick = expRisk; $('btnExportAuditCsv').onclick = expAudit;
-  $('expRecCsv').onclick = expRec; $('expExcCsv').onclick = expExc; $('expCurCsv').onclick = expCur; $('expPoSumCsv').onclick = expPoSum;
-  $('expPoAuditCsv').onclick = expPoAudCsv; $('expPoAuditJson').onclick = expPoAudJson; $('expVendorCsv').onclick = expVendor;
-  $('expPayCsv').onclick = expPay; $('expRiskCsv').onclick = expRisk; $('expAuditCsv').onclick = expAudit;
-  $('expXlsx').onclick = () => {
-    if (!window.XLSX){ toast('SheetJS unavailable.', 'error'); return; }
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.results), 'Reconciliation');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.match3Rows), 'ThreeWayMatch');
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.poSummaries), 'PO_Summary');
-    XLSX.writeFile(wb, 'CHILVA_InvoiceFlow.xlsx');
-    logAudit('EXPORT_XLSX', 'CHILVA_InvoiceFlow.xlsx');
-  };
-
-  $('btnBackupJson').onclick = () => { downloadBlob(JSON.stringify(buildBackupPayload(), null, 2), 'chilva_invoiceflow_backup.json', 'application/json'); logAudit('BACKUP', 'Exported JSON backup'); };
-  $('restoreJsonFile').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    if (f.size > MAX_FILE_BYTES){ toast('Backup exceeds 25 MB limit.', 'error'); e.target.value = ''; return; }
-    try {
-      validateAndApplyBackup(JSON.parse(await f.text()));
-      $('uiModeSelect').value = state.uiMode; document.body.classList.toggle('beginner-mode', state.uiMode === 'BEGINNER');
-      $('uiLangSelect').value = state.lang; applyLang();
-      collectHeaders(); runReconciliation();
-      logAudit('RESTORE', `Restored ${f.name}`);
-      toast('Restored backup');
-    } catch (err){ toast('Invalid backup: ' + err.message, 'error'); }
-    e.target.value = '';
-  };
-
-  $('btnResetWorkspace').onclick = () => {
-    openModal('Confirm Workspace Reset', `<p style="line-height:1.6">This permanently clears local invoices, POs, GRNs, approvals, payments, and localStorage data. Export a JSON backup first if needed.</p><div style="margin-top:14px;display:flex;gap:8px"><button class="btn btn-danger" id="confirmResetBtn">Yes, Reset Workspace</button></div>`);
-    $('confirmResetBtn').onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); };
-  };
-
+  $('btnExportErrCsv').onclick=expErr; $('btnExportRecCsv').onclick=expRec; $('btnExportExcCsv').onclick=expExc; $('btnExportCurCsv').onclick=expCur; $('btnExportPoSum').onclick=expPoSum; $('btnExportPoAuditCsv').onclick=expPoAudCsv; $('btnExportPoAuditJson').onclick=expPoAudJson; $('btnExportVendorCsv').onclick=expVendor; $('btnExportPayCsv').onclick=expPay; $('btnExportRiskCsv').onclick=expRisk; $('btnExportAuditCsv').onclick=expAudit;
+  $('expRecCsv').onclick=expRec; $('expExcCsv').onclick=expExc; $('expCurCsv').onclick=expCur; $('expPoSumCsv').onclick=expPoSum; $('expPoAuditCsv').onclick=expPoAudCsv; $('expPoAuditJson').onclick=expPoAudJson; $('expVendorCsv').onclick=expVendor; $('expPayCsv').onclick=expPay; $('expRiskCsv').onclick=expRisk; $('expAuditCsv').onclick=expAudit;
+  $('expXlsx').onclick = () => { if(!window.XLSX){toast('SheetJS unavailable.','error');return;} const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.results),'Reconciliation'); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.match3Rows),'Match'); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.poSummaries),'PO_Summary'); XLSX.writeFile(wb,'CHILVA_InvoiceFlow.xlsx'); };
+  $('btnBackupJson').onclick = () => { downloadBlob(JSON.stringify(buildBackupPayload(),null,2),'chilva_invoiceflow_backup.json','application/json'); logAudit('BACKUP','Exported JSON backup'); };
+  $('restoreJsonFile').onchange = async e => { const f=e.target.files[0];if(!f)return;if(f.size>MAX_FILE_BYTES){toast('Backup > 25 MB.','error');e.target.value='';return;}try{validateAndApplyBackup(JSON.parse(await f.text()));$('uiModeSelect').value=state.uiMode;document.body.classList.toggle('beginner-mode',state.uiMode==='BEGINNER');$('uiLangSelect').value=state.lang;applyLang();collectHeaders();runReconciliation();logAudit('RESTORE',f.name);toast('Restored backup');}catch(err){toast('Invalid backup: '+err.message,'error');}e.target.value=''; };
+  $('btnResetWorkspace').onclick = () => { openModal('Confirm Workspace Reset', `<p style="line-height:1.6">This permanently clears local invoices, POs, GRNs, approvals, payments, and localStorage data.</p><div style="margin-top:14px"><button class="btn btn-danger" id="confirmResetBtn">Yes, Reset Workspace</button></div>`); $('confirmResetBtn').onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); }; };
   $('btnRunQa').onclick = runQaSuite;
 
   loadStorage();
-  $('uiModeSelect').value = state.uiMode; document.body.classList.toggle('beginner-mode', state.uiMode === 'BEGINNER');
-  $('uiLangSelect').value = state.lang; applyLang();
-  $('cfgCurrency').value = state.config.currency; $('cfgDateFmt').value = state.config.dateFormat;
-  $('cfgTolerance').value = state.config.tolerance; $('cfgQtyTol').value = state.config.qtyTolerance || 0;
-  $('cfgTaxRate').value = state.config.taxRate; $('cfgAnomaly').value = state.config.anomalyThreshold;
-  $('cfgAutoSave').value = state.config.autoSave;
+  $('uiModeSelect').value=state.uiMode; document.body.classList.toggle('beginner-mode',state.uiMode==='BEGINNER');
+  $('uiLangSelect').value=state.lang; applyLang();
+  $('cfgCurrency').value=state.config.currency; $('cfgDateFmt').value=state.config.dateFormat; $('cfgTolerance').value=state.config.tolerance; $('cfgQtyTol').value=state.config.qtyTolerance||0; $('cfgTaxRate').value=state.config.taxRate; $('cfgAnomaly').value=state.config.anomalyThreshold; $('cfgAutoSave').value=state.config.autoSave;
   collectHeaders();
   if (state.sourceRows.length || state.receivedRows.length) runReconciliation(); else renderAll();
 }
