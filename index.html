@@ -1,426 +1,1147 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426">
-<title>CHILVA InvoiceFlow 8.0 | Intelligent AP Automation</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>CHILVA InvoiceFlow 9.0 | Intelligent AP Automation</title>
 <style>
-:root{--bg:#061222;--bg2:#091a2e;--panel:#0d2036;--panel2:#102943;--line:#1b3a56;--cyan:#27d7e8;--cyan2:#16a9c7;--blue:#4e8cff;--text:#eaf5ff;--muted:#91a9bf;--green:#35d49a;--amber:#ffbd59;--red:#ff6b7a;--shadow:0 18px 48px #0005;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#123b59 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#102c53 0,transparent 34%),linear-gradient(145deg,#050e1c,#07182a 55%,#061222);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border:1px solid #24435d;background:#07182bd9;backdrop-filter:blur(14px);border-radius:20px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:20}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 15px #27d7e855)}.brandname{font-weight:850;letter-spacing:.14em;font-size:17px}.brandname span{color:var(--cyan)}.tagline{font-size:10px;letter-spacing:.18em;color:#8ca9c2}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border:1px solid #28506b;border-radius:99px;padding:7px 11px;color:#b9d4e8;background:#0b2137;font-size:11px}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:6px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;margin-top:18px}.side{border:1px solid var(--line);background:linear-gradient(180deg,#0b2035ee,#08192aee);border-radius:20px;padding:14px;height:calc(100vh - 115px);min-height:620px;position:sticky;top:94px;overflow:auto}.sidehead{font-size:10px;color:#67869f;letter-spacing:.18em;padding:9px 10px}.nav{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;color:#a9bfd2;padding:10px;border-radius:11px;text-align:left;margin:2px 0;font-size:12px;transition:.18s}.nav:hover{background:#112d46;color:white}.nav.active{background:linear-gradient(100deg,#123d55,#12314a);border-color:#23637a;color:#eaffff;box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:19px;text-align:center;font-size:15px}.main{min-width:0}.hero{position:relative;overflow:hidden;border:1px solid #22516a;border-radius:22px;padding:26px;background:linear-gradient(115deg,#0d2c46ed,#0b1e36ed 58%,#0c3150ed);box-shadow:var(--shadow);min-height:180px}.hero:before{content:"";position:absolute;width:360px;height:360px;border:1px solid #2ad6e82b;border-radius:50%;right:6%;top:-190px;box-shadow:0 0 0 28px #27d7e808,0 0 0 65px #27d7e805}.hero:after{content:"";position:absolute;right:7%;bottom:-95px;width:300px;height:180px;background:linear-gradient(90deg,transparent,#1ecbe41a);transform:skew(-30deg);filter:blur(5px)}.hero>*{position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(24px,3vw,36px);line-height:1.12;margin:8px 0}.hero p{color:#a9c1d4;max-width:700px;margin:8px 0 15px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #2c536d;color:#d9f2ff;background:#102b43;padding:10px 14px;border-radius:11px;font-weight:700;font-size:12px}.btn:hover{filter:brightness(1.16);transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#16a8c2,#277be1);border-color:#38d5e8;color:white;box-shadow:0 7px 22px #12bcd533}.btn.ghost{background:#0a1c2d}.btn.danger{border-color:#7e3949;color:#ffabb4;background:#381d2a}.btn.small{padding:7px 10px;font-size:11px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.stat,.card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102943ee,#0a1c30ee);box-shadow:0 10px 28px #0002}.stat{padding:15px}.statlabel{font-size:10px;color:#8ea9bf;letter-spacing:.1em;text-transform:uppercase}.statvalue{font-size:26px;font-weight:850;margin:5px 0 0;letter-spacing:-.04em}.statfoot{font-size:10px;color:#6f8ba4}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{padding:17px;margin-bottom:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.card h2,.card h3{margin:0;font-size:15px}.sub{font-size:11px;color:var(--muted)}.bar{height:8px;background:#1b354c;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan2),var(--blue));border-radius:99px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.flowstep{background:#0a1c2d;border:1px solid #1c3b54;padding:11px;border-radius:12px;min-height:75px}.flowstep b{display:block;font-size:11px}.flowstep small{font-size:10px;color:#7e9ab1}.flowstep .n{color:var(--cyan);font-weight:900;font-size:10px}.tablewrap{overflow:auto;border:1px solid #1b3a53;border-radius:13px}table{border-collapse:collapse;width:100%;min-width:650px;font-size:11px}th{background:#102b43;color:#9fc0d6;text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase}th,td{padding:11px 12px;border-bottom:1px solid #1b344a;white-space:nowrap}td{color:#d4e5f2}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff06}.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.04em;border:1px solid #31516a;background:#152e44;color:#c2d8e9}.badge.good{color:#75efbf;border-color:#236b57;background:#10352f}.badge.warn{color:#ffd18b;border-color:#795a2c;background:#382c1b}.badge.bad{color:#ff9eaa;border-color:#753b4a;background:#3a202b}.badge.info{color:#8eeeff;border-color:#276477;background:#10313d}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;color:#91abc0}.field input,.field select,.field textarea,select,input,textarea{background:#071a2b;color:#e7f5ff;border:1px solid #294960;border-radius:9px;padding:10px;min-width:0}.field textarea{min-height:85px}.field input:focus,.field select:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}.hidden{display:none!important}.page{display:none}.page.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}.notice{padding:11px 13px;border:1px solid #27506a;border-radius:12px;background:#0b273b;color:#a9c8dc;font-size:11px;margin:10px 0}.notice.warn{border-color:#71552c;background:#302719;color:#ffd99b}.notice.good{border-color:#236b57;background:#10332d;color:#8ef0c5}.kpi{font-size:22px;font-weight:850}.spark{height:95px;display:flex;align-items:end;gap:7px;padding:8px 2px}.spark i{display:block;flex:1;background:linear-gradient(180deg,#2bd6e8,#2769bd);border-radius:5px 5px 1px 1px;min-height:9px;opacity:.85}.log{font:10px/1.6 ui-monospace,monospace;color:#9cb7ca;background:#061523;border:1px solid #1b3b53;padding:12px;border-radius:12px;max-height:220px;overflow:auto;white-space:pre-wrap}.footer{text-align:center;color:#607f98;font-size:10px;padding:18px}.mobilehead{display:none}.empty{text-align:center;padding:25px;color:#7e9bb1}.checkrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1a344a;font-size:11px}.checkrow:last-child{border:0}.switch{accent-color:var(--cyan)}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.side{height:auto;min-height:0;position:relative;top:auto;display:flex;overflow:auto;gap:5px;padding:8px}.sidehead{display:none}.nav{white-space:nowrap;width:auto;flex:none;padding:9px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.shell{padding:9px}.top{padding:10px;border-radius:14px;top:5px}.logo{width:39px;height:39px}.brandname{font-size:14px}.tagline{font-size:8px}.topright .pill{display:none}.hero{padding:19px;min-height:0}.hero:before{right:-200px}.stats{gap:8px}.stat{padding:11px}.statvalue{font-size:21px}.card{padding:13px}.formgrid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(2,1fr)}.nav{font-size:10px}.nav .ico{display:none}}
-</style><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script></head>
-<body><div class="shell">
-<header class="top"><div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="CHILVA logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42f0e5"/><stop offset="1" stop-color="#4387ff"/></linearGradient></defs><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#0b263d" stroke="url(#lg)" stroke-width="2.5"/><path d="M43 20a18 18 0 1 0 0 24l-7-6a9 9 0 1 1 0-12Z" fill="url(#lg)"/><path d="M38 29h13v6H38z" fill="#dffcff"/></svg><div><div class="brandname">CHILVA<span>®</span> INVOICEFLOW</div><div class="tagline">INTELLIGENT AP AUTOMATION</div></div></div><div class="topright"><span class="pill"><i class="statusdot"></i><span id="healthText">SYSTEM ONLINE</span></span><select id="role" aria-label="Demo role"><option>ADMIN</option><option>AP_CLERK</option><option>AP_APPROVER</option><option>AP_POSTER</option><option>AUDITOR</option></select><button class="btn small ghost" onclick="resetDemo()">Reset Demo</button></div></header>
-<div class="layout"><aside class="side"><div class="sidehead">WORKSPACE</div>
-<button class="nav active" data-page="dashboard"><span class="ico">⌂</span>Control Tower</button><button class="nav" data-page="import"><span class="ico">⇧</span>Import & Documents</button><button class="nav" data-page="invoices"><span class="ico">▤</span>Invoice Register</button><button class="nav" data-page="matching"><span class="ico">⇄</span>Smart Matching</button><button class="nav" data-page="po"><span class="ico">▣</span>Purchase Orders</button><button class="nav" data-page="grn"><span class="ico">✓</span>GRN & Inspection</button><button class="nav" data-page="vendors"><span class="ico">♙</span>Vendor Master</button><button class="nav" data-page="approval"><span class="ico">◎</span>Approvals</button><button class="nav" data-page="payments"><span class="ico">₹</span>Payments</button><button class="nav" data-page="ledger"><span class="ico">▥</span>Finance Ledger</button><button class="nav" data-page="risk"><span class="ico">⚑</span>Risk & Tax</button><button class="nav" data-page="reports"><span class="ico">▥</span>Reports & Exports</button><button class="nav" data-page="audit"><span class="ico">◷</span>Audit Trail</button><button class="nav" data-page="security"><span class="ico">◇</span>Security</button><button class="nav" data-page="erp"><span class="ico">▦</span>ERP Blueprint</button><button class="nav" data-page="licence"><span class="ico">ⓘ</span>Licence</button><button class="nav" data-page="qa"><span class="ico">⚙</span>QA Automation</button><button class="nav" data-page="backup"><span class="ico">⤓</span>Backup & Settings</button></aside>
-<main class="main">
-<section class="page active" id="page-dashboard"><div class="hero"><div class="eyebrow">CHILVA TECHNOLOGIES · BUILD 8.0</div><h1>Executive AP Control Tower</h1><p>One connected workflow for invoice intake, intelligent matching, exception control, approvals, posting and payment visibility.</p><div class="actions"><button class="btn primary" onclick="runAll()">▶ Run All Checks</button><button class="btn" onclick="loadDemo()">＋ Load Demo Data</button><button class="btn ghost" onclick="go('import')">⇧ Import Invoices</button></div></div>
-<div class="stats"><div class="stat"><div class="statlabel">Invoice source rows</div><div class="statvalue" id="sRows">0</div><div class="statfoot">Includes retained duplicate rows</div></div><div class="stat"><div class="statlabel">Matched invoices</div><div class="statvalue" id="sMatched">0</div><div class="statfoot">Passed selected evidence checks</div></div><div class="stat"><div class="statlabel">Exceptions / duplicates</div><div class="statvalue" id="sExceptions">0</div><div class="statfoot">Require review before approval</div></div><div class="stat"><div class="statlabel">Net posted amount</div><div class="statvalue" id="sPosted">₹0</div><div class="statfoot">Local demo ledger amount</div></div></div>
-<div class="grid2"><div class="card"><div class="cardhead"><div><h2>Automated process pipeline</h2><div class="sub">Progress updates as workflow actions complete</div></div><span class="badge info" id="pipelineState">READY</span></div><div class="flow"><div class="flowstep"><span class="n">01 · INTAKE</span><b>Import</b><small id="pImport">Awaiting source</small></div><div class="flowstep"><span class="n">02 · VALIDATE</span><b>Data checks</b><small id="pValidate">Not run</small></div><div class="flowstep"><span class="n">03 · MATCH</span><b>PO / GRN</b><small id="pMatch">Not run</small></div><div class="flowstep"><span class="n">04 · CONTROL</span><b>Approval</b><small id="pApprove">Queue pending</small></div><div class="flowstep"><span class="n">05 · SETTLE</span><b>Post / Pay</b><small id="pPay">No activity</small></div></div><div class="notice" id="systemNotice">Demo workspace ready. Load demo data or import your own invoice file to begin.</div></div>
-<div class="card"><div class="cardhead"><div><h2>Automation health</h2><div class="sub">Local browser runtime checks</div></div><span class="badge good">ONLINE</span></div><div class="spark" aria-label="Illustrative activity bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:86%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:66%"></i><i style="height:82%"></i></div><div class="checkrow"><span>Browser storage</span><b class="goodtxt">Available</b></div><div class="checkrow"><span>Workflow engine</span><b class="goodtxt">Ready</b></div><div class="checkrow"><span>External ERP connection</span><b class="muted">Not configured</b></div></div></div>
-<div class="card"><div class="cardhead"><div><h2>Live invoice control register</h2><div class="sub">Latest source records and current status</div></div><button class="btn small" onclick="go('invoices')">View all →</button></div><div id="dashTable"></div></div>
-</section>
-<section class="page" id="page-import"><div class="card"><div class="cardhead"><div><h2>Import & Documents</h2><div class="sub">CSV / JSON / XLSX / XLS invoice intake · local browser processing</div></div><span class="badge info">SOURCE PRESERVATION</span></div><div class="notice">Supported columns: invoiceId, vendor, po, qty, amount, currency, invoiceDate, ref. CSV and JSON work locally; XLSX and XLS use the SheetJS CDN and require internet access. Spreadsheet/PDF extraction is not enabled in this build.</div><div class="formgrid"><div class="field"><label>Choose invoice file</label><input type="file" id="fileInput" accept=".csv,.json,.xlsx,.xls,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></div><div class="field"><label>Or paste CSV / JSON</label><textarea id="pasteData" placeholder="invoiceId,vendor,po,qty,amount,currency\nINV-100,Vendor A,PO-1001,10,5000,INR"></textarea></div><div class="field"><label>Import action</label><div class="row"><button class="btn primary" onclick="importFile()">Import file</button><button class="btn" onclick="importPaste()">Import pasted data</button></div></div></div><div id="importResult" class="notice">No import performed yet.</div></div><div class="card"><h3>Import validation rules</h3><div class="grid3"><div class="notice">Required invoice ID, vendor, PO, quantity and amount.</div><div class="notice">Duplicate invoice IDs or duplicate reference rows are retained and flagged.</div><div class="notice">Unknown PO, currency mismatch and quantity overbilling are exceptions.</div></div></div></section>
-<section class="page" id="page-invoices"><div class="card"><div class="cardhead"><div><h2>Invoice Register</h2><div class="sub">Original source rows are preserved, including duplicates</div></div><button class="btn small" onclick="exportInvoices()">Export CSV</button></div><div id="invoiceTable"></div></div></section>
-<section class="page" id="page-matching"><div class="card"><div class="cardhead"><div><h2>Smart 2 / 3 / 4-Way Matching</h2><span class="badge info" id="matchRunBadge">NOT RUN</span></div><div class="row"><select id="matchMode"><option value="2">2-Way · PO + Invoice</option><option value="3">3-Way · + GRN</option><option value="4" selected>4-Way · + Inspection</option></select><button class="btn primary" onclick="runMatching()">Run Matching</button></div></div><div class="notice">Matching checks PO/vendor/currency, cumulative billed quantity, GRN receipt quantity and accepted inspection quantity. This is deterministic demo logic, not AI or external ERP verification.</div><div id="matchingTable"></div></div></section>
-<section class="page" id="page-po"><div class="card"><div class="cardhead"><div><h2>Purchase Orders</h2><div class="sub">Cumulative billing and remaining quantity</div></div><button class="btn small" onclick="addPO()">＋ Add PO</button></div><div id="poTable"></div></div></section>
-<section class="page" id="page-grn"><div class="card"><div class="cardhead"><div><h2>GRN & Inspection Evidence</h2><div class="sub">Received and accepted quantities against each PO</div></div><button class="btn small" onclick="addGRN()">＋ Update evidence</button></div><div id="grnTable"></div></div></section>
-<section class="page" id="page-vendors"><div class="card"><div class="cardhead"><div><h2>Vendor Master</h2><div class="sub">Demo vendor directory and tax identifiers</div></div></div><div id="vendorTable"></div></div></section>
-<section class="page" id="page-approval"><div class="card"><div class="cardhead"><div><h2>Maker / Checker / Poster Workflow</h2><span class="badge warn">UI ROLE SIMULATION</span></div><select id="approvalRole" onchange="document.getElementById('role').value=this.value;render()"><option>ADMIN</option><option>AP_CLERK</option><option>AP_APPROVER</option><option>AP_POSTER</option><option>AUDITOR</option></select></div><div class="notice warn">Client-side role simulation only. It is not secure authorization. Production permissions must be enforced on a server.</div><div id="approvalTable"></div></div></section>
-<section class="page" id="page-payments"><div class="card"><div class="cardhead"><div><h2>Payment Tracking</h2><div class="sub">Partial and full settlement · overpayment guard</div></div></div><div class="formgrid"><div class="field"><label>Invoice ID</label><select id="payInvoice"></select></div><div class="field"><label>Payment amount</label><input id="payAmount" type="number" min="0.01" step="0.01" placeholder="10000"></div><div class="field"><label>Reference</label><input id="payRef" placeholder="BANK-REF-001"></div></div><div class="row" style="margin-top:12px"><button class="btn primary" onclick="recordPayment()">Record payment</button><span id="paymentMsg" class="sub"></span></div></div><div class="card"><div class="cardhead"><h3>Invoice settlement status</h3></div><div id="paymentTable"></div></div></section>
-<section class="page" id="page-ledger"><div class="card"><div class="cardhead"><div><h2>Double-Entry Finance Ledger</h2><div class="sub">Posted invoice journals and payment records</div></div><span id="ledgerBalance" class="badge good">BALANCED</span></div><div class="stats" style="margin:0 0 14px"><div class="stat"><div class="statlabel">Debits</div><div class="statvalue" id="debits">₹0</div></div><div class="stat"><div class="statlabel">Credits</div><div class="statvalue" id="credits">₹0</div></div><div class="stat"><div class="statlabel">Difference</div><div class="statvalue" id="difference">₹0</div></div><div class="stat"><div class="statlabel">Journal lines</div><div class="statvalue" id="journalCount">0</div></div></div><div id="ledgerTable"></div></div></section>
-<section class="page" id="page-risk"><div class="card"><h2>Risk & Tax Controls</h2><div class="notice">Format checks only. No GST portal lookup, sanctions screening, bank validation or live tax verification is performed.</div><div id="riskTable"></div></div></section>
-<section class="page" id="page-reports"><div class="card"><div class="cardhead"><div><h2>Reports & Exports</h2><div class="sub">Download current local demo data</div></div></div><div class="grid3"><button class="btn" onclick="exportInvoices()">Export invoice CSV</button><button class="btn" onclick="exportPayments()">Export payments CSV</button><button class="btn" onclick="exportLedger()">Export ledger CSV</button><button class="btn" onclick="exportPO()">PO cumulative report</button><button class="btn" onclick="backup()">Download JSON backup</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div><div class="notice">Exports contain the local demo data currently stored in this browser. Verify before using for accounting decisions.</div></div></section>
-<section class="page" id="page-audit"><div class="card"><div class="cardhead"><div><h2>Audit Trail</h2><div class="sub">Local event history · not tamper-proof</div></div><button class="btn small" onclick="exportAudit()">Export audit CSV</button></div><div id="auditTable"></div></div></section>
-<section class="page" id="page-security"><div class="card"><h2>Security & Governance</h2><div class="notice warn">This single-file browser demo is not production-secure. Browser storage can be edited or cleared by the user.</div><div class="checkrow"><span>Server-side authentication / MFA</span><b class="badge warn">NOT IMPLEMENTED</b></div><div class="checkrow"><span>Server-side RBAC / maker-checker enforcement</span><b class="badge warn">NOT IMPLEMENTED</b></div><div class="checkrow"><span>Encrypted server document vault</span><b class="badge warn">NOT IMPLEMENTED</b></div><div class="checkrow"><span>Immutable audit trail</span><b class="badge warn">NOT IMPLEMENTED</b></div><div class="checkrow"><span>Local browser persistence</span><b class="badge good">AVAILABLE</b></div><div class="checkrow"><span>Source-row retention in local register/export</span><b class="badge good">AVAILABLE</b></div></div></section>
-<section class="page" id="page-erp"><div class="card"><h2>ERP Blueprint</h2><p class="sub">Integration architecture proposal only. No live ERP connection is configured.</p><div class="flow"><div class="flowstep"><span class="n">SOURCE</span><b>ERP / Email / Upload</b><small>Future connectors</small></div><div class="flowstep"><span class="n">INGEST</span><b>API Gateway</b><small>Authentication + queue</small></div><div class="flowstep"><span class="n">PROCESS</span><b>AP Engine</b><small>Validation + matching</small></div><div class="flowstep"><span class="n">CONTROL</span><b>Workflow Service</b><small>Server-side approvals</small></div><div class="flowstep"><span class="n">OUTPUT</span><b>ERP / Bank</b><small>Authorized posting</small></div></div></div></section>
-<section class="page" id="page-licence"><div class="card"><h2>Licence & Product Status</h2><div class="badge info">DEMO BUILD 8.0</div><p>CHILVA InvoiceFlow is a CHILVA Technologies product concept. This page is a local browser demonstration and is not a production AP platform or a licensed accounting system.</p><p class="sub">Product ownership, commercial licence, service levels and data processing terms must be documented separately before commercial deployment.</p></div></section>
-<section class="page" id="page-qa"><div class="card"><div class="cardhead"><div><h2>QA Automation Centre</h2><div class="sub">Repeatable checks against current local demo data</div></div><button class="btn primary" onclick="runQA()">Run QA Tests</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="statlabel">Passed</div><div class="statvalue" id="qaPass">—</div></div><div class="stat"><div class="statlabel">Failed</div><div class="statvalue" id="qaFail">—</div></div><div class="stat"><div class="statlabel">Not run</div><div class="statvalue" id="qaStatus">—</div></div><div class="stat"><div class="statlabel">Last run</div><div class="statvalue" style="font-size:15px" id="qaTime">—</div></div></div><div id="qaTable" class="notice">QA has not been run in this session.</div></div></section>
-<section class="page" id="page-backup"><div class="card"><h2>Backup & Settings</h2><div class="notice">All records are stored in this browser's localStorage. Clearing browser data may erase them. Download a backup regularly.</div><div class="row"><button class="btn primary" onclick="backup()">Download backup JSON</button><label class="btn" for="restoreFile">Restore JSON backup</label><input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"><button class="btn danger" onclick="resetDemo()">Reset all demo data</button></div><div id="backupMsg" class="sub" style="margin-top:12px"></div></div></section>
-<div class="footer">CHILVA TECHNOLOGIES · INVOICEFLOW 8.0 · LOCAL BROWSER DEMONSTRATION · NOT FOR PRODUCTION ACCOUNTING</div>
-</main></div></div>
-<script>
-'use strict';
-const KEY='chilva_invoiceflow_8_0';
-const seed=()=>({version:'8.0',mode:'4',pos:[{id:'PO-1001',vendor:'Apex Industrial Supplies',qty:100,amount:100000,currency:'INR'},{id:'PO-2002',vendor:'Kaveri Precision Works',qty:25,amount:62500,currency:'INR'}],grn:[{po:'PO-1001',received:100,accepted:100},{po:'PO-2002',received:8,accepted:8}],vendors:[{name:'Apex Industrial Supplies',gstin:'29ABCDE1234F1Z5',currency:'INR'},{name:'Kaveri Precision Works',gstin:'29ABCDE1234F1Z5',currency:'INR'}],invoices:[{id:'INV-060',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:60,amount:60000,currency:'INR',ref:'APEX-060',status:'MATCHED',approval:'APPROVED',posted:true,duplicate:false,paid:60000},{id:'INV-040',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:40,amount:40000,currency:'INR',ref:'APEX-040',status:'MATCHED',approval:'PENDING',posted:false,duplicate:false,paid:0},{id:'INV-040-DUP',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:40,amount:40000,currency:'INR',ref:'APEX-040',status:'DUPLICATE',approval:'BLOCKED',posted:false,duplicate:true,paid:0},{id:'INV-202-GRN',vendor:'Kaveri Precision Works',po:'PO-2002',qty:10,amount:25000,currency:'INR',ref:'KPW-202',status:'NOT_VERIFIED',approval:'PENDING',posted:false,duplicate:false,paid:0}],payments:[{invoice:'INV-060',amount:60000,ref:'DEMO-SETTLED',date:new Date().toISOString()}],ledger:[{id:'JE-1',ref:'INV-060',account:'Inventory / COGS',debit:60000,credit:0,type:'POST'},{id:'JE-2',ref:'INV-060',account:'Accounts Payable',debit:0,credit:60000,type:'POST'}],audit:[],qa:[]});
-let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()} if(!S.invoices)S=seed();
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}function log(action,detail=''){S.audit.unshift({time:new Date().toISOString(),role:$('role')?.value||'ADMIN',action,detail});save()}
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
-document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$('role').addEventListener('change',()=>{if($('approvalRole'))$('approvalRole').value=$('role').value;log('ROLE_CHANGED',$('role').value);render()});
-function loadDemo(){S=seed();log('DEMO_DATA_LOADED','Default AP scenario');runMatching(false);save();render();$('systemNotice').textContent='Demo data loaded. Matching has been run automatically. Review exceptions and approvals.'}
-function resetDemo(){if(!confirm('Reset all local InvoiceFlow demo data? Download a backup first if needed.'))return;S=seed();log('DEMO_RESET');save();render();go('dashboard')}
-function po(id){return S.pos.find(x=>x.id===id)}function evidence(id){return S.grn.find(x=>x.po===id)||{received:0,accepted:0}}
-function duplicate(i){return !!i.duplicate}
-function billed(poId,exclude){return S.invoices.filter(i=>i.po===poId&&i.id!==exclude&&!duplicate(i)).reduce((a,i)=>a+Number(i.qty||0),0)}
-function matchOne(i,mode){if(duplicate(i))return ['DUPLICATE','Duplicate source row retained'];let p=po(i.po);if(!p)return ['NOT_VERIFIED','Unknown PO'];if(p.vendor!==i.vendor)return ['NOT_VERIFIED','Vendor mismatch'];if(p.currency!==i.currency)return ['NOT_VERIFIED','Currency mismatch'];if(billed(i.po,i.id)+Number(i.qty)>p.qty)return ['NOT_VERIFIED','Cumulative PO quantity exceeded'];if(Number(i.amount)>Number(p.amount))return ['NOT_VERIFIED','Invoice amount exceeds PO amount'];if(mode>=3&&evidence(i.po).received<billed(i.po,i.id)+Number(i.qty))return ['NOT_VERIFIED','GRN quantity is insufficient'];if(mode>=4&&evidence(i.po).accepted<billed(i.po,i.id)+Number(i.qty))return ['NOT_VERIFIED','Accepted inspection quantity is insufficient'];return ['MATCHED','Evidence passed']}
-function runMatching(write=true){let mode=Number($('matchMode')?.value||S.mode||4);S.mode=String(mode);S.invoices.forEach(i=>{let r=matchOne(i,mode);i.status=r[0];i.reason=r[1];if(i.status==='DUPLICATE')i.approval='BLOCKED'});S.lastMatch=new Date().toISOString();if(write)log('MATCHING_RUN',mode+'-way');save();render();return true}
-function runAll(){if(!S.invoices.length)loadDemo();$('pipelineState').textContent='PROCESSING';$('pImport').textContent=S.invoices.length+' source rows';$('pValidate').textContent='Completed';runMatching(false);$('pMatch').textContent='Matching completed';$('pApprove').textContent=S.invoices.filter(i=>i.status==='MATCHED'&&i.approval==='PENDING').length+' awaiting review';$('pPay').textContent=S.invoices.filter(i=>i.posted).length+' posted';$('systemNotice').textContent='Automated checks completed. Exceptions remain blocked; eligible invoices are available for approval.';$('pipelineState').textContent='CHECKS COMPLETE';log('RUN_ALL_CHECKS','Validation and '+S.mode+'-way matching');save();render()}
-function fmtBadge(v){let c=['MATCHED','APPROVED','PAID','POSTED','PASS','BALANCED'].includes(v)?'good':['DUPLICATE','BLOCKED','NOT_VERIFIED','VARIANCE','FAIL'].includes(v)?'bad':['PENDING','PARTIAL','OPEN'].includes(v)?'warn':'info';return `<span class="badge ${c}">${esc(v)}</span>`}
-function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="empty">No records available</td></tr>`}</tbody></table></div>`}
-function invoiceRows(){return S.invoices.map(i=>[`<b>${esc(i.id)}</b>`,esc(i.vendor),esc(i.po),i.qty,money(i.amount),fmtBadge(i.status),fmtBadge(i.approval),i.posted?fmtBadge('POSTED'):fmtBadge('NOT POSTED')])}
-function render(){let matched=S.invoices.filter(i=>i.status==='MATCHED').length,exc=S.invoices.filter(i=>['DUPLICATE','NOT_VERIFIED','VARIANCE'].includes(i.status)).length,posted=S.invoices.filter(i=>i.posted).reduce((a,i)=>a+i.amount,0);$('sRows').textContent=S.invoices.length;$('sMatched').textContent=matched;$('sExceptions').textContent=exc;$('sPosted').textContent=money(posted);$('dashTable').innerHTML=table(['Invoice','Vendor','PO','Qty','Amount','Status'],S.invoices.slice(0,6).map(i=>[esc(i.id),esc(i.vendor),esc(i.po),i.qty,money(i.amount),fmtBadge(i.status)]));$('invoiceTable').innerHTML=table(['Invoice','Vendor','PO','Qty','Amount','Match','Approval','Posting'],invoiceRows());$('matchingTable').innerHTML=table(['Invoice','PO','Qty','GRN','Accepted','Result','Reason'],S.invoices.map(i=>{let e=evidence(i.po);return [esc(i.id),esc(i.po),i.qty,e.received,e.accepted,fmtBadge(i.status),esc(i.reason||'Run matching')]}));$('matchRunBadge').textContent=S.lastMatch?'LAST RUN '+new Date(S.lastMatch).toLocaleTimeString():'NOT RUN';$('poTable').innerHTML=table(['PO','Vendor','Ordered qty','Billed qty','Remaining','Amount','Status'],S.pos.map(p=>{let b=billed(p.id);return [esc(p.id),esc(p.vendor),p.qty,b,Math.max(0,p.qty-b),money(p.amount),fmtBadge(b>=p.qty?'CLOSED':'OPEN')]}));$('grnTable').innerHTML=table(['PO','Received qty','Accepted inspection qty','Variance vs billed'],S.pos.map(p=>{let e=evidence(p.id),b=billed(p.id);return [esc(p.id),e.received,e.accepted,Math.max(0,b-e.accepted)]}));$('vendorTable').innerHTML=table(['Vendor','GSTIN (demo)','Currency','PO count'],S.vendors.map(v=>[esc(v.name),esc(v.gstin),v.currency,S.pos.filter(p=>p.vendor===v.name).length]));$('approvalTable').innerHTML=table(['Invoice','Match','Approval','Posted','Action'],S.invoices.map(i=>[esc(i.id),fmtBadge(i.status),fmtBadge(i.approval),fmtBadge(i.posted?'YES':'NO'),i.duplicate?fmtBadge('DUPLICATE BLOCKED'):i.status!=='MATCHED'?'<span class="muted">Resolve exception</span>':i.approval==='PENDING'?`<button class="btn small" onclick="approve('${esc(i.id)}')">Approve</button>`:i.approval==='APPROVED'&&!i.posted?`<button class="btn small primary" onclick="postInvoice('${esc(i.id)}')">Post</button>`:i.posted?fmtBadge('POSTED'):'—']));
-let payable=S.invoices.filter(i=>i.posted&&!i.duplicate);$('payInvoice').innerHTML=payable.map(i=>`<option value="${esc(i.id)}">${esc(i.id)} · ${money(i.amount-i.paid)}</option>`).join('');$('paymentTable').innerHTML=table(['Invoice','Gross','Paid','Balance','Status'],payable.map(i=>{let bal=Math.max(0,i.amount-i.paid),st=bal===0?'PAID':i.paid>0?'PARTIAL':'OPEN';return [esc(i.id),money(i.amount),money(i.paid),money(bal),fmtBadge(st)]}));let d=S.ledger.reduce((a,x)=>a+x.debit,0),c=S.ledger.reduce((a,x)=>a+x.credit,0);$('debits').textContent=money(d);$('credits').textContent=money(c);$('difference').textContent=money(Math.abs(d-c));$('journalCount').textContent=S.ledger.length;$('ledgerBalance').textContent=Math.abs(d-c)<.005?'BALANCED':'OUT OF BALANCE';$('ledgerBalance').className='badge '+(Math.abs(d-c)<.005?'good':'bad');$('ledgerTable').innerHTML=table(['Journal','Reference','Account','Debit','Credit','Type'],S.ledger.map(x=>[esc(x.id),esc(x.ref),esc(x.account),money(x.debit),money(x.credit),esc(x.type)]));$('riskTable').innerHTML=table(['Invoice','Vendor','GSTIN format','Risk result'],S.invoices.map(i=>{let v=S.vendors.find(x=>x.name===i.vendor),ok=v&&/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v.gstin);return [esc(i.id),esc(i.vendor),fmtBadge(ok?'FORMAT OK':'CHECK'),fmtBadge(i.status==='MATCHED'?'NO MATCH EXCEPTION':'REVIEW REQUIRED')]}));$('auditTable').innerHTML=table(['Time','Role','Action','Details'],S.audit.map(a=>[esc(new Date(a.time).toLocaleString()),esc(a.role),esc(a.action),esc(a.detail)]));$('approvalRole').value=$('role').value;renderQAState()}
-function approve(id){let i=S.invoices.find(x=>x.id===id);if(!i||i.status!=='MATCHED'||duplicate(i)||i.approval==='BLOCKED')return alert('Approval blocked: resolve matching or duplicate exception.');if(!['ADMIN','AP_APPROVER'].includes($('role').value))return alert('Select AP_APPROVER role.');i.approval='APPROVED';log('INVOICE_APPROVED',id);save();render()}
-function postInvoice(id){let i=S.invoices.find(x=>x.id===id);if(!i||i.approval!=='APPROVED'||i.status!=='MATCHED'||duplicate(i)||i.posted)return alert('Posting blocked: invoice must be matched, approved and not previously posted.');if(!['ADMIN','AP_POSTER'].includes($('role').value))return alert('Select AP_POSTER role.');i.posted=true;let n=S.ledger.length/2+1;S.ledger.push({id:'JE-'+(S.ledger.length+1),ref:id,account:'Inventory / Expense',debit:i.amount,credit:0,type:'POST'},{id:'JE-'+(S.ledger.length+2),ref:id,account:'Accounts Payable',debit:0,credit:i.amount,type:'POST'});log('INVOICE_POSTED',id);save();render()}
-function canAcceptPayment(i,amt){return !!i&&i.posted&&i.approval==='APPROVED'&&Number.isFinite(amt)&&amt>0&&amt<=i.amount-i.paid+.001}
-function recordPayment(){let id=$('payInvoice').value,i=S.invoices.find(x=>x.id===id),amt=Number($('payAmount').value),ref=$('payRef').value.trim();if(!i||!ref||!canAcceptPayment(i,amt))return $('paymentMsg').textContent='Invalid: check invoice eligibility, amount and reference. Outstanding balance: '+money(i?i.amount-i.paid:0);let bal=i.amount-i.paid;i.paid+=amt;S.payments.push({invoice:id,amount:amt,ref,date:new Date().toISOString()});S.ledger.push({id:'JE-'+(S.ledger.length+1),ref,account:'Accounts Payable',debit:amt,credit:0,type:'PAYMENT'},{id:'JE-'+(S.ledger.length+2),ref,account:'Bank',debit:0,credit:amt,type:'PAYMENT'});log('PAYMENT_RECORDED',id+' '+money(amt));save();$('paymentMsg').textContent='Payment recorded. Remaining balance: '+money(i.amount-i.paid);$('payAmount').value='';$('payRef').value='';render()}
-function addPO(){let id=prompt('PO ID');if(!id)return;let vendor=prompt('Vendor name');let qty=Number(prompt('Ordered quantity'));let amount=Number(prompt('PO amount'));if(!vendor||qty<=0||amount<=0)return alert('Invalid PO details');S.pos.push({id,vendor,qty,amount,currency:'INR'});if(!S.vendors.some(v=>v.name===vendor))S.vendors.push({name:vendor,gstin:'',currency:'INR'});log('PO_CREATED',id);save();render()}
-function addGRN(){let id=prompt('PO ID');if(!po(id))return alert('Unknown PO');let received=Number(prompt('Received quantity'));let accepted=Number(prompt('Accepted inspection quantity'));if(received<0||accepted<0||accepted>received)return alert('Invalid quantities');let e=evidence(id);e.received=received;e.accepted=accepted;if(!S.grn.includes(e))S.grn.push({po:id,received,accepted});log('GRN_UPDATED',id);save();render()}
-function normalize(o){return {id:String(o.invoiceId??o.id??o.invoice??'').trim(),vendor:String(o.vendor??o.vendorName??'').trim(),po:String(o.po??o.poNumber??'').trim(),qty:Number(o.qty??o.quantity),amount:Number(o.amount??o.total),currency:String(o.currency||'INR').toUpperCase(),ref:String(o.ref??o.reference??o.invoiceId??o.id??'').trim(),status:'PENDING',approval:'PENDING',posted:false,duplicate:false,paid:0}}
-function importObjects(arr){let added=0;for(let raw of arr){let i=normalize(raw);if(!i.id||!i.vendor||!i.po||!Number.isFinite(i.qty)||i.qty<=0||!Number.isFinite(i.amount)||i.amount<=0)continue;if(S.invoices.some(x=>x.id===i.id||x.ref===i.ref)){i.duplicate=true;i.status='DUPLICATE';i.approval='BLOCKED'}S.invoices.push(i);added++}log('INVOICES_IMPORTED',added+' source rows');runMatching(false);save();render();$('importResult').textContent=added+' source rows imported. Matching automatically rerun. Invalid rows were skipped.'}
-function parseCSV(t){let rows=[],row=[],v='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'&&q&&t[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x.trim()))rows.push(row);let h=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])))}
-function importPaste(){let t=$('pasteData').value.trim();if(!t)return alert('Paste CSV or JSON first');try{let a=t.startsWith('[')?JSON.parse(t):parseCSV(t);importObjects(a)}catch(e){$('importResult').textContent='Import failed: '+e.message}}
-function importFile(){let f=$('fileInput').files[0];if(!f)return alert('Choose a CSV, JSON, XLSX or XLS file');let ext=f.name.toLowerCase().split('.').pop(),r=new FileReader();r.onload=()=>{try{let a;if(ext==='json')a=JSON.parse(r.result);else if(ext==='xlsx'||ext==='xls'){if(!window.XLSX)throw Error('Spreadsheet engine unavailable. Check internet and reload.');let wb=XLSX.read(r.result,{type:'array'});a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}else a=parseCSV(r.result);if(!Array.isArray(a))throw Error('File must contain rows');importObjects(a)}catch(e){$('importResult').textContent='Import failed: '+e.message}};if(ext==='xlsx'||ext==='xls')r.readAsArrayBuffer(f);else r.readAsText(f)}
-function csv(name,heads,rows){let q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let text=[heads,...rows].map(r=>r.map(q).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function exportInvoices(){csv('chilva-invoices.csv',['Invoice','Vendor','PO','Qty','Amount','Currency','Reference','Match','Approval','Posted','Duplicate'],S.invoices.map(i=>[i.id,i.vendor,i.po,i.qty,i.amount,i.currency,i.ref,i.status,i.approval,i.posted,i.duplicate]))}function exportPayments(){csv('chilva-payments.csv',['Invoice','Amount','Reference','Date'],S.payments.map(x=>[x.invoice,x.amount,x.ref,x.date]))}function exportLedger(){csv('chilva-ledger.csv',['Journal','Reference','Account','Debit','Credit','Type'],S.ledger.map(x=>[x.id,x.ref,x.account,x.debit,x.credit,x.type]))}function exportPO(){csv('chilva-po-report.csv',['PO','Vendor','Ordered','Billed','Remaining','Amount'],S.pos.map(p=>[p.id,p.vendor,p.qty,billed(p.id),Math.max(0,p.qty-billed(p.id)),p.amount]))}function exportAudit(){csv('chilva-audit.csv',['Time','Role','Action','Details'],S.audit.map(a=>[a.time,a.role,a.action,a.detail]))}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='chilva-invoiceflow-8-backup.json';a.click();URL.revokeObjectURL(a.href);$('backupMsg').textContent='Backup downloaded.'}function restoreBackup(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.invoices)||!Array.isArray(x.pos))throw Error('Invalid backup format');S=x;log('BACKUP_RESTORED');save();render();$('backupMsg').textContent='Backup restored.'}catch(e){$('backupMsg').textContent='Restore failed: '+e.message}};r.readAsText(f)}
-function runQA(){let tests=[];const test=(name,fn)=>{let ok=false,detail='';try{let x=fn();ok=!!x;detail=ok?'Condition satisfied':'Condition failed'}catch(e){detail=e.message}tests.push({name,ok,detail})};let p=po('PO-1001'),inv=S.invoices.filter(i=>i.po==='PO-1001'&&!duplicate(i));test('PO-1001 ordered quantity is 100',()=>p&&p.qty===100);test('60 + 40 cumulative billing equals 100',()=>inv.reduce((a,i)=>a+i.qty,0)===100);test('PO-1001 remaining quantity is zero',()=>p&&p.qty-billed('PO-1001')===0);test('Duplicate source row retained',()=>S.invoices.some(i=>i.id==='INV-040-DUP'&&duplicate(i)));test('Duplicate blocked from approval',()=>S.invoices.filter(duplicate).every(i=>i.approval==='BLOCKED'));test('Invoice export includes all source rows',()=>S.invoices.length>=4);test('Unknown PO cannot match',()=>matchOne({id:'X',vendor:'X',po:'MISSING',qty:1,amount:1,currency:'INR'},2)[0]==='NOT_VERIFIED');test('GRN variance correctly blocked',()=>matchOne({id:'X',vendor:'Kaveri Precision Works',po:'PO-2002',qty:10,amount:100,currency:'INR'},4)[0]==='NOT_VERIFIED');test('Ledger debit equals credit',()=>Math.abs(S.ledger.reduce((a,x)=>a+x.debit-x.credit,0))<.005);test('Payment overpay guard',()=>{let probe={posted:true,approval:'APPROVED',amount:100,paid:40};return !canAcceptPayment(probe,61)&&canAcceptPayment(probe,60)});test('CSV parser supports quoted commas',()=>parseCSV('invoiceId,vendor\nA,"B, C"')[0].vendor==='B, C');test('Role simulation disclosure present',()=>document.body.innerText.includes('Client-side role simulation only'));test('Payment never exceeds invoice gross',()=>S.invoices.every(i=>i.paid<=i.amount));test('No duplicate invoice posted',()=>S.invoices.filter(duplicate).every(i=>!i.posted));S.qa=tests;log('QA_RUN',tests.filter(t=>t.ok).length+'/'+tests.length+' passed');save();renderQAState();$('qaTable').innerHTML=table(['Test','Result','Details'],tests.map(t=>[esc(t.name),fmtBadge(t.ok?'PASS':'FAIL'),esc(t.detail)]));return tests}
-function renderQAState(){if(!S.qa||!S.qa.length)return;let p=S.qa.filter(x=>x.ok).length,f=S.qa.length-p;$('qaPass').textContent=p;$('qaFail').textContent=f;$('qaStatus').textContent=0;$('qaTime').textContent=S.audit.find(x=>x.action==='QA_RUN')?new Date(S.audit.find(x=>x.action==='QA_RUN').time).toLocaleTimeString():'—'}
-function init(){if(!S.audit.length)log('SYSTEM_STARTED','InvoiceFlow 8.0 local demo');$('matchMode').value=S.mode||'4';$('healthText').textContent='SYSTEM ONLINE';render();if(!S.lastMatch&&S.invoices.length)runMatching(false);render()}
-init();
-</script>
-<style>
-/* CHILVA responsive navigation upgrade */
+:root{--bg:#061222;--bg2:#091a2e;--panel:#0d2036;--panel2:#102943;--line:#1b3a56;--cyan:#27d7e8;--cyan2:#16a9c7;--blue:#4e8cff;--text:#eaf5ff;--muted:#91a9bf;--green:#35d49a;--amber:#ffbd59;--red:#ff6b7a;--shadow:0 18px 48px #0005;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% -10%,#123b59 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#102c53 0,transparent 34%),linear-gradient(145deg,#050e1c,#07182a 55%,#061222);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1600px;margin:auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;border:1px solid #24435d;background:#07182bd9;backdrop-filter:blur(14px);border-radius:20px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 0 15px #27d7e855)}
+.brandname{font-weight:850;letter-spacing:.14em;font-size:17px}
+.brandname span{color:var(--cyan)}
+.tagline{font-size:10px;letter-spacing:.18em;color:#8ca9c2}
+.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid #28506b;border-radius:99px;padding:7px 11px;color:#b9d4e8;background:#0b2137;font-size:11px}
+.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:6px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;margin-top:18px}
+.side{border:1px solid var(--line);background:linear-gradient(180deg,#0b2035ee,#08192aee);border-radius:20px;padding:14px;height:calc(100vh - 115px);min-height:620px;position:sticky;top:94px;overflow:auto}
+.sidehead{font-size:10px;color:#67869f;letter-spacing:.18em;padding:9px 10px 6px}
+.nav{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;color:#a9bfd2;padding:9px 10px;border-radius:11px;text-align:left;margin:2px 0;font-size:12px;transition:.18s}
+.nav:hover{background:#112d46;color:white}
+.nav.active{background:linear-gradient(100deg,#123d55,#12314a);border-color:#23637a;color:#eaffff;box-shadow:inset 3px 0 var(--cyan)}
+.nav .ico{width:19px;text-align:center;font-size:14px}
+.main{min-width:0}
+.hero{position:relative;overflow:hidden;border:1px solid #22516a;border-radius:22px;padding:26px;background:linear-gradient(115deg,#0d2c46ed,#0b1e36ed 58%,#0c3150ed);box-shadow:var(--shadow);min-height:180px}
+.hero:before{content:"";position:absolute;width:360px;height:360px;border:1px solid #2ad6e82b;border-radius:50%;right:6%;top:-190px;box-shadow:0 0 0 28px #27d7e808,0 0 0 65px #27d7e805}
+.hero:after{content:"";position:absolute;right:7%;bottom:-95px;width:300px;height:180px;background:linear-gradient(90deg,transparent,#1ecbe41a);transform:skew(-30deg);filter:blur(5px)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(24px,3vw,36px);line-height:1.12;margin:8px 0}
+.hero p{color:#a9c1d4;max-width:740px;margin:8px 0 15px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid #2c536d;color:#d9f2ff;background:#102b43;padding:10px 14px;border-radius:11px;font-weight:700;font-size:12px}
+.btn:hover{filter:brightness(1.16);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(110deg,#16a8c2,#277be1);border-color:#38d5e8;color:white;box-shadow:0 7px 22px #12bcd533}
+.btn.ghost{background:#0a1c2d}
+.btn.danger{border-color:#7e3949;color:#ffabb4;background:#381d2a}
+.btn.small{padding:7px 10px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.stat,.card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102943ee,#0a1c30ee);box-shadow:0 10px 28px #0002}
+.stat{padding:15px}
+.statlabel{font-size:10px;color:#8ea9bf;letter-spacing:.1em;text-transform:uppercase}
+.statvalue{font-size:24px;font-weight:850;margin:5px 0 0;letter-spacing:-.03em}
+.statfoot{font-size:10px;color:#6f8ba4}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{padding:17px;margin-bottom:14px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+.card h2,.card h3{margin:0;font-size:15px}
+.sub{font-size:11px;color:var(--muted)}
+.bar{height:8px;background:#1b354c;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan2),var(--blue));border-radius:99px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.flowstep{background:#0a1c2d;border:1px solid #1c3b54;padding:11px;border-radius:12px;min-height:75px}
+.flowstep b{display:block;font-size:11px}
+.flowstep small{font-size:10px;color:#7e9ab1}
+.flowstep .n{color:var(--cyan);font-weight:900;font-size:10px}
+.tablewrap{overflow:auto;border:1px solid #1b3a53;border-radius:13px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:11px}
+th{background:#102b43;color:#9fc0d6;text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+th,td{padding:10px 12px;border-bottom:1px solid #1b344a;white-space:nowrap}
+td{color:#d4e5f2}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#ffffff06}
+.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.04em;border:1px solid #31516a;background:#152e44;color:#c2d8e9}
+.badge.good{color:#75efbf;border-color:#236b57;background:#10352f}
+.badge.warn{color:#ffd18b;border-color:#795a2c;background:#382c1b}
+.badge.bad{color:#ff9eaa;border-color:#753b4a;background:#3a202b}
+.badge.info{color:#8eeeff;border-color:#276477;background:#10313d}
+.muted{color:var(--muted)}
+.goodtxt{color:var(--green)}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:10px;color:#91abc0}
+.field input,.field select,.field textarea,select,input,textarea{background:#071a2b;color:#e7f5ff;border:1px solid #294960;border-radius:9px;padding:9px 10px;min-width:0}
+.field textarea{min-height:85px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.hidden{display:none!important}
+.page{display:none}
+.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.notice{padding:11px 13px;border:1px solid #27506a;border-radius:12px;background:#0b273b;color:#a9c8dc;font-size:11px;margin:10px 0}
+.notice.warn{border-color:#71552c;background:#302719;color:#ffd99b}
+.notice.good{border-color:#236b57;background:#10332d;color:#8ef0c5}
+.notice.bad{border-color:#753b4a;background:#3a202b;color:#ffabb4}
+.spark{height:95px;display:flex;align-items:end;gap:7px;padding:8px 2px}
+.spark i{display:block;flex:1;background:linear-gradient(180deg,#2bd6e8,#2769bd);border-radius:5px 5px 1px 1px;min-height:9px;opacity:.85}
+.footer{text-align:center;color:#607f98;font-size:10px;padding:18px}
+.empty{text-align:center;padding:25px;color:#7e9bb1}
+.checkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a344a;font-size:11px}
+.checkrow:last-child{border:0}
 .mobile-menu-btn{display:none}
 .nav-backdrop{display:none}
 @media(max-width:980px){
- .layout{grid-template-columns:minmax(0,1fr)}
- .mobile-menu-btn{display:inline-flex;align-items:center;justify-content:center}
- .side{
-  position:fixed!important;top:82px!important;bottom:12px!important;
-  left:10px!important;width:min(300px,86vw)!important;
-  height:auto!important;min-height:0!important;
-  display:block!important;overflow-y:auto!important;
-  z-index:50!important;border:1px solid var(--line);
-  box-shadow:0 20px 60px #000b;
-  transform:translateX(-115%);transition:transform .22s ease;
-  border-radius:18px;
- }
- body.nav-open .side{transform:translateX(0)}
- .sidehead{display:block!important}
- .nav{width:100%!important;white-space:normal!important;
-  display:flex!important;font-size:12px!important}
- .nav .ico{display:inline-block!important}
- .nav-backdrop{
-  display:block;position:fixed;inset:0;background:#0009;
-  z-index:40;opacity:0;pointer-events:none;transition:.2s
- }
- body.nav-open .nav-backdrop{opacity:1;pointer-events:auto}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .mobile-menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .side{position:fixed!important;top:82px!important;bottom:12px!important;left:10px!important;width:min(300px,86vw)!important;height:auto!important;min-height:0!important;display:block!important;overflow-y:auto!important;z-index:50!important;border:1px solid var(--line);box-shadow:0 20px 60px #000b;transform:translateX(-115%);transition:transform .22s ease;border-radius:18px}
+  body.nav-open .side{transform:translateX(0)}
+  .sidehead{display:block!important}
+  .nav{width:100%!important;white-space:normal!important;display:flex!important;font-size:12px!important}
+  .nav .ico{display:inline-block!important}
+  .nav-backdrop{display:block;position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+  body.nav-open .nav-backdrop{opacity:1;pointer-events:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:600px){
- .formgrid{grid-template-columns:1fr}
- .tablewrap{max-width:100%;overscroll-behavior-x:contain}
- .btn{min-height:40px}
- input,select,textarea{font-size:16px}
+  .shell{padding:9px}
+  .top{padding:10px;border-radius:14px;top:5px}
+  .logo{width:39px;height:39px}
+  .brandname{font-size:14px}
+  .tagline{font-size:8px}
+  .topright .pill{display:none}
+  .hero{padding:19px;min-height:0}
+  .hero:before{right:-200px}
+  .stats{gap:8px}
+  .stat{padding:11px}
+  .statvalue{font-size:20px}
+  .card{padding:13px}
+  .formgrid{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .tablewrap{max-width:100%;overscroll-behavior-x:contain}
+  .btn{min-height:40px}
+  input,select,textarea{font-size:16px}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <button class="btn ghost mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Open navigation menu">☰</button>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="CHILVA logo">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42f0e5"/><stop offset="1" stop-color="#4387ff"/></linearGradient></defs>
+      <path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#0b263d" stroke="url(#lg)" stroke-width="2.5"/>
+      <path d="M43 20a18 18 0 1 0 0 24l-7-6a9 9 0 1 1 0-12Z" fill="url(#lg)"/>
+      <path d="M38 29h13v6H38z" fill="#dffcff"/>
+    </svg>
+    <div>
+      <div class="brandname">CHILVA<span>®</span> INVOICEFLOW</div>
+      <div class="tagline">INTELLIGENT AP AUTOMATION · BUILD 9.0</div>
+    </div>
+  </div>
+  <div class="topright">
+    <span class="pill"><i class="statusdot"></i><span id="healthText">SYSTEM ONLINE</span></span>
+    <select id="role" aria-label="Demo role">
+      <option>ADMIN</option>
+      <option>AP_CLERK</option>
+      <option>AP_APPROVER</option>
+      <option>AP_POSTER</option>
+      <option>AUDITOR</option>
+    </select>
+    <button class="btn small ghost" type="button" onclick="resetDemo()">Reset Demo</button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="side" id="sidebar">
+  <div class="sidehead">WORKSPACE</div>
+  <button class="nav active" data-page="dashboard"><span class="ico">⌂</span>Control Tower</button>
+  <button class="nav" data-page="import"><span class="ico">⇧</span>Import & Documents</button>
+  <button class="nav" data-page="invoices"><span class="ico">▤</span>Invoice Register</button>
+  <button class="nav" data-page="matching"><span class="ico">⇄</span>Smart Matching</button>
+  <button class="nav" data-page="exceptions"><span class="ico">⚠</span>Exceptions</button>
+  <button class="nav" data-page="po"><span class="ico">▣</span>Purchase Orders</button>
+  <button class="nav" data-page="grn"><span class="ico">✓</span>GRN & Inspection</button>
+  <button class="nav" data-page="vendors"><span class="ico">♙</span>Vendor Master & SLA</button>
+  <button class="nav" data-page="approval"><span class="ico">◎</span>Approvals & SLA</button>
+  <button class="nav" data-page="creditnotes"><span class="ico">↺</span>Credit Notes & Reversals</button>
+  <button class="nav" data-page="payments"><span class="ico">₹</span>Payments & Aging</button>
+  <button class="nav" data-page="ledger"><span class="ico">▥</span>Finance Ledger</button>
+  <button class="nav" data-page="periodclose"><span class="ico">◷</span>Period Closing</button>
+  <button class="nav" data-page="intelligence"><span class="ico">◈</span>Intelligence & Cash Flow</button>
+  <button class="nav" data-page="budgets"><span class="ico">◫</span>Budget Controls</button>
+  <button class="nav" data-page="risk"><span class="ico">⚑</span>Risk & Tax</button>
+  <button class="nav" data-page="reports"><span class="ico">▤</span>Reports & Exports</button>
+  <button class="nav" data-page="audit"><span class="ico">◴</span>Audit Trail</button>
+  <div class="sidehead">GOVERNANCE & LAB</div>
+  <button class="nav" data-page="security"><span class="ico">◇</span>Security & RBAC</button>
+  <button class="nav" data-page="erp"><span class="ico">▦</span>ERP Blueprint</button>
+  <button class="nav" data-page="lab"><span class="ico">✦</span>Innovation Lab</button>
+  <button class="nav" data-page="timeline"><span class="ico">◎</span>Company Timeline</button>
+  <button class="nav" data-page="help"><span class="ico">?</span>Help & FAQ</button>
+  <button class="nav" data-page="licence"><span class="ico">ⓘ</span>Licence</button>
+  <button class="nav" data-page="qa"><span class="ico">⚙</span>QA Automation</button>
+  <button class="nav" data-page="backup"><span class="ico">⤓</span>Backup & Settings</button>
+</aside>
+
+<main class="main">
+<div id="storageBanner" class="notice bad hidden"></div>
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+  <div class="hero">
+    <div class="eyebrow">CHILVA TECHNOLOGIES · BUILD 9.0</div>
+    <h1>Executive AP Control Tower</h1>
+    <p>One connected workflow for invoice intake, intelligent 2/3/4-way matching, exception quarantine, maker-checker approvals, credit notes, balanced double-entry posting, and payment visibility.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="runAll()">▶ Run All Checks</button>
+      <button class="btn" onclick="loadDemo()">＋ Load Demo Data</button>
+      <button class="btn ghost" onclick="go('import')">⇧ Import Invoices</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="statlabel">Invoice source rows</div><div class="statvalue" id="sRows">0</div><div class="statfoot">Includes retained duplicates</div></div>
+    <div class="stat"><div class="statlabel">Matched invoices</div><div class="statvalue" id="sMatched">0</div><div class="statfoot">Passed evidence checks</div></div>
+    <div class="stat"><div class="statlabel">Exceptions / duplicates</div><div class="statvalue" id="sExceptions">0</div><div class="statfoot">Blocked pending resolution</div></div>
+    <div class="stat"><div class="statlabel">Net posted spend</div><div class="statvalue" id="sPosted">₹0.00</div><div class="statfoot">Posted minus reversals/credits</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="cardhead"><div><h2>Automated process pipeline</h2><div class="sub">Progress updates as workflow actions complete</div></div><span class="badge info" id="pipelineState">READY</span></div>
+      <div class="flow">
+        <div class="flowstep"><span class="n">01 · INTAKE</span><b>Import</b><small id="pImport">Awaiting source</small></div>
+        <div class="flowstep"><span class="n">02 · VALIDATE</span><b>Data checks</b><small id="pValidate">Not run</small></div>
+        <div class="flowstep"><span class="n">03 · MATCH</span><b>PO / GRN</b><small id="pMatch">Not run</small></div>
+        <div class="flowstep"><span class="n">04 · CONTROL</span><b>Approval</b><small id="pApprove">Queue pending</small></div>
+        <div class="flowstep"><span class="n">05 · SETTLE</span><b>Post / Pay</b><small id="pPay">No activity</small></div>
+      </div>
+      <div class="notice" id="systemNotice">Demo workspace ready. Client-side role simulation only. Load demo data or import your invoice file to begin.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><div><h2>Automation health</h2><div class="sub">Local browser runtime checks</div></div><span class="badge good">ONLINE</span></div>
+      <div class="spark" aria-label="Illustrative activity bars">
+        <i style="height:30%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:86%"></i><i style="height:72%"></i><i style="height:95%"></i><i style="height:66%"></i><i style="height:82%"></i>
+      </div>
+      <div class="checkrow"><span>Browser storage</span><b class="goodtxt" id="storageStatus">Available</b></div>
+      <div class="checkrow"><span>Workflow engine</span><b class="goodtxt">Minor-unit v9.0</b></div>
+      <div class="checkrow"><span>External ERP connection</span><b class="muted">Not configured</b></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><div><h2>Live invoice control register</h2><div class="sub">Latest source records and current status</div></div><button class="btn small" onclick="go('invoices')">View all →</button></div>
+    <div id="dashTable"></div>
+  </div>
+</section>
+
+<!-- IMPORT & DOCUMENTS -->
+<section class="page" id="page-import">
+  <div class="card">
+    <div class="cardhead"><div><h2>Import & Document Centre</h2><div class="sub">CSV / JSON / XLSX / XLS invoice intake with column mapping & quarantine</div></div><span class="badge info">SOURCE PRESERVATION</span></div>
+    <div class="notice">Supported columns (auto-mapped or custom): <b>invoiceId, vendor, po, qty, amount, currency, invoiceDate, ref</b>. CSV and JSON run 100% locally. XLSX/XLS use the SheetJS CDN (internet required). PDF OCR requires a backend service.</div>
+    <div class="formgrid">
+      <div class="field"><label>Choose invoice file</label><input type="file" id="fileInput" accept=".csv,.json,.xlsx,.xls,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"></div>
+      <div class="field"><label>Or paste CSV / JSON</label><textarea id="pasteData" placeholder="invoiceId,vendor,po,qty,amount,currency&#10;INV-100,Apex Industrial Supplies,PO-1001,10,5000,INR"></textarea></div>
+      <div class="field"><label>Import action</label><div class="row"><button class="btn primary" onclick="importFile()">Import file</button><button class="btn" onclick="importPaste()">Import pasted data</button></div></div>
+    </div>
+    <div id="importResult" class="notice">No import performed yet.</div>
+    <div id="quarantinePanel"></div>
+  </div>
+  <div class="card">
+    <h3>Import validation rules</h3>
+    <div class="grid3">
+      <div class="notice">Required: invoice ID, vendor, PO, positive quantity, and positive amount.</div>
+      <div class="notice">Duplicate IDs or reference hashes are retained in register and blocked from approval.</div>
+      <div class="notice">Malformed rows are retained in Import Quarantine for audit review instead of dropped.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INVOICE REGISTER -->
+<section class="page" id="page-invoices">
+  <div class="card">
+    <div class="cardhead"><div><h2>Invoice Register</h2><div class="sub">All source rows preserved with currency-aware precision</div></div><button class="btn small" onclick="exportInvoices()">Export CSV</button></div>
+    <div id="invoiceTable"></div>
+  </div>
+</section>
+
+<!-- SMART MATCHING -->
+<section class="page" id="page-matching">
+  <div class="card">
+    <div class="cardhead"><div><h2>Smart 2 / 3 / 4-Way Matching</h2><span class="badge info" id="matchRunBadge">NOT RUN</span></div>
+      <div class="row">
+        <select id="matchMode"><option value="2">2-Way · PO + Invoice</option><option value="3">3-Way · + GRN</option><option value="4" selected>4-Way · + Inspection</option></select>
+        <button class="btn primary" onclick="runMatching(true)">Run Matching</button>
+      </div>
+    </div>
+    <div class="notice">Deterministic minor-unit matching verifies PO/vendor/currency, cumulative PO quantity & amount, GRN receipt quantity, and accepted inspection quantity. Not AI or live ERP verification.</div>
+    <div id="matchingTable"></div>
+  </div>
+</section>
+
+<!-- EXCEPTIONS -->
+<section class="page" id="page-exceptions">
+  <div class="card">
+    <div class="cardhead"><div><h2>Exception Management Queue</h2><div class="sub">Duplicates, PO/GRN variances, and quarantined intake rows</div></div></div>
+    <div id="exceptionsTable"></div>
+  </div>
+</section>
+
+<!-- PURCHASE ORDERS -->
+<section class="page" id="page-po">
+  <div class="card">
+    <div class="cardhead"><div><h2>Purchase Orders</h2><div class="sub">Cumulative quantity & amount billing tracker</div></div><button class="btn small primary" onclick="addPO()">＋ Add PO</button></div>
+    <div id="poTable"></div>
+  </div>
+</section>
+
+<!-- GRN & INSPECTION -->
+<section class="page" id="page-grn">
+  <div class="card">
+    <div class="cardhead"><div><h2>GRN & Inspection Evidence</h2><div class="sub">Received and accepted quantities against each PO</div></div></div>
+    <div class="formgrid" style="margin-bottom:12px">
+      <div class="field"><label>PO ID</label><select id="grnPoSelect"></select></div>
+      <div class="field"><label>Received quantity</label><input id="grnRecInput" type="number" min="0" step="any" placeholder="100"></div>
+      <div class="field"><label>Accepted quantity</label><input id="grnAccInput" type="number" min="0" step="any" placeholder="100"></div>
+    </div>
+    <div class="row" style="margin-bottom:12px"><button class="btn primary" onclick="saveGRN()">Update GRN Evidence</button><span id="grnMsg" class="sub"></span></div>
+    <div id="grnTable"></div>
+  </div>
+</section>
+
+<!-- VENDORS & SLA -->
+<section class="page" id="page-vendors">
+  <div class="card">
+    <div class="cardhead"><div><h2>Vendor Master & Performance SLA</h2><div class="sub">Demo directory, tax format check, and match accuracy score</div></div></div>
+    <div id="vendorTable"></div>
+  </div>
+</section>
+
+<!-- APPROVALS & SLA -->
+<section class="page" id="page-approval">
+  <div class="card">
+    <div class="cardhead"><div><h2>Maker / Checker / Poster Workflow</h2><span class="badge warn">UI ROLE SIMULATION</span></div>
+      <select id="approvalRole" onchange="document.getElementById('role').value=this.value;render()">
+        <option>ADMIN</option><option>AP_CLERK</option><option>AP_APPROVER</option><option>AP_POSTER</option><option>AUDITOR</option>
+      </select>
+    </div>
+    <div class="notice warn">Client-side role simulation only. It is not secure authorization. Production permissions and Segregation of Duties must be enforced on a server.</div>
+    <div id="approvalTable"></div>
+  </div>
+</section>
+
+<!-- CREDIT NOTES & REVERSALS -->
+<section class="page" id="page-creditnotes">
+  <div class="card">
+    <div class="cardhead"><div><h2>Credit Notes & Ledger Reversals</h2><div class="sub">Balanced double-entry reversals for posted invoices</div></div></div>
+    <div class="formgrid">
+      <div class="field"><label>Posted Invoice ID</label><select id="revInvoice"></select></div>
+      <div class="field"><label>Reason</label><input id="revReason" placeholder="Short supply / duplicate reversal"></div>
+      <div class="field"><label>Action</label><button class="btn danger" onclick="reverseInvoice()">Create Reversal / Credit Note</button></div>
+    </div>
+    <div id="revMsg" class="sub" style="margin:8px 0"></div>
+    <div id="creditNotesTable"></div>
+  </div>
+</section>
+
+<!-- PAYMENTS & AGING -->
+<section class="page" id="page-payments">
+  <div class="card">
+    <div class="cardhead"><div><h2>Payment Tracking & Scheduling</h2><div class="sub">Partial and full settlement with overpayment guard</div></div></div>
+    <div class="formgrid">
+      <div class="field"><label>Invoice ID</label><select id="payInvoice"></select></div>
+      <div class="field"><label>Payment amount</label><input id="payAmount" type="number" min="0.001" step="any" placeholder="10000"></div>
+      <div class="field"><label>Bank Reference (Idempotency Key)</label><input id="payRef" placeholder="BANK-REF-001"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" onclick="recordPayment()">Record payment</button><span id="paymentMsg" class="sub"></span></div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><h3>Invoice settlement & vendor aging status</h3></div>
+    <div id="paymentTable"></div>
+  </div>
+</section>
+
+<!-- LEDGER -->
+<section class="page" id="page-ledger">
+  <div class="card">
+    <div class="cardhead"><div><h2>Double-Entry Finance Ledger</h2><div class="sub">Posted invoices, payments, reversals, and credit notes</div></div><span id="ledgerBalance" class="badge good">BALANCED</span></div>
+    <div class="stats" style="margin:0 0 14px">
+      <div class="stat"><div class="statlabel">Debits</div><div class="statvalue" id="debits">₹0.00</div></div>
+      <div class="stat"><div class="statlabel">Credits</div><div class="statvalue" id="credits">₹0.00</div></div>
+      <div class="stat"><div class="statlabel">Difference</div><div class="statvalue" id="difference">₹0.00</div></div>
+      <div class="stat"><div class="statlabel">Journal lines</div><div class="statvalue" id="journalCount">0</div></div>
+    </div>
+    <div id="ledgerTable"></div>
+  </div>
+</section>
+
+<!-- PERIOD CLOSING -->
+<section class="page" id="page-periodclose">
+  <div class="card">
+    <div class="cardhead"><div><h2>Financial Period Closing</h2><div class="sub">Close-readiness proof pack & period lock preview</div></div><span class="badge info" id="periodBadge">OPEN</span></div>
+    <div class="notice" id="periodStatus">Current local period is OPEN. Closing blocks new postings in this browser demo.</div>
+    <div class="row"><button class="btn primary" onclick="togglePeriodClose()">Toggle Period Lock</button></div>
+    <div id="periodChecklist" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- INTELLIGENCE & CASH FLOW -->
+<section class="page" id="page-intelligence">
+  <div class="card">
+    <div class="cardhead"><div><h2>Finance Intelligence & Cash-Flow Forecast</h2><div class="sub">Deterministic projections based on open posted payables</div></div></div>
+    <div class="stats" style="margin:0 0 12px" id="intelStats"></div>
+    <div class="notice">Forecasts reflect open posted invoices minus recorded payments. Calculations are decision support only, not accounting or tax advice.</div>
+  </div>
+</section>
+
+<!-- BUDGET CONTROLS -->
+<section class="page" id="page-budgets">
+  <div class="card">
+    <div class="cardhead"><div><h2>Budget Controls</h2><div class="sub">Local AP spend cap monitoring</div></div></div>
+    <div class="row" style="margin-bottom:12px">
+      <input id="budgetCapInput" type="number" min="1" step="100" placeholder="250000" style="width:180px">
+      <button class="btn primary" onclick="updateBudgetCap()">Set Cap (INR)</button>
+    </div>
+    <div id="budgetPanel"></div>
+  </div>
+</section>
+
+<!-- RISK & TAX -->
+<section class="page" id="page-risk">
+  <div class="card">
+    <h2>Risk & Tax Controls</h2>
+    <div class="notice">Format checks only. No GST portal lookup, sanctions screening, bank validation, or live tax verification is performed.</div>
+    <div id="riskTable"></div>
+  </div>
+</section>
+
+<!-- REPORTS & EXPORTS -->
+<section class="page" id="page-reports">
+  <div class="card">
+    <div class="cardhead"><div><h2>Reports & Exports</h2><div class="sub">Formula-injection-safe CSV downloads</div></div></div>
+    <div class="grid3">
+      <button class="btn" onclick="exportInvoices()">Export invoice CSV</button>
+      <button class="btn" onclick="exportPayments()">Export payments CSV</button>
+      <button class="btn" onclick="exportLedger()">Export ledger CSV</button>
+      <button class="btn" onclick="exportPO()">PO cumulative report</button>
+      <button class="btn" onclick="exportAudit()">Export audit CSV</button>
+      <button class="btn" onclick="backup()">Download JSON backup</button>
+    </div>
+    <div class="notice">All CSV exports neutralize leading spreadsheet formula characters (=, +, -, @, tab, CR) to protect against formula injection.</div>
+  </div>
+</section>
+
+<!-- AUDIT TRAIL -->
+<section class="page" id="page-audit">
+  <div class="card">
+    <div class="cardhead"><div><h2>Audit Trail</h2><div class="sub">Local event history · not tamper-proof</div></div><button class="btn small" onclick="exportAudit()">Export audit CSV</button></div>
+    <div id="auditTable"></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="page" id="page-security">
+  <div class="card">
+    <h2>Security & Governance</h2>
+    <div class="notice warn">This single-file browser demo is not production-secure. Browser storage can be edited or cleared by the user.</div>
+    <div class="checkrow"><span>Server-side authentication / MFA</span><b class="badge warn">NOT IMPLEMENTED</b></div>
+    <div class="checkrow"><span>Server-side RBAC / maker-checker enforcement</span><b class="badge warn">NOT IMPLEMENTED</b></div>
+    <div class="checkrow"><span>Encrypted server document vault</span><b class="badge warn">NOT IMPLEMENTED</b></div>
+    <div class="checkrow"><span>Immutable audit trail</span><b class="badge warn">NOT IMPLEMENTED</b></div>
+    <div class="checkrow"><span>HTML output escaping (XSS guard)</span><b class="badge good">AVAILABLE</b></div>
+    <div class="checkrow"><span>CSV formula-injection neutralization</span><b class="badge good">AVAILABLE</b></div>
+    <div class="checkrow"><span>Local browser persistence & migration</span><b class="badge good">AVAILABLE</b></div>
+  </div>
+</section>
+
+<!-- ERP BLUEPRINT -->
+<section class="page" id="page-erp">
+  <div class="card">
+    <h2>ERP Blueprint</h2>
+    <p class="sub">Integration architecture proposal only. No live ERP connection is configured.</p>
+    <div class="flow">
+      <div class="flowstep"><span class="n">SOURCE</span><b>ERP / Email / Upload</b><small>Future connectors</small></div>
+      <div class="flowstep"><span class="n">INGEST</span><b>API Gateway</b><small>Authentication + queue</small></div>
+      <div class="flowstep"><span class="n">PROCESS</span><b>AP Engine</b><small>Validation + matching</small></div>
+      <div class="flowstep"><span class="n">CONTROL</span><b>Workflow Service</b><small>Server-side approvals</small></div>
+      <div class="flowstep"><span class="n">OUTPUT</span><b>ERP / Bank</b><small>Authorized posting</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION LAB -->
+<section class="page" id="page-lab">
+  <div class="card">
+    <div class="cardhead"><div><h2>CHILVA Innovation Lab</h2><div class="sub">Future-ready enterprise capabilities & honest status labels</div></div><span class="badge info">ROADMAP</span></div>
+    <div class="grid2">
+      <div class="notice"><b>Policy-as-Code & Explainable Decision Receipts</b> <span class="badge warn">PROTOTYPE</span><br>Deterministic rule-trace generation inside matching engine. Full versioned policy engine requires backend storage.</div>
+      <div class="notice"><b>Vendor Bank-Change Attestation & Payment Rail Guard</b> <span class="badge bad">BACKEND REQUIRED</span><br>Out-of-band verification and penny-drop checks require secure bank/identity APIs.</div>
+      <div class="notice"><b>Global E-Invoicing Schema Router</b> <span class="badge warn">PREVIEW</span><br>Maps invoice fields toward UBL/Peppol/GST formats. Live clearance requires government portals.</div>
+      <div class="notice"><b>Contract Price-Drift & GR/IR Clearing</b> <span class="badge warn">PROTOTYPE</span><br>Detects cumulative PO amount variance locally; automated contract OCR requires backend AI services.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY TIMELINE -->
+<section class="page" id="page-timeline">
+  <div class="card">
+    <h2>CHILVA Company Timeline</h2>
+    <p class="sub">Documented build milestones only — no fabricated historical dates.</p>
+    <div class="checkrow"><span><b>InvoiceFlow 8.0</b> — Core single-file AP demo with 18 modules & 2/3/4-way matching</span><span class="badge info">BASELINE</span></div>
+    <div class="checkrow"><span><b>InvoiceFlow 8.1</b> — Mobile drawer navigation, quarantine panel & cumulative PO amount check</span><span class="badge info">UPGRADE</span></div>
+    <div class="checkrow"><span><b>InvoiceFlow 9.0</b> — Consolidated build with minor-unit money engine, credit notes/reversals, CSV security & 24 QA tests</span><span class="badge good">CURRENT</span></div>
+  </div>
+</section>
+
+<!-- HELP & FAQ -->
+<section class="page" id="page-help">
+  <div class="card">
+    <h2>Help Desk, FAQ & Troubleshooting</h2>
+    <div class="checkrow"><span><b>Why is Approve blocked?</b></span><span class="muted">Invoice must be MATCHED, not duplicate, and period must be OPEN.</span></div>
+    <div class="checkrow"><span><b>Why did XLSX fail?</b></span><span class="muted">XLSX/XLS uses the SheetJS CDN and requires internet; CSV/JSON work offline.</span></div>
+    <div class="checkrow"><span><b>Where is my data stored?</b></span><span class="muted">Locally in this browser's localStorage under key chilva_invoiceflow_9_0.</span></div>
+    <div class="checkrow"><span><b>Is this production accounting software?</b></span><span class="muted">No. It is a local browser demonstration without server security or tax advice.</span></div>
+  </div>
+</section>
+
+<!-- LICENCE -->
+<section class="page" id="page-licence">
+  <div class="card">
+    <h2>Licence & Product Status</h2>
+    <div class="badge info">DEMO BUILD 9.0</div>
+    <p>CHILVA InvoiceFlow is a CHILVA Technologies product concept. This page is a local browser demonstration and is not a production AP platform or a licensed accounting system.</p>
+    <p class="sub">Product ownership, commercial licence, service levels, and data processing terms must be documented separately before commercial deployment.</p>
+  </div>
+</section>
+
+<!-- QA AUTOMATION -->
+<section class="page" id="page-qa">
+  <div class="card">
+    <div class="cardhead"><div><h2>QA Automation Centre</h2><div class="sub">24 repeatable, non-destructive checks against isolated logic</div></div><button class="btn primary" onclick="runQA()">Run QA Tests</button></div>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><div class="statlabel">Passed</div><div class="statvalue" id="qaPass">—</div></div>
+      <div class="stat"><div class="statlabel">Failed</div><div class="statvalue" id="qaFail">—</div></div>
+      <div class="stat"><div class="statlabel">Not run</div><div class="statvalue" id="qaStatus">—</div></div>
+      <div class="stat"><div class="statlabel">Last run</div><div class="statvalue" style="font-size:15px" id="qaTime">—</div></div>
+    </div>
+    <div id="qaTable" class="notice">QA has not been run in this session.</div>
+  </div>
+</section>
+
+<!-- BACKUP & SETTINGS -->
+<section class="page" id="page-backup">
+  <div class="card">
+    <h2>Backup & Settings</h2>
+    <div class="notice">All records are stored in this browser's localStorage. Clearing browser data may erase them. Download a backup regularly.</div>
+    <div class="row">
+      <button class="btn primary" onclick="backup()">Download backup JSON</button>
+      <label class="btn" for="restoreFile">Restore JSON backup</label>
+      <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
+      <button class="btn danger" onclick="resetDemo()">Reset all demo data</button>
+    </div>
+    <div id="backupMsg" class="sub" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<div class="footer">CHILVA TECHNOLOGIES · INVOICEFLOW 9.0 · LOCAL BROWSER DEMONSTRATION · NOT FOR PRODUCTION ACCOUNTING</div>
+</main>
+</div>
+</div>
+<div class="nav-backdrop" id="navBackdrop"></div>
 
 <script>
-/* CHILVA InvoiceFlow 8.1 upgrade layer */
-(function(){
- 'use strict';
+'use strict';
+const KEY='chilva_invoiceflow_9_0';
+const OLD_KEY='chilva_invoiceflow_8_0';
 
- /* Mobile menu: desktop sidebar design remains unchanged */
- const top=document.querySelector('.top');
- const side=document.querySelector('.side');
- if(top&&side&&!document.querySelector('.mobile-menu-btn')){
-  const menu=document.createElement('button');
-  menu.className='btn ghost mobile-menu-btn';
-  menu.type='button';
-  menu.textContent='☰';
-  menu.setAttribute('aria-label','Open navigation menu');
-  menu.onclick=()=>document.body.classList.toggle('nav-open');
-  top.insertBefore(menu,top.firstChild);
+/* Currency minor-unit precision engine */
+const CURRENCY_DECIMALS={INR:2,USD:2,EUR:2,GBP:2,SGD:2,AUD:2,JPY:0,KRW:0,VND:0,KWD:3,BHD:3,OMR:3};
+const curDec=c=>CURRENCY_DECIMALS[String(c||'INR').toUpperCase()]??2;
+const toMinor=(n,c='INR')=>{const f=10**curDec(c);return Math.round((Number(n)||0)*f)};
+const fromMinor=(m,c='INR')=>Number(m||0)/(10**curDec(c));
+const money=(n,c='INR')=>{
+  const code=String(c||'INR').toUpperCase(),d=curDec(code);
+  const sym=code==='INR'?'₹':code==='USD'?'$':code==='EUR'?'€':code==='GBP'?'£':code==='JPY'?'¥':code+' ';
+  return sym+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const csvSafe=x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const $=id=>document.getElementById(id);
 
-  const backdrop=document.createElement('div');
-  backdrop.className='nav-backdrop';
-  backdrop.onclick=()=>document.body.classList.remove('nav-open');
-  document.body.appendChild(backdrop);
+function seed(){
+  return {
+    version:'9.0',mode:'4',periodClosed:false,budgetCap:250000,
+    pos:[
+      {id:'PO-1001',vendor:'Apex Industrial Supplies',qty:100,amount:100000,currency:'INR'},
+      {id:'PO-2002',vendor:'Kaveri Precision Works',qty:25,amount:62500,currency:'INR'}
+    ],
+    grn:[
+      {po:'PO-1001',received:100,accepted:100},
+      {po:'PO-2002',received:8,accepted:8}
+    ],
+    vendors:[
+      {name:'Apex Industrial Supplies',gstin:'29ABCDE1234F1Z5',currency:'INR'},
+      {name:'Kaveri Precision Works',gstin:'29ABCDE1234F1Z5',currency:'INR'}
+    ],
+    invoices:[
+      {id:'INV-060',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:60,amount:60000,currency:'INR',ref:'APEX-060',status:'MATCHED',approval:'APPROVED',posted:true,reversed:false,duplicate:false,paid:60000},
+      {id:'INV-040',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:40,amount:40000,currency:'INR',ref:'APEX-040',status:'MATCHED',approval:'PENDING',posted:false,reversed:false,duplicate:false,paid:0},
+      {id:'INV-040-DUP',vendor:'Apex Industrial Supplies',po:'PO-1001',qty:40,amount:40000,currency:'INR',ref:'APEX-040',status:'DUPLICATE',approval:'BLOCKED',posted:false,reversed:false,duplicate:true,paid:0},
+      {id:'INV-202-GRN',vendor:'Kaveri Precision Works',po:'PO-2002',qty:10,amount:25000,currency:'INR',ref:'KPW-202',status:'NOT_VERIFIED',approval:'PENDING',posted:false,reversed:false,duplicate:false,paid:0}
+    ],
+    payments:[{invoice:'INV-060',amount:60000,ref:'DEMO-SETTLED',date:new Date().toISOString()}],
+    ledger:[
+      {id:'JE-1',ref:'INV-060',account:'Inventory / COGS',debit:60000,credit:0,type:'POST'},
+      {id:'JE-2',ref:'INV-060',account:'Accounts Payable',debit:0,credit:60000,type:'POST'}
+    ],
+    creditNotes:[],
+    quarantine:[],
+    audit:[],
+    qa:[]
+  };
+}
 
-  side.querySelectorAll('.nav').forEach(b=>{
-   b.addEventListener('click',()=>document.body.classList.remove('nav-open'));
-  });
- }
+let S;
+function migrateState(obj){
+  const base=seed();
+  if(!obj||typeof obj!=='object'||!Array.isArray(obj.invoices)||!Array.isArray(obj.pos))return base;
+  return {
+    ...base,
+    ...obj,
+    version:'9.0',
+    quarantine:Array.isArray(obj.quarantine)?obj.quarantine:[],
+    creditNotes:Array.isArray(obj.creditNotes)?obj.creditNotes:[],
+    payments:Array.isArray(obj.payments)?obj.payments:[],
+    ledger:Array.isArray(obj.ledger)?obj.ledger:[],
+    audit:Array.isArray(obj.audit)?obj.audit:[],
+    qa:Array.isArray(obj.qa)?obj.qa:[],
+    periodClosed:!!obj.periodClosed,
+    budgetCap:Number(obj.budgetCap)>0?Number(obj.budgetCap):250000
+  };
+}
 
- /* Preserve source records that fail import validation */
- S.quarantine=Array.isArray(S.quarantine)?S.quarantine:[];
+try{
+  const raw=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);
+  S=raw?migrateState(JSON.parse(raw)):seed();
+}catch(e){S=seed()}
 
- function amountBilled(poId,exclude){
-  return S.invoices
-   .filter(i=>i.po===poId&&i.id!==exclude&&!i.duplicate)
-   .reduce((sum,i)=>sum+Number(i.amount||0),0);
- }
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(S));
+    $('storageBanner')?.classList.add('hidden');
+    if($('storageStatus'))$('storageStatus').textContent='Available';
+    return true;
+  }catch(e){
+    const b=$('storageBanner');
+    if(b){b.textContent='Storage save warning: '+e.message+'. Export a JSON backup now.';b.classList.remove('hidden')}
+    if($('storageStatus'))$('storageStatus').textContent='Quota warning';
+    return false;
+  }
+}
 
- /* Stronger 2 / 3 / 4-way matching */
- window.matchOne=function(i,mode){
-  if(i.duplicate)return ['DUPLICATE','Duplicate source row retained'];
+function log(action,detail=''){
+  S.audit.unshift({time:new Date().toISOString(),role:$('role')?.value||'ADMIN',action,detail});
+  if(S.audit.length>500)S.audit.length=500;
+  save();
+}
+
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));
+  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+  document.body.classList.remove('nav-open');
+  render();
+}
+
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('mobileMenuBtn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+$('navBackdrop').addEventListener('click',()=>document.body.classList.remove('nav-open'));
+$('role').addEventListener('change',()=>{
+  if($('approvalRole'))$('approvalRole').value=$('role').value;
+  log('ROLE_CHANGED',$('role').value);
+  render();
+});
+
+function po(id){return S.pos.find(x=>x.id===id)}
+function evidence(id){return S.grn.find(x=>x.po===id)||{po:id,received:0,accepted:0}}
+function duplicate(i){return !!i.duplicate}
+function billed(poId,exclude){
+  return S.invoices.filter(i=>i.po===poId&&i.id!==exclude&&!duplicate(i)&&!i.reversed)
+    .reduce((a,i)=>a+Number(i.qty||0),0);
+}
+function amountBilledMinor(poId,exclude,currency){
+  return S.invoices.filter(i=>i.po===poId&&i.id!==exclude&&!duplicate(i)&&!i.reversed)
+    .reduce((a,i)=>a+toMinor(i.amount,currency||i.currency),0);
+}
+
+function matchOne(i,mode){
+  if(duplicate(i))return ['DUPLICATE','Duplicate source row retained'];
+  if(i.reversed)return ['REVERSED','Reversed by credit note'];
   const p=po(i.po);
   if(!p)return ['NOT_VERIFIED','Unknown PO'];
   if(p.vendor!==i.vendor)return ['NOT_VERIFIED','Vendor mismatch'];
   if(p.currency!==i.currency)return ['NOT_VERIFIED','Currency mismatch'];
-
-  const qty=Number(i.qty),amount=Number(i.amount);
-  if(!Number.isFinite(qty)||qty<=0)
-   return ['NOT_VERIFIED','Invalid invoice quantity'];
-  if(!Number.isFinite(amount)||amount<=0)
-   return ['NOT_VERIFIED','Invalid invoice amount'];
-
-  if(billed(i.po,i.id)+qty>Number(p.qty)+0.000001)
-   return ['NOT_VERIFIED','Cumulative PO quantity exceeded'];
-
-  if(amountBilled(i.po,i.id)+amount>Number(p.amount)+0.005)
-   return ['NOT_VERIFIED','Cumulative PO amount exceeded'];
-
+  const qty=Number(i.qty),amtMinor=toMinor(i.amount,i.currency);
+  if(!Number.isFinite(qty)||qty<=0)return ['NOT_VERIFIED','Invalid invoice quantity'];
+  if(!Number.isFinite(amtMinor)||amtMinor<=0)return ['NOT_VERIFIED','Invalid invoice amount'];
+  if(billed(i.po,i.id)+qty>Number(p.qty)+1e-6)return ['NOT_VERIFIED','Cumulative PO quantity exceeded'];
+  if(amountBilledMinor(i.po,i.id,p.currency)+amtMinor>toMinor(p.amount,p.currency))return ['NOT_VERIFIED','Cumulative PO amount exceeded'];
   const e=evidence(i.po);
-  if(mode>=3&&Number(e.received)<billed(i.po,i.id)+qty)
-   return ['NOT_VERIFIED','GRN quantity is insufficient'];
-
-  if(mode>=4&&Number(e.accepted)<billed(i.po,i.id)+qty)
-   return ['NOT_VERIFIED','Accepted inspection quantity is insufficient'];
-
+  if(mode>=3&&Number(e.received)<billed(i.po,i.id)+qty)return ['NOT_VERIFIED','GRN quantity is insufficient'];
+  if(mode>=4&&Number(e.accepted)<billed(i.po,i.id)+qty)return ['NOT_VERIFIED','Accepted inspection quantity is insufficient'];
   return ['MATCHED','Evidence passed'];
- };
+}
 
- /* Retain invalid import rows instead of silently discarding them */
- window.importObjects=function(arr){
-  if(!Array.isArray(arr))throw Error('Import data must be an array of records');
-
-  let added=0,invalid=0;
-  arr.forEach((raw,index)=>{
-   let i;
-   try{
-    if(!raw||typeof raw!=='object'||Array.isArray(raw))
-     throw Error('Row is not a valid object');
-
-    i=normalize(raw);
-    if(!i.id)throw Error('Missing invoice ID');
-    if(!i.vendor)throw Error('Missing vendor');
-    if(!i.po)throw Error('Missing PO number');
-    if(!Number.isFinite(i.qty)||i.qty<=0)
-     throw Error('Quantity must be a positive number');
-    if(!Number.isFinite(i.amount)||i.amount<=0)
-     throw Error('Amount must be a positive number');
-    if(!i.currency)throw Error('Missing currency');
-
-    const isDuplicate=S.invoices.some(x=>
-     x.id.toLowerCase()===i.id.toLowerCase()||
-     (i.ref&&x.ref&&x.ref.toLowerCase()===i.ref.toLowerCase())
-    );
-
-    if(isDuplicate){
-     i.duplicate=true;
-     i.status='DUPLICATE';
-     i.approval='BLOCKED';
-     i.reason='Duplicate source ID or reference';
-    }
-
-    S.invoices.push(i);
-    added++;
-   }catch(err){
-    S.quarantine.push({
-     row:index+1,
-     reason:err.message,
-     source:raw,
-     time:new Date().toISOString()
-    });
-    invalid++;
-   }
+function runMatching(write=true){
+  const mode=Number($('matchMode')?.value||S.mode||4);
+  S.mode=String(mode);
+  S.invoices.forEach(i=>{
+    const r=matchOne(i,mode);
+    i.status=r[0];
+    i.reason=r[1];
+    if(i.status==='DUPLICATE')i.approval='BLOCKED';
   });
-
-  log('INVOICES_IMPORTED',added+' accepted; '+invalid+' quarantined');
-  runMatching(false);
+  S.lastMatch=new Date().toISOString();
+  if(write)log('MATCHING_RUN',mode+'-way');
   save();
   render();
+  return true;
+}
 
-  $('importResult').textContent=
-   added+' records imported; '+invalid+
-   ' invalid records retained in quarantine.';
-
-  renderQuarantine();
- };
-
- function renderQuarantine(){
-  let host=$('importResult');
-  if(!host)return;
-  let old=$('quarantinePanel');
-  if(old)old.remove();
-  if(!S.quarantine.length)return;
-
-  let panel=document.createElement('div');
-  panel.id='quarantinePanel';
-  panel.className='card';
-  panel.innerHTML=
-   '<h3>Import Quarantine · '+S.quarantine.length+
-   ' retained rows</h3>'+
-   '<p class="sub">Invalid source records are retained for review; they are not included in matching.</p>'+
-   table(['Source row','Reason','Original data'],
-    S.quarantine.map(x=>[
-     x.row,esc(x.reason),
-     esc(JSON.stringify(x.source))
-    ]))+
-   '<button class="btn small" id="exportQuarantine">Export quarantine CSV</button>';
-
-  host.insertAdjacentElement('afterend',panel);
-  $('exportQuarantine').onclick=()=>{
-   csv('chilva-quarantine.csv',
-    ['Source row','Reason','Original data'],
-    S.quarantine.map(x=>[x.row,x.reason,JSON.stringify(x.source)]));
-  };
- }
-
- /* Prevent invalid and duplicate purchase orders */
- window.addPO=function(){
-  const id=(prompt('PO ID')||'').trim();
-  if(!id)return;
-  if(S.pos.some(p=>p.id.toLowerCase()===id.toLowerCase()))
-   return alert('This PO ID already exists.');
-
-  const vendor=(prompt('Vendor name')||'').trim();
-  if(!vendor)return alert('Vendor name is required.');
-
-  const qty=Number(prompt('Ordered quantity'));
-  const amount=Number(prompt('PO amount'));
-
-  if(!Number.isFinite(qty)||qty<=0||
-     !Number.isFinite(amount)||amount<=0)
-   return alert('Enter valid positive quantity and amount.');
-
-  S.pos.push({id,vendor,qty,amount,currency:'INR'});
-  if(!S.vendors.some(v=>v.name.toLowerCase()===vendor.toLowerCase()))
-   S.vendors.push({name:vendor,gstin:'',currency:'INR'});
-
-  log('PO_CREATED',id);
-  save();
-  render();
- };
-
- /* Prevent NaN and invalid GRN evidence */
- window.addGRN=function(){
-  const id=(prompt('PO ID')||'').trim();
-  if(!po(id))return alert('Unknown PO.');
-
-  const received=Number(prompt('Received quantity'));
-  const accepted=Number(prompt('Accepted inspection quantity'));
-
-  if(!Number.isFinite(received)||!Number.isFinite(accepted)||
-     received<0||accepted<0||accepted>received)
-   return alert('Enter valid quantities. Accepted cannot exceed received.');
-
-  let e=S.grn.find(x=>x.po===id);
-  if(e){e.received=received;e.accepted=accepted}
-  else S.grn.push({po:id,received,accepted});
-
-  log('GRN_UPDATED',id);
-  save();
-  runMatching(false);
-  render();
- };
-
- /* Run All Checks now performs actual data validation */
- window.runAll=function(){
-  if(!S.invoices.length){
-   $('systemNotice').textContent='No invoices available. Import data or load demo data first.';
-   return;
-  }
-
+function runAll(){
+  if(!S.invoices.length){$('systemNotice').textContent='No invoices available. Load demo data or import a file first.';return}
   $('pipelineState').textContent='VALIDATING';
   $('pImport').textContent=S.invoices.length+' source rows';
-
   const errors=[];
-  const poIds=new Set();
-
   S.pos.forEach(p=>{
-   const id=String(p.id||'').toLowerCase();
-   if(!id||poIds.has(id))errors.push('Duplicate or missing PO ID: '+p.id);
-   poIds.add(id);
-   if(!Number.isFinite(Number(p.qty))||p.qty<=0)
-    errors.push('Invalid PO quantity: '+p.id);
-   if(!Number.isFinite(Number(p.amount))||p.amount<=0)
-    errors.push('Invalid PO amount: '+p.id);
+    if(!p.id||!Number.isFinite(Number(p.qty))||p.qty<=0||!Number.isFinite(Number(p.amount))||p.amount<=0)
+      errors.push('Invalid PO: '+p.id);
   });
-
   S.invoices.forEach(i=>{
-   if(!i.id||!i.vendor||!i.po)errors.push('Missing invoice identity: '+i.id);
-   if(!Number.isFinite(Number(i.qty))||i.qty<=0)
-    errors.push('Invalid invoice quantity: '+i.id);
-   if(!Number.isFinite(Number(i.amount))||i.amount<=0)
-    errors.push('Invalid invoice amount: '+i.id);
-   if(Number(i.paid||0)>Number(i.amount))
-    errors.push('Payment exceeds invoice amount: '+i.id);
+    if(!i.id||!i.vendor||!i.po||!Number.isFinite(Number(i.qty))||i.qty<=0||!Number.isFinite(Number(i.amount))||i.amount<=0)
+      errors.push('Invalid invoice: '+i.id);
+    if(toMinor(i.paid,i.currency)>toMinor(i.amount,i.currency))
+      errors.push('Overpayment: '+i.id);
   });
-
-  S.grn.forEach(g=>{
-   if(!Number.isFinite(Number(g.received))||
-      !Number.isFinite(Number(g.accepted))||
-      g.received<0||g.accepted<0||g.accepted>g.received)
-    errors.push('Invalid GRN evidence: '+g.po);
-  });
-
-  $('pValidate').textContent=errors.length?
-   errors.length+' validation issues':'Validation passed';
-
+  $('pValidate').textContent=errors.length?errors.length+' issues':'Validation passed';
   runMatching(false);
   $('pMatch').textContent='Matching completed';
-  $('pApprove').textContent=
-   S.invoices.filter(i=>i.status==='MATCHED'&&i.approval==='PENDING').length+
-   ' awaiting review';
-  $('pPay').textContent=
-   S.invoices.filter(i=>i.posted).length+' posted';
-
-  $('pipelineState').textContent=errors.length?
-   'REVIEW REQUIRED':'CHECKS COMPLETE';
-
-  $('systemNotice').textContent=errors.length?
-   errors.length+' validation issue(s) found. Review records before approval. '+
-   errors.slice(0,4).join(' | '):
-   'Data validation and matching completed. Review exceptions before approval.';
-
-  log('RUN_ALL_CHECKS',
-   errors.length+' validation issues; matching '+S.mode+'-way');
-
+  $('pApprove').textContent=S.invoices.filter(i=>i.status==='MATCHED'&&i.approval==='PENDING').length+' awaiting review';
+  $('pPay').textContent=S.invoices.filter(i=>i.posted&&!i.reversed).length+' posted';
+  $('pipelineState').textContent=errors.length?'REVIEW REQUIRED':'CHECKS COMPLETE';
+  $('systemNotice').textContent=errors.length
+    ? errors.length+' validation issue(s) found: '+errors.slice(0,3).join(' | ')
+    : 'Validation and '+S.mode+'-way matching completed cleanly.';
+  log('RUN_ALL_CHECKS',errors.length+' issues');
   save();
   render();
- };
+}
 
- /* Add regression tests without removing the original QA tests */
- const originalQA=window.runQA;
- window.runQA=function(){
-  originalQA();
-  const tests=S.qa;
-  const add=(name,ok,detail)=>tests.push({
-   name,ok:!!ok,detail:detail|| (ok?'Condition satisfied':'Condition failed')
+function fmtBadge(v){
+  const c=['MATCHED','APPROVED','PAID','POSTED','PASS','BALANCED','CLOSED','OPEN'].includes(v)?(v==='OPEN'?'warn':'good')
+    :['DUPLICATE','BLOCKED','NOT_VERIFIED','VARIANCE','FAIL','OUT OF BALANCE','REVERSED'].includes(v)?'bad'
+    :['PENDING','PARTIAL'].includes(v)?'warn':'info';
+  return `<span class="badge ${c}">${esc(v)}</span>`;
+}
+function table(headers,rows){
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="empty">No records available</td></tr>`}</tbody></table></div>`;
+}
+
+function ledgerTotals(){
+  const dMinor=S.ledger.reduce((a,x)=>a+toMinor(x.debit,'INR'),0);
+  const cMinor=S.ledger.reduce((a,x)=>a+toMinor(x.credit,'INR'),0);
+  return {d:fromMinor(dMinor,'INR'),c:fromMinor(cMinor,'INR'),diff:fromMinor(Math.abs(dMinor-cMinor),'INR'),balanced:dMinor===cMinor};
+}
+
+function netPostedSpend(){
+  const postedM=S.invoices.filter(i=>i.posted).reduce((a,i)=>a+toMinor(i.amount,i.currency),0);
+  const revM=S.creditNotes.reduce((a,x)=>a+toMinor(x.amount,x.currency),0);
+  return fromMinor(Math.max(0,postedM-revM),'INR');
+}
+
+function render(){
+  const matched=S.invoices.filter(i=>i.status==='MATCHED').length;
+  const exc=S.invoices.filter(i=>['DUPLICATE','NOT_VERIFIED','VARIANCE'].includes(i.status)).length;
+  const netPosted=netPostedSpend();
+
+  $('sRows').textContent=S.invoices.length;
+  $('sMatched').textContent=matched;
+  $('sExceptions').textContent=exc;
+  $('sPosted').textContent=money(netPosted,'INR');
+
+  $('dashTable').innerHTML=table(['Invoice','Vendor','PO','Qty','Amount','Status'],
+    S.invoices.slice(0,6).map(i=>[`<b>${esc(i.id)}</b>`,esc(i.vendor),esc(i.po),esc(i.qty),money(i.amount,i.currency),fmtBadge(i.status)]));
+
+  $('invoiceTable').innerHTML=table(['Invoice','Vendor','PO','Qty','Amount','Match','Approval','Posting'],
+    S.invoices.map(i=>[`<b>${esc(i.id)}</b>`,esc(i.vendor),esc(i.po),esc(i.qty),money(i.amount,i.currency),fmtBadge(i.status),fmtBadge(i.approval),i.reversed?fmtBadge('REVERSED'):i.posted?fmtBadge('POSTED'):fmtBadge('NOT POSTED')]));
+
+  $('matchingTable').innerHTML=table(['Invoice','PO','Qty','GRN','Accepted','Result','Reason'],
+    S.invoices.map(i=>{const e=evidence(i.po);return [esc(i.id),esc(i.po),esc(i.qty),esc(e.received),esc(e.accepted),fmtBadge(i.status),esc(i.reason||'Run matching')]}));
+  $('matchRunBadge').textContent=S.lastMatch?'LAST RUN '+new Date(S.lastMatch).toLocaleTimeString():'NOT RUN';
+
+  const excRows=S.invoices.filter(i=>['DUPLICATE','NOT_VERIFIED'].includes(i.status)).map(i=>[esc(i.id),esc(i.po),fmtBadge(i.status),esc(i.reason||'Review')]);
+  S.quarantine.forEach(q=>excRows.push(['QUAR-'+q.row,'—',fmtBadge('BLOCKED'),esc(q.reason)]));
+  $('exceptionsTable').innerHTML=table(['Record','PO','Status','Reason'],excRows);
+
+  $('poTable').innerHTML=table(['PO','Vendor','Ordered','Billed','Remaining','Amount','Status'],
+    S.pos.map(p=>{const b=billed(p.id);return [esc(p.id),esc(p.vendor),esc(p.qty),esc(b),esc(Math.max(0,p.qty-b)),money(p.amount,p.currency),fmtBadge(b>=p.qty?'CLOSED':'OPEN')]}));
+
+  $('grnPoSelect').innerHTML=S.pos.map(p=>`<option value="${esc(p.id)}">${esc(p.id)} (${esc(p.vendor)})</option>`).join('');
+  $('grnTable').innerHTML=table(['PO','Received qty','Accepted qty','Variance vs billed'],
+    S.pos.map(p=>{const e=evidence(p.id),b=billed(p.id);return [esc(p.id),esc(e.received),esc(e.accepted),esc(Math.max(0,b-e.accepted))]}));
+
+  $('vendorTable').innerHTML=table(['Vendor','GSTIN (demo)','Currency','POs','Matched / Total'],
+    S.vendors.map(v=>{
+      const vInvs=S.invoices.filter(i=>i.vendor===v.name);
+      const mCount=vInvs.filter(i=>i.status==='MATCHED').length;
+      return [esc(v.name),esc(v.gstin||'—'),esc(v.currency),S.pos.filter(p=>p.vendor===v.name).length,`${mCount} / ${vInvs.length}`];
+    }));
+
+  $('approvalRole').value=$('role').value;
+  $('approvalTable').innerHTML=table(['Invoice','Match','Approval','Posted','Action'],
+    S.invoices.map(i=>[esc(i.id),fmtBadge(i.status),fmtBadge(i.approval),fmtBadge(i.posted?'YES':'NO'),
+      i.reversed?fmtBadge('REVERSED')
+      :i.duplicate?fmtBadge('DUPLICATE BLOCKED')
+      :i.status!=='MATCHED'?'<span class="muted">Resolve exception</span>'
+      :S.periodClosed?fmtBadge('PERIOD CLOSED')
+      :i.approval==='PENDING'?`<button class="btn small" onclick="approve('${esc(i.id)}')">Approve</button>`
+      :i.approval==='APPROVED'&&!i.posted?`<button class="btn small primary" onclick="postInvoice('${esc(i.id)}')">Post</button>`
+      :fmtBadge('POSTED')
+    ]));
+
+  const postedActive=S.invoices.filter(i=>i.posted&&!i.duplicate&&!i.reversed);
+  $('revInvoice').innerHTML=postedActive.map(i=>`<option value="${esc(i.id)}">${esc(i.id)} · ${money(i.amount,i.currency)}</option>`).join('');
+  $('creditNotesTable').innerHTML=table(['CN ID','Invoice','Amount','Reason','Date'],
+    S.creditNotes.map(c=>[esc(c.id),esc(c.invoice),money(c.amount,c.currency),esc(c.reason),esc(new Date(c.date).toLocaleString())]));
+
+  $('payInvoice').innerHTML=postedActive.filter(i=>toMinor(i.amount,i.currency)>toMinor(i.paid,i.currency))
+    .map(i=>`<option value="${esc(i.id)}">${esc(i.id)} · Bal ${money(fromMinor(toMinor(i.amount,i.currency)-toMinor(i.paid,i.currency),i.currency),i.currency)}</option>`).join('');
+  $('paymentTable').innerHTML=table(['Invoice','Gross','Paid','Balance','Status'],
+    postedActive.map(i=>{
+      const balM=Math.max(0,toMinor(i.amount,i.currency)-toMinor(i.paid,i.currency));
+      const st=balM===0?'PAID':toMinor(i.paid,i.currency)>0?'PARTIAL':'OPEN';
+      return [esc(i.id),money(i.amount,i.currency),money(i.paid,i.currency),money(fromMinor(balM,i.currency),i.currency),fmtBadge(st)];
+    }));
+
+  const lt=ledgerTotals();
+  $('debits').textContent=money(lt.d,'INR');
+  $('credits').textContent=money(lt.c,'INR');
+  $('difference').textContent=money(lt.diff,'INR');
+  $('journalCount').textContent=S.ledger.length;
+  $('ledgerBalance').textContent=lt.balanced?'BALANCED':'OUT OF BALANCE';
+  $('ledgerBalance').className='badge '+(lt.balanced?'good':'bad');
+  $('ledgerTable').innerHTML=table(['Journal','Reference','Account','Debit','Credit','Type'],
+    S.ledger.map(x=>[esc(x.id),esc(x.ref),esc(x.account),money(x.debit,'INR'),money(x.credit,'INR'),esc(x.type)]));
+
+  $('periodBadge').textContent=S.periodClosed?'CLOSED':'OPEN';
+  $('periodBadge').className='badge '+(S.periodClosed?'bad':'good');
+  $('periodStatus').textContent=S.periodClosed?'Period is LOCKED. New approvals and postings are blocked.':'Current local period is OPEN.';
+  $('periodChecklist').innerHTML=
+    `<div class="checkrow"><span>Ledger balanced</span>${fmtBadge(lt.balanced?'PASS':'FAIL')}</div>`+
+    `<div class="checkrow"><span>Open exceptions</span>${fmtBadge(exc===0?'PASS':'REVIEW REQUIRED')}</div>`;
+
+  const openBalM=postedActive.reduce((a,i)=>a+Math.max(0,toMinor(i.amount,i.currency)-toMinor(i.paid,i.currency)),0);
+  $('intelStats').innerHTML=
+    `<div class="stat"><div class="statlabel">Net Posted Spend</div><div class="statvalue">${money(netPosted,'INR')}</div></div>`+
+    `<div class="stat"><div class="statlabel">Open Payable Cash Need</div><div class="statvalue">${money(fromMinor(openBalM,'INR'),'INR')}</div></div>`+
+    `<div class="stat"><div class="statlabel">Reversals / Credits</div><div class="statvalue">${S.creditNotes.length}</div></div>`+
+    `<div class="stat"><div class="statlabel">Quarantined Rows</div><div class="statvalue">${S.quarantine.length}</div></div>`;
+
+  const pct=Math.min(100,Math.round((netPosted/S.budgetCap)*100));
+  $('budgetPanel').innerHTML=`<div class="checkrow"><span>Budget Cap</span><b>${money(S.budgetCap,'INR')}</b></div><div class="checkrow"><span>Net Posted Spend</span><b>${money(netPosted,'INR')} (${pct}%)</b></div><div class="bar"><span style="width:${pct}%"></span></div>`;
+
+  $('riskTable').innerHTML=table(['Invoice','Vendor','GSTIN format','Risk result'],
+    S.invoices.map(i=>{
+      const v=S.vendors.find(x=>x.name===i.vendor);
+      const ok=v&&/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v.gstin||'');
+      return [esc(i.id),esc(i.vendor),fmtBadge(ok?'FORMAT OK':'CHECK'),fmtBadge(i.status==='MATCHED'?'NO MATCH EXCEPTION':'REVIEW REQUIRED')];
+    }));
+
+  $('auditTable').innerHTML=table(['Time','Role','Action','Details'],
+    S.audit.map(a=>[esc(new Date(a.time).toLocaleString()),esc(a.role),esc(a.action),esc(a.detail)]));
+
+  renderQuarantine();
+  renderQAState();
+}
+
+function renderQuarantine(){
+  const host=$('quarantinePanel');
+  if(!host)return;
+  if(!S.quarantine.length){host.innerHTML='';return}
+  host.innerHTML=`<div class="card" style="margin-top:12px"><h3>Import Quarantine · ${S.quarantine.length} retained rows</h3>`+
+    table(['Source row','Reason','Original data'],S.quarantine.map(x=>[esc(x.row),esc(x.reason),esc(JSON.stringify(x.source))]))+
+    `<button class="btn small" style="margin-top:8px" onclick="exportQuarantine()">Export quarantine CSV</button></div>`;
+}
+
+function approve(id){
+  if(S.periodClosed)return alert('Period is closed.');
+  const i=S.invoices.find(x=>x.id===id);
+  if(!i||i.status!=='MATCHED'||duplicate(i)||i.reversed||i.approval==='BLOCKED')return alert('Approval blocked: resolve exception first.');
+  if(!['ADMIN','AP_APPROVER'].includes($('role').value))return alert('Select AP_APPROVER or ADMIN role.');
+  i.approval='APPROVED';
+  log('INVOICE_APPROVED',id);
+  save();render();
+}
+
+function postInvoice(id){
+  if(S.periodClosed)return alert('Period is closed.');
+  const i=S.invoices.find(x=>x.id===id);
+  if(!i||i.approval!=='APPROVED'||i.status!=='MATCHED'||duplicate(i)||i.reversed||i.posted)return alert('Posting blocked.');
+  if(!['ADMIN','AP_POSTER'].includes($('role').value))return alert('Select AP_POSTER or ADMIN role.');
+  i.posted=true;
+  S.ledger.push(
+    {id:'JE-'+(S.ledger.length+1),ref:id,account:'Inventory / Expense',debit:i.amount,credit:0,type:'POST'},
+    {id:'JE-'+(S.ledger.length+2),ref:id,account:'Accounts Payable',debit:0,credit:i.amount,type:'POST'}
+  );
+  log('INVOICE_POSTED',id);
+  save();render();
+}
+
+function reverseInvoice(){
+  const id=$('revInvoice').value,reason=($('revReason').value||'Manual reversal').trim();
+  const i=S.invoices.find(x=>x.id===id);
+  if(!i||!i.posted||i.reversed)return $('revMsg').textContent='Select an active posted invoice.';
+  if(!['ADMIN','AP_POSTER'].includes($('role').value))return $('revMsg').textContent='Select AP_POSTER or ADMIN role.';
+  i.reversed=true;
+  i.status='REVERSED';
+  const cnId='CN-'+String(S.creditNotes.length+1).padStart(3,'0');
+  S.creditNotes.push({id:cnId,invoice:id,amount:i.amount,currency:i.currency,reason,date:new Date().toISOString()});
+  S.ledger.push(
+    {id:'JE-'+(S.ledger.length+1),ref:cnId,account:'Accounts Payable',debit:i.amount,credit:0,type:'REVERSAL'},
+    {id:'JE-'+(S.ledger.length+2),ref:cnId,account:'Inventory / Expense',debit:0,credit:i.amount,type:'REVERSAL'}
+  );
+  log('INVOICE_REVERSED',id+' -> '+cnId);
+  $('revReason').value='';
+  $('revMsg').textContent='Created '+cnId+' and posted balanced reversal journal.';
+  save();render();
+}
+
+function canAcceptPayment(i,amt){
+  if(!i||!i.posted||i.reversed||i.approval!=='APPROVED'||!Number.isFinite(amt)||amt<=0)return false;
+  return toMinor(amt,i.currency)<=toMinor(i.amount,i.currency)-toMinor(i.paid,i.currency);
+}
+
+function recordPayment(){
+  const id=$('payInvoice').value,i=S.invoices.find(x=>x.id===id),amt=Number($('payAmount').value),ref=$('payRef').value.trim();
+  if(!ref)return $('paymentMsg').textContent='Bank reference (idempotency key) is required.';
+  if(S.payments.some(p=>p.ref.toLowerCase()===ref.toLowerCase()))return $('paymentMsg').textContent='Duplicate payment reference blocked (idempotency guard).';
+  if(!canAcceptPayment(i,amt))return $('paymentMsg').textContent='Invalid payment amount or invoice not eligible.';
+  i.paid=fromMinor(toMinor(i.paid,i.currency)+toMinor(amt,i.currency),i.currency);
+  S.payments.push({invoice:id,amount:amt,ref,date:new Date().toISOString()});
+  S.ledger.push(
+    {id:'JE-'+(S.ledger.length+1),ref,account:'Accounts Payable',debit:amt,credit:0,type:'PAYMENT'},
+    {id:'JE-'+(S.ledger.length+2),ref,account:'Bank',debit:0,credit:amt,type:'PAYMENT'}
+  );
+  log('PAYMENT_RECORDED',id+' '+money(amt,i.currency)+' ['+ref+']');
+  $('paymentMsg').textContent='Payment recorded. Remaining: '+money(fromMinor(toMinor(i.amount,i.currency)-toMinor(i.paid,i.currency),i.currency),i.currency);
+  $('payAmount').value='';$('payRef').value='';
+  save();render();
+}
+
+function togglePeriodClose(){S.periodClosed=!S.periodClosed;log(S.periodClosed?'PERIOD_CLOSED':'PERIOD_REOPENED');save();render()}
+function updateBudgetCap(){const v=Number($('budgetCapInput').value);if(!Number.isFinite(v)||v<=0)return alert('Enter a positive budget cap.');S.budgetCap=v;log('BUDGET_UPDATED',money(v,'INR'));save();render()}
+
+function addPO(){
+  const id=(prompt('PO ID')||'').trim();if(!id)return;
+  if(S.pos.some(p=>p.id.toLowerCase()===id.toLowerCase()))return alert('Duplicate PO ID.');
+  const vendor=(prompt('Vendor name')||'').trim();
+  const qty=Number(prompt('Ordered quantity'));
+  const amount=Number(prompt('PO amount'));
+  if(!vendor||!Number.isFinite(qty)||qty<=0||!Number.isFinite(amount)||amount<=0)return alert('Invalid PO details.');
+  S.pos.push({id,vendor,qty,amount,currency:'INR'});
+  if(!S.vendors.some(v=>v.name.toLowerCase()===vendor.toLowerCase()))S.vendors.push({name:vendor,gstin:'',currency:'INR'});
+  log('PO_CREATED',id);save();render();
+}
+
+function saveGRN(){
+  const id=$('grnPoSelect').value;
+  if(!po(id))return $('grnMsg').textContent='Select a valid PO.';
+  const rec=Number($('grnRecInput').value),acc=Number($('grnAccInput').value);
+  if(!Number.isFinite(rec)||!Number.isFinite(acc)||rec<0||acc<0||acc>rec)
+    return $('grnMsg').textContent='Enter valid non-negative quantities (accepted <= received).';
+  const e=S.grn.find(x=>x.po===id);
+  if(e){e.received=rec;e.accepted=acc}else S.grn.push({po:id,received:rec,accepted:acc});
+  $('grnMsg').textContent='Updated '+id+' evidence.';
+  log('GRN_UPDATED',`${id} rec=${rec} acc=${acc}`);
+  runMatching(false);save();render();
+}
+
+function normalize(o){
+  return {
+    id:String(o.invoiceId??o.id??o.invoice??'').trim(),
+    vendor:String(o.vendor??o.vendorName??'').trim(),
+    po:String(o.po??o.poNumber??'').trim(),
+    qty:Number(o.qty??o.quantity),
+    amount:Number(o.amount??o.total),
+    currency:String(o.currency||'INR').toUpperCase(),
+    ref:String(o.ref??o.reference??o.invoiceId??o.id??'').trim(),
+    status:'PENDING',approval:'PENDING',posted:false,reversed:false,duplicate:false,paid:0
+  };
+}
+
+function importObjects(arr){
+  if(!Array.isArray(arr))throw Error('Import data must be an array');
+  let added=0,invalid=0;
+  arr.forEach((raw,idx)=>{
+    try{
+      if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid row object');
+      const i=normalize(raw);
+      if(!i.id)throw Error('Missing invoice ID');
+      if(!i.vendor)throw Error('Missing vendor');
+      if(!i.po)throw Error('Missing PO number');
+      if(!Number.isFinite(i.qty)||i.qty<=0)throw Error('Quantity must be positive');
+      if(!Number.isFinite(i.amount)||i.amount<=0)throw Error('Amount must be positive');
+      const isDup=S.invoices.some(x=>x.id.toLowerCase()===i.id.toLowerCase()||(i.ref&&x.ref&&x.ref.toLowerCase()===i.ref.toLowerCase()));
+      if(isDup){i.duplicate=true;i.status='DUPLICATE';i.approval='BLOCKED';i.reason='Duplicate ID or reference'}
+      S.invoices.push(i);added++;
+    }catch(err){
+      S.quarantine.push({row:idx+1,reason:err.message,source:raw,time:new Date().toISOString()});invalid++;
+    }
   });
+  log('INVOICES_IMPORTED',`${added} accepted; ${invalid} quarantined`);
+  runMatching(false);save();render();
+  $('importResult').textContent=`${added} records imported; ${invalid} invalid records retained in quarantine.`;
+}
 
-  const p=po('PO-1001');
-  if(p){
-   add('Cumulative PO amount cannot exceed PO total',
-    amountBilled('PO-1001')<=p.amount+0.005);
-   add('Cumulative PO quantity cannot exceed PO total',
-    billed('PO-1001')<=p.qty+0.000001);
+function parseCSV(t){
+  const rows=[];let row=[],v='',q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(c==='"'&&q&&t[i+1]==='"'){v+='"';i++}
+    else if(c==='"')q=!q;
+    else if(c===','&&!q){row.push(v);v=''}
+    else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&t[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}
+    else v+=c;
   }
+  row.push(v);
+  if(row.some(x=>x.trim()))rows.push(row);
+  if(!rows.length)return [];
+  const h=rows.shift().map(x=>x.trim());
+  return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));
+}
 
-  add('Invalid import quarantine is available',
-   Array.isArray(S.quarantine));
-  add('Duplicate PO IDs are not created by add-PO workflow',
-   new Set(S.pos.map(x=>x.id.toLowerCase())).size===S.pos.length);
-  add('All invoice amounts are positive and finite',
-   S.invoices.every(i=>Number.isFinite(Number(i.amount))&&i.amount>0));
-  add('All invoice quantities are positive and finite',
-   S.invoices.every(i=>Number.isFinite(Number(i.qty))&&i.qty>0));
+function importPaste(){
+  const t=$('pasteData').value.trim();if(!t)return alert('Paste CSV or JSON first');
+  try{importObjects(t.startsWith('[')?JSON.parse(t):parseCSV(t))}catch(e){$('importResult').textContent='Import failed: '+e.message}
+}
+function importFile(){
+  const f=$('fileInput').files[0];if(!f)return alert('Choose a file');
+  const ext=f.name.toLowerCase().split('.').pop(),r=new FileReader();
+  r.onload=()=>{
+    try{
+      let a;
+      if(ext==='json')a=JSON.parse(r.result);
+      else if(ext==='xlsx'||ext==='xls'){
+        if(!window.XLSX)throw Error('SheetJS unavailable (check internet). Use CSV/JSON offline.');
+        const wb=XLSX.read(r.result,{type:'array'});
+        a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+      }else a=parseCSV(r.result);
+      importObjects(a);
+    }catch(e){$('importResult').textContent='Import failed: '+e.message}
+  };
+  if(ext==='xlsx'||ext==='xls')r.readAsArrayBuffer(f);else r.readAsText(f);
+}
+
+function csv(name,heads,rows){
+  const text=[heads,...rows].map(r=>r.map(csvSafe).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+function exportInvoices(){csv('chilva-invoices-v9.csv',['Invoice','Vendor','PO','Qty','Amount','Currency','Ref','Match','Approval','Posted','Reversed','Duplicate'],S.invoices.map(i=>[i.id,i.vendor,i.po,i.qty,i.amount,i.currency,i.ref,i.status,i.approval,i.posted,i.reversed,i.duplicate]))}
+function exportPayments(){csv('chilva-payments-v9.csv',['Invoice','Amount','Reference','Date'],S.payments.map(x=>[x.invoice,x.amount,x.ref,x.date]))}
+function exportLedger(){csv('chilva-ledger-v9.csv',['Journal','Reference','Account','Debit','Credit','Type'],S.ledger.map(x=>[x.id,x.ref,x.account,x.debit,x.credit,x.type]))}
+function exportPO(){csv('chilva-po-v9.csv',['PO','Vendor','Ordered','Billed','Remaining','Amount'],S.pos.map(p=>[p.id,p.vendor,p.qty,billed(p.id),Math.max(0,p.qty-billed(p.id)),p.amount]))}
+function exportAudit(){csv('chilva-audit-v9.csv',['Time','Role','Action','Details'],S.audit.map(a=>[a.time,a.role,a.action,a.detail]))}
+function exportQuarantine(){csv('chilva-quarantine-v9.csv',['Row','Reason','Source'],S.quarantine.map(x=>[x.row,x.reason,JSON.stringify(x.source)]))}
+
+function backup(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+  a.download='chilva-invoiceflow-9-backup.json';a.click();URL.revokeObjectURL(a.href);
+  $('backupMsg').textContent='Backup downloaded.';
+}
+function restoreBackup(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const x=JSON.parse(r.result);
+      if(!x||!Array.isArray(x.invoices)||!Array.isArray(x.pos)||!Array.isArray(x.ledger))throw Error('Invalid backup schema');
+      S=migrateState(x);log('BACKUP_RESTORED');save();render();
+      $('backupMsg').textContent='Backup validated and restored safely.';
+    }catch(e){$('backupMsg').textContent='Restore rejected: '+e.message}
+  };
+  r.readAsText(f);
+}
+
+function loadDemo(){S=seed();log('DEMO_DATA_LOADED','9.0 default scenario');runMatching(false);save();render()}
+function resetDemo(){if(!confirm('Reset all local InvoiceFlow 9.0 data?'))return;S=seed();log('DEMO_RESET');save();render();go('dashboard')}
+
+function runQA(){
+  const tests=[];
+  const test=(name,fn)=>{let ok=false,detail='';try{ok=!!fn();detail=ok?'Condition satisfied':'Condition failed'}catch(e){detail=e.message}tests.push({name,ok,detail})};
+  const p=po('PO-1001'),inv=S.invoices.filter(i=>i.po==='PO-1001'&&!duplicate(i));
+  test('PO-1001 ordered quantity is 100',()=>p&&p.qty===100);
+  test('60 + 40 cumulative billing equals 100',()=>inv.reduce((a,i)=>a+i.qty,0)===100);
+  test('PO-1001 remaining quantity is zero',()=>p&&p.qty-billed('PO-1001')===0);
+  test('Duplicate source row retained',()=>S.invoices.some(i=>i.id==='INV-040-DUP'&&duplicate(i)));
+  test('Duplicate blocked from approval',()=>S.invoices.filter(duplicate).every(i=>i.approval==='BLOCKED'));
+  test('Invoice register contains >= 4 source rows',()=>S.invoices.length>=4);
+  test('Unknown PO cannot match',()=>matchOne({id:'X',vendor:'X',po:'MISSING',qty:1,amount:1,currency:'INR'},2)[0]==='NOT_VERIFIED');
+  test('GRN variance correctly blocked',()=>matchOne({id:'X',vendor:'Kaveri Precision Works',po:'PO-2002',qty:10,amount:100,currency:'INR'},4)[0]==='NOT_VERIFIED');
+  test('Ledger debit equals credit (minor units)',()=>ledgerTotals().balanced);
+  test('Payment overpay guard',()=>{const probe={posted:true,reversed:false,approval:'APPROVED',amount:100,paid:40,currency:'INR'};return !canAcceptPayment(probe,61)&&canAcceptPayment(probe,60)});
+  test('CSV parser supports quoted commas',()=>parseCSV('invoiceId,vendor\nA,"B, C"')[0].vendor==='B, C');
+  test('CSV formula injection neutralized',()=>csvSafe('=SUM(A1:A2)')==='"\'=SUM(A1:A2)"');
+  test('Role simulation disclosure present in DOM',()=>document.body.textContent.includes('Client-side role simulation only'));
+  test('Payment never exceeds invoice gross',()=>S.invoices.every(i=>toMinor(i.paid,i.currency)<=toMinor(i.amount,i.currency)));
+  test('No duplicate invoice posted',()=>S.invoices.filter(duplicate).every(i=>!i.posted));
+  test('Minor-unit 0-decimal currency (JPY)',()=>toMinor(1250,'JPY')===1250&&fromMinor(1250,'JPY')===1250);
+  test('Minor-unit 2-decimal currency (INR)',()=>toMinor(0.1+0.2,'INR')===30);
+  test('Minor-unit 3-decimal currency (KWD)',()=>toMinor(12.345,'KWD')===12345);
+  test('Cumulative PO amount cannot exceed PO total',()=>p&&amountBilledMinor('PO-1001',null,'INR')<=toMinor(p.amount,'INR'));
+  test('Quarantine array initialized',()=>Array.isArray(S.quarantine));
+  test('Duplicate PO IDs prevented',()=>new Set(S.pos.map(x=>x.id.toLowerCase())).size===S.pos.length);
+  test('Credit notes array initialized',()=>Array.isArray(S.creditNotes));
+  test('Net posted spend is non-negative',()=>netPostedSpend()>=0);
+  test('Mobile navigation drawer element exists',()=>!!$('mobileMenuBtn')&&!!$('navBackdrop'));
 
   S.qa=tests;
-  log('QA_UPGRADE_CHECKS',
-   tests.filter(t=>t.ok).length+'/'+tests.length+' passed');
-  save();
-  renderQAState();
-  $('qaTable').innerHTML=table(['Test','Result','Details'],
-   tests.map(t=>[
-    esc(t.name),fmtBadge(t.ok?'PASS':'FAIL'),esc(t.detail)
-   ]));
+  log('QA_RUN',tests.filter(t=>t.ok).length+'/'+tests.length+' passed');
+  save();renderQAState();
+  $('qaTable').innerHTML=table(['Test','Result','Details'],tests.map(t=>[esc(t.name),fmtBadge(t.ok?'PASS':'FAIL'),esc(t.detail)]));
   return tests;
- };
+}
 
- /* Add quarantine count to the import page */
- renderQuarantine();
-})();
+function renderQAState(){
+  if(!S.qa||!S.qa.length)return;
+  const p=S.qa.filter(x=>x.ok).length,f=S.qa.length-p;
+  $('qaPass').textContent=p;
+  $('qaFail').textContent=f;
+  $('qaStatus').textContent=0;
+  const last=S.audit.find(x=>x.action==='QA_RUN');
+  $('qaTime').textContent=last?new Date(last.time).toLocaleTimeString():'—';
+}
+
+function init(){
+  if(!S.audit.length)log('SYSTEM_STARTED','InvoiceFlow 9.0 local demo');
+  if($('matchMode'))$('matchMode').value=S.mode||'4';
+  if($('healthText'))$('healthText').textContent='SYSTEM ONLINE';
+  render();
+  if(!S.lastMatch&&S.invoices.length)runMatching(false);
+}
+init();
 </script>
-</body></html>
+</body>
+</html>
