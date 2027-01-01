@@ -77,4 +77,350 @@ function runQA(){let tests=[];const test=(name,fn)=>{let ok=false,detail='';try{
 function renderQAState(){if(!S.qa||!S.qa.length)return;let p=S.qa.filter(x=>x.ok).length,f=S.qa.length-p;$('qaPass').textContent=p;$('qaFail').textContent=f;$('qaStatus').textContent=0;$('qaTime').textContent=S.audit.find(x=>x.action==='QA_RUN')?new Date(S.audit.find(x=>x.action==='QA_RUN').time).toLocaleTimeString():'—'}
 function init(){if(!S.audit.length)log('SYSTEM_STARTED','InvoiceFlow 8.0 local demo');$('matchMode').value=S.mode||'4';$('healthText').textContent='SYSTEM ONLINE';render();if(!S.lastMatch&&S.invoices.length)runMatching(false);render()}
 init();
-</script></body></html>
+</script>
+<style>
+/* CHILVA responsive navigation upgrade */
+.mobile-menu-btn{display:none}
+.nav-backdrop{display:none}
+@media(max-width:980px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .mobile-menu-btn{display:inline-flex;align-items:center;justify-content:center}
+ .side{
+  position:fixed!important;top:82px!important;bottom:12px!important;
+  left:10px!important;width:min(300px,86vw)!important;
+  height:auto!important;min-height:0!important;
+  display:block!important;overflow-y:auto!important;
+  z-index:50!important;border:1px solid var(--line);
+  box-shadow:0 20px 60px #000b;
+  transform:translateX(-115%);transition:transform .22s ease;
+  border-radius:18px;
+ }
+ body.nav-open .side{transform:translateX(0)}
+ .sidehead{display:block!important}
+ .nav{width:100%!important;white-space:normal!important;
+  display:flex!important;font-size:12px!important}
+ .nav .ico{display:inline-block!important}
+ .nav-backdrop{
+  display:block;position:fixed;inset:0;background:#0009;
+  z-index:40;opacity:0;pointer-events:none;transition:.2s
+ }
+ body.nav-open .nav-backdrop{opacity:1;pointer-events:auto}
+}
+@media(max-width:600px){
+ .formgrid{grid-template-columns:1fr}
+ .tablewrap{max-width:100%;overscroll-behavior-x:contain}
+ .btn{min-height:40px}
+ input,select,textarea{font-size:16px}
+}
+</style>
+
+<script>
+/* CHILVA InvoiceFlow 8.1 upgrade layer */
+(function(){
+ 'use strict';
+
+ /* Mobile menu: desktop sidebar design remains unchanged */
+ const top=document.querySelector('.top');
+ const side=document.querySelector('.side');
+ if(top&&side&&!document.querySelector('.mobile-menu-btn')){
+  const menu=document.createElement('button');
+  menu.className='btn ghost mobile-menu-btn';
+  menu.type='button';
+  menu.textContent='☰';
+  menu.setAttribute('aria-label','Open navigation menu');
+  menu.onclick=()=>document.body.classList.toggle('nav-open');
+  top.insertBefore(menu,top.firstChild);
+
+  const backdrop=document.createElement('div');
+  backdrop.className='nav-backdrop';
+  backdrop.onclick=()=>document.body.classList.remove('nav-open');
+  document.body.appendChild(backdrop);
+
+  side.querySelectorAll('.nav').forEach(b=>{
+   b.addEventListener('click',()=>document.body.classList.remove('nav-open'));
+  });
+ }
+
+ /* Preserve source records that fail import validation */
+ S.quarantine=Array.isArray(S.quarantine)?S.quarantine:[];
+
+ function amountBilled(poId,exclude){
+  return S.invoices
+   .filter(i=>i.po===poId&&i.id!==exclude&&!i.duplicate)
+   .reduce((sum,i)=>sum+Number(i.amount||0),0);
+ }
+
+ /* Stronger 2 / 3 / 4-way matching */
+ window.matchOne=function(i,mode){
+  if(i.duplicate)return ['DUPLICATE','Duplicate source row retained'];
+  const p=po(i.po);
+  if(!p)return ['NOT_VERIFIED','Unknown PO'];
+  if(p.vendor!==i.vendor)return ['NOT_VERIFIED','Vendor mismatch'];
+  if(p.currency!==i.currency)return ['NOT_VERIFIED','Currency mismatch'];
+
+  const qty=Number(i.qty),amount=Number(i.amount);
+  if(!Number.isFinite(qty)||qty<=0)
+   return ['NOT_VERIFIED','Invalid invoice quantity'];
+  if(!Number.isFinite(amount)||amount<=0)
+   return ['NOT_VERIFIED','Invalid invoice amount'];
+
+  if(billed(i.po,i.id)+qty>Number(p.qty)+0.000001)
+   return ['NOT_VERIFIED','Cumulative PO quantity exceeded'];
+
+  if(amountBilled(i.po,i.id)+amount>Number(p.amount)+0.005)
+   return ['NOT_VERIFIED','Cumulative PO amount exceeded'];
+
+  const e=evidence(i.po);
+  if(mode>=3&&Number(e.received)<billed(i.po,i.id)+qty)
+   return ['NOT_VERIFIED','GRN quantity is insufficient'];
+
+  if(mode>=4&&Number(e.accepted)<billed(i.po,i.id)+qty)
+   return ['NOT_VERIFIED','Accepted inspection quantity is insufficient'];
+
+  return ['MATCHED','Evidence passed'];
+ };
+
+ /* Retain invalid import rows instead of silently discarding them */
+ window.importObjects=function(arr){
+  if(!Array.isArray(arr))throw Error('Import data must be an array of records');
+
+  let added=0,invalid=0;
+  arr.forEach((raw,index)=>{
+   let i;
+   try{
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))
+     throw Error('Row is not a valid object');
+
+    i=normalize(raw);
+    if(!i.id)throw Error('Missing invoice ID');
+    if(!i.vendor)throw Error('Missing vendor');
+    if(!i.po)throw Error('Missing PO number');
+    if(!Number.isFinite(i.qty)||i.qty<=0)
+     throw Error('Quantity must be a positive number');
+    if(!Number.isFinite(i.amount)||i.amount<=0)
+     throw Error('Amount must be a positive number');
+    if(!i.currency)throw Error('Missing currency');
+
+    const isDuplicate=S.invoices.some(x=>
+     x.id.toLowerCase()===i.id.toLowerCase()||
+     (i.ref&&x.ref&&x.ref.toLowerCase()===i.ref.toLowerCase())
+    );
+
+    if(isDuplicate){
+     i.duplicate=true;
+     i.status='DUPLICATE';
+     i.approval='BLOCKED';
+     i.reason='Duplicate source ID or reference';
+    }
+
+    S.invoices.push(i);
+    added++;
+   }catch(err){
+    S.quarantine.push({
+     row:index+1,
+     reason:err.message,
+     source:raw,
+     time:new Date().toISOString()
+    });
+    invalid++;
+   }
+  });
+
+  log('INVOICES_IMPORTED',added+' accepted; '+invalid+' quarantined');
+  runMatching(false);
+  save();
+  render();
+
+  $('importResult').textContent=
+   added+' records imported; '+invalid+
+   ' invalid records retained in quarantine.';
+
+  renderQuarantine();
+ };
+
+ function renderQuarantine(){
+  let host=$('importResult');
+  if(!host)return;
+  let old=$('quarantinePanel');
+  if(old)old.remove();
+  if(!S.quarantine.length)return;
+
+  let panel=document.createElement('div');
+  panel.id='quarantinePanel';
+  panel.className='card';
+  panel.innerHTML=
+   '<h3>Import Quarantine · '+S.quarantine.length+
+   ' retained rows</h3>'+
+   '<p class="sub">Invalid source records are retained for review; they are not included in matching.</p>'+
+   table(['Source row','Reason','Original data'],
+    S.quarantine.map(x=>[
+     x.row,esc(x.reason),
+     esc(JSON.stringify(x.source))
+    ]))+
+   '<button class="btn small" id="exportQuarantine">Export quarantine CSV</button>';
+
+  host.insertAdjacentElement('afterend',panel);
+  $('exportQuarantine').onclick=()=>{
+   csv('chilva-quarantine.csv',
+    ['Source row','Reason','Original data'],
+    S.quarantine.map(x=>[x.row,x.reason,JSON.stringify(x.source)]));
+  };
+ }
+
+ /* Prevent invalid and duplicate purchase orders */
+ window.addPO=function(){
+  const id=(prompt('PO ID')||'').trim();
+  if(!id)return;
+  if(S.pos.some(p=>p.id.toLowerCase()===id.toLowerCase()))
+   return alert('This PO ID already exists.');
+
+  const vendor=(prompt('Vendor name')||'').trim();
+  if(!vendor)return alert('Vendor name is required.');
+
+  const qty=Number(prompt('Ordered quantity'));
+  const amount=Number(prompt('PO amount'));
+
+  if(!Number.isFinite(qty)||qty<=0||
+     !Number.isFinite(amount)||amount<=0)
+   return alert('Enter valid positive quantity and amount.');
+
+  S.pos.push({id,vendor,qty,amount,currency:'INR'});
+  if(!S.vendors.some(v=>v.name.toLowerCase()===vendor.toLowerCase()))
+   S.vendors.push({name:vendor,gstin:'',currency:'INR'});
+
+  log('PO_CREATED',id);
+  save();
+  render();
+ };
+
+ /* Prevent NaN and invalid GRN evidence */
+ window.addGRN=function(){
+  const id=(prompt('PO ID')||'').trim();
+  if(!po(id))return alert('Unknown PO.');
+
+  const received=Number(prompt('Received quantity'));
+  const accepted=Number(prompt('Accepted inspection quantity'));
+
+  if(!Number.isFinite(received)||!Number.isFinite(accepted)||
+     received<0||accepted<0||accepted>received)
+   return alert('Enter valid quantities. Accepted cannot exceed received.');
+
+  let e=S.grn.find(x=>x.po===id);
+  if(e){e.received=received;e.accepted=accepted}
+  else S.grn.push({po:id,received,accepted});
+
+  log('GRN_UPDATED',id);
+  save();
+  runMatching(false);
+  render();
+ };
+
+ /* Run All Checks now performs actual data validation */
+ window.runAll=function(){
+  if(!S.invoices.length){
+   $('systemNotice').textContent='No invoices available. Import data or load demo data first.';
+   return;
+  }
+
+  $('pipelineState').textContent='VALIDATING';
+  $('pImport').textContent=S.invoices.length+' source rows';
+
+  const errors=[];
+  const poIds=new Set();
+
+  S.pos.forEach(p=>{
+   const id=String(p.id||'').toLowerCase();
+   if(!id||poIds.has(id))errors.push('Duplicate or missing PO ID: '+p.id);
+   poIds.add(id);
+   if(!Number.isFinite(Number(p.qty))||p.qty<=0)
+    errors.push('Invalid PO quantity: '+p.id);
+   if(!Number.isFinite(Number(p.amount))||p.amount<=0)
+    errors.push('Invalid PO amount: '+p.id);
+  });
+
+  S.invoices.forEach(i=>{
+   if(!i.id||!i.vendor||!i.po)errors.push('Missing invoice identity: '+i.id);
+   if(!Number.isFinite(Number(i.qty))||i.qty<=0)
+    errors.push('Invalid invoice quantity: '+i.id);
+   if(!Number.isFinite(Number(i.amount))||i.amount<=0)
+    errors.push('Invalid invoice amount: '+i.id);
+   if(Number(i.paid||0)>Number(i.amount))
+    errors.push('Payment exceeds invoice amount: '+i.id);
+  });
+
+  S.grn.forEach(g=>{
+   if(!Number.isFinite(Number(g.received))||
+      !Number.isFinite(Number(g.accepted))||
+      g.received<0||g.accepted<0||g.accepted>g.received)
+    errors.push('Invalid GRN evidence: '+g.po);
+  });
+
+  $('pValidate').textContent=errors.length?
+   errors.length+' validation issues':'Validation passed';
+
+  runMatching(false);
+  $('pMatch').textContent='Matching completed';
+  $('pApprove').textContent=
+   S.invoices.filter(i=>i.status==='MATCHED'&&i.approval==='PENDING').length+
+   ' awaiting review';
+  $('pPay').textContent=
+   S.invoices.filter(i=>i.posted).length+' posted';
+
+  $('pipelineState').textContent=errors.length?
+   'REVIEW REQUIRED':'CHECKS COMPLETE';
+
+  $('systemNotice').textContent=errors.length?
+   errors.length+' validation issue(s) found. Review records before approval. '+
+   errors.slice(0,4).join(' | '):
+   'Data validation and matching completed. Review exceptions before approval.';
+
+  log('RUN_ALL_CHECKS',
+   errors.length+' validation issues; matching '+S.mode+'-way');
+
+  save();
+  render();
+ };
+
+ /* Add regression tests without removing the original QA tests */
+ const originalQA=window.runQA;
+ window.runQA=function(){
+  originalQA();
+  const tests=S.qa;
+  const add=(name,ok,detail)=>tests.push({
+   name,ok:!!ok,detail:detail|| (ok?'Condition satisfied':'Condition failed')
+  });
+
+  const p=po('PO-1001');
+  if(p){
+   add('Cumulative PO amount cannot exceed PO total',
+    amountBilled('PO-1001')<=p.amount+0.005);
+   add('Cumulative PO quantity cannot exceed PO total',
+    billed('PO-1001')<=p.qty+0.000001);
+  }
+
+  add('Invalid import quarantine is available',
+   Array.isArray(S.quarantine));
+  add('Duplicate PO IDs are not created by add-PO workflow',
+   new Set(S.pos.map(x=>x.id.toLowerCase())).size===S.pos.length);
+  add('All invoice amounts are positive and finite',
+   S.invoices.every(i=>Number.isFinite(Number(i.amount))&&i.amount>0));
+  add('All invoice quantities are positive and finite',
+   S.invoices.every(i=>Number.isFinite(Number(i.qty))&&i.qty>0));
+
+  S.qa=tests;
+  log('QA_UPGRADE_CHECKS',
+   tests.filter(t=>t.ok).length+'/'+tests.length+' passed');
+  save();
+  renderQAState();
+  $('qaTable').innerHTML=table(['Test','Result','Details'],
+   tests.map(t=>[
+    esc(t.name),fmtBadge(t.ok?'PASS':'FAIL'),esc(t.detail)
+   ]));
+  return tests;
+ };
+
+ /* Add quarantine count to the import page */
+ renderQuarantine();
+})();
+</script>
+</body></html>
